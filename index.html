@@ -208,14 +208,28 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--lav);outline-
 .mmTxt ul{margin:4px 0 0;padding-left:18px}
 .mmTxt li{margin:2px 0}
 </style>
+<style>
+.zt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 0 10px}
+.zt button{min-height:44px;padding:6px 2px;border-radius:12px;font-size:12px;color:var(--mut);border:1px solid transparent;position:relative;white-space:nowrap}
+.zt button::after{content:"";position:absolute;left:22%;right:22%;bottom:6px;height:3px;border-radius:2px;background:var(--zc);opacity:.35}
+.zt button[aria-selected=true]{color:var(--ink);border-color:rgba(244,239,232,.18);background:rgba(244,239,232,.05);font-weight:600}
+.zt button[aria-selected=true]::after{opacity:1}
+.zt button.plan::before{content:"";position:absolute;top:5px;right:7px;width:5px;height:5px;border-radius:50%;background:var(--lav)}
+.hero{touch-action:pan-y;user-select:none}
+#zLab{margin-top:4px}
+#zLab.warn{color:#ff8f87!important}
+.zdots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.zdots i{width:6px;height:6px;border-radius:50%;background:rgba(244,239,232,.18)}
+.zdots i.on{background:var(--ink)}
+</style>
 <section class="card" id="card" hidden aria-live="polite">
 <div class="ringw"><svg viewBox="0 0 132 132" aria-hidden="true"><circle class="trk" cx="66" cy="66" r="60"/><circle id="ring" cx="66" cy="66" r="60" style="stroke-dashoffset:377"/></svg><div id="dot"></div></div>
 <h2 class="serif" id="call"></h2>
 <p id="sub"></p>
-<div class="hero"><small id="heatB"></small><div id="oP"></div><small>min / km</small></div>
-<ol class="lad" id="lad" aria-label="All pace zones today"></ol>
+<div class="zt" id="zt" role="tablist" aria-label="Pace zone"></div>
+<div class="hero" id="hero" aria-live="polite"><small id="heatB"></small><div id="oP"></div><small id="zLab">min / km</small><div class="zdots" id="zdots" aria-hidden="true"></div></div>
 <div class="big">
-<div><span class="mi" id="iH"></span><b id="oH"></b><small>HR cap</small></div>
+<div><span class="mi" id="iH"></span><b id="oH" style="font-size:clamp(22px,6vw,28px);white-space:nowrap"></b><small>Heart rate</small></div>
 <div><span class="mi meter" id="oR"></span><small id="oRt">Effort</small></div>
 <div><span class="mi drops" id="oF"></span><small id="oFt">Drink /h</small></div>
 </div>
@@ -326,7 +340,21 @@ let feel=3,sick=false,last=null,MM=null;
 const MANTRA=['Be here now.','Visualise. Practice. Optimise. Repeat.','Adapt what is useful. Discard what is useless. Add what is your own.','Master the elements, don\'t fight them.','Power. Position. Preparation.','Today\'s target is the right target.'];
 
 const SC={green:'#3ccf7e',amber:'#f2b84b',red:'#ff4d3d'};
-let OPEN=null;
+let OPEN=null,ZV=null;
+const ZS=['Easy','Endur.','Tempo','Thresh','VO2'];
+function drawZones(){ZV.sel=ZV.hlz[0];
+ $('zt').innerHTML=PZ.map((q,i)=>`<button type="button" role="tab" data-z="${i}" style="--zc:${ZC[i]}" class="${ZV.hlz.includes(i)?'plan':''}" aria-label="${q[0]}${ZV.hlz.includes(i)?', in today\'s plan':''}">${ZS[i]}</button>`).join('');
+ $('zdots').innerHTML=PZ.map(()=>'<i></i>').join('');showZone(ZV.sel)}
+function showZone(i){if(!ZV)return;ZV.sel=i;const {thr,m,lthr,status,dur,heat}=ZV,q=PZ[i];
+ $('oP').textContent=`${fmt(thr*q[1]*m)}–${fmt(thr*q[2]*m)}`;
+ const adj=(status==='amber'?-3:0)+(dur>60&&heat>=2.5&&i<=1?3:0);
+ $('oH').textContent=i===0?'<'+(Math.round(lthr*q[4])+adj):`${Math.round(lthr*q[3])+adj}–${Math.round(lthr*q[4])+adj}`;
+ $('oR').innerHTML=[0,1,2,3,4].map(k=>`<i class="${k<=i?'on':''}" style="height:${10+k*5}px"></i>`).join('');$('oRt').textContent='Effort '+RPE[i];$('oR').setAttribute('aria-label','Effort '+RPE[i]+' of 10');
+ const off=status==='red'&&i>0;$('zLab').textContent=off?`${q[0]} · not today, easy only`:`${q[0]} · min / km`;$('zLab').classList.toggle('warn',off);
+ document.querySelectorAll('#zt button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.z===i));
+ document.querySelectorAll('#zdots i').forEach((d,k)=>d.classList.toggle('on',k===i));
+ $('card').style.setProperty('--zc',ZC[i]);}
+
 function showMM(k){
  if(!MM)return;OPEN=OPEN===k?null:k;
  document.querySelectorAll('.mb,.ob').forEach(x=>x.setAttribute('aria-expanded',x.dataset.k===OPEN));
@@ -392,6 +420,10 @@ $('useTown').addEventListener('click',async()=>{const n=$('town').value.trim();i
  try{const [lat,lon,label]=await geocode(n);const w=await weather(lat,lon,label);S.loc={lat,lon,label,ts:Date.now()};save();compute(w)}
  catch(e){$('st').textContent='';$('fbMsg').textContent='Couldn\'t find "'+n+'". Try a bigger town nearby:';$('manual').hidden=false}});
 $('go').addEventListener('click',go);
+$('zt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showZone(+b.dataset.z)});
+$('zt').addEventListener('keydown',e=>{if(!ZV)return;if(e.key==='ArrowRight'){e.preventDefault();showZone(Math.min(4,ZV.sel+1));$('zt').children[ZV.sel].focus()}if(e.key==='ArrowLeft'){e.preventDefault();showZone(Math.max(0,ZV.sel-1));$('zt').children[ZV.sel].focus()}});
+{let x0=null;$('hero').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+ $('hero').addEventListener('touchend',e=>{if(x0==null||!ZV)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)showZone(Math.max(0,Math.min(4,ZV.sel+(dx<0?1:-1))))},{passive:true})}
 document.querySelector('.mx2').addEventListener('click',e=>{const g=e.target.closest('.mb,.ob');if(g)showMM(g.dataset.k)});
 {const d=new Date();$('mantra').textContent=MANTRA[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%MANTRA.length]}
 $('useManual').addEventListener('click',()=>{const t=+$('t').value,rh=+$('rh').value;if(!$('t').value||!rh)return;$('manual').hidden=true;compute({t,rh,cc:50,day:1,wind:5,pm:null,where:'manual weather'})});
@@ -427,11 +459,8 @@ function compute(w){
  $('card').style.setProperty('--st',col);$('ring').style.strokeDashoffset={green:0,amber:120,red:240}[status];$('dot').textContent={green:'GO',amber:'EASE',red:'REST'}[status];
  $('call').textContent={green:'Go as planned',amber:'Ease off a little',red:'Easy or rest'}[status];
  $('sub').textContent=`${p.name} · ${status==='red'?'Easy':s[1]} · ${pct>=0?'+':''}${pct.toFixed(1)}% vs base`;
- $('oP').textContent=`${fmt(thr*z[1]*m)}–${fmt(thr*z[2]*m)}`;
- $('lad').innerHTML=PZ.map((q,i)=>{const on=hlz.includes(i),sh=Math.round(thr*(q[1]+q[2])/2*(m-1));return `<li class="${on?'on':''}"><i style="background:${ZC[i]}"></i><span>${q[0]}</span><b>${fmt(thr*q[1]*m)}–${fmt(thr*q[2]*m)}</b><em>${sh>0?'+'+sh+'s':sh<0?sh+'s':''}</em></li>`}).join('');
- $('oH').textContent=zi===0?'<'+cap:cap;
+ ZV={thr,m,lthr,status,dur,heat,hlz};drawZones();
  $('iH').innerHTML=I('heart');
- $('oR').innerHTML=[0,1,2,3,4].map(k=>`<i class="${k<=zi?'on':''}" style="height:${10+k*5}px"></i>`).join('');$('oRt').textContent='Effort '+RPE[zi];$('oR').setAttribute('aria-label','Effort '+RPE[zi]+' of 10');
  const nd=Math.max(1,Math.round(fl/250));$('oF').innerHTML=Array.from({length:nd},()=>I('drop','full')).join('');$('oFt').textContent=fl+' ml /h';
  $('heatB').innerHTML=pct>0.05?I('temp')+`+${pct.toFixed(1)}% today`:'No adjustment today';
  const sky=!w.day?'moon':w.cc<30?'sun':w.cc<70?'sun':'cloud';const pmC=w.pm==null?'#5d5762':w.pm>75?'#ff4d3d':w.pm>37.5?'#f2b84b':'#3ccf7e';
@@ -466,13 +495,13 @@ function compute(w){
  OPEN=null;$('mmTxt').hidden=true;
 
  $('card').hidden=false;$('cpd').textContent='';
- last={w,cap,heat,zone:z[0],status,pace:$('oP').textContent};
+ last={w,cap,heat,zone:z[0],status,pace:$('oP').textContent};showZone(ZV.sel);
  $('card').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 $('copy').addEventListener('click',async()=>{
  if(!last)return;
- const t=`TRI NIRVANA · Today's zones\n${$('sub').textContent}\n${$('call').textContent}\nPace ${last.pace}/km · HR cap ${$('oH').textContent} · ${$('oRt').textContent}\nDrink ${$('oFt').textContent}\n${last.w.t.toFixed(1)}°C, ${Math.round(last.w.rh)}% humidity`;
+ const t=`TRI NIRVANA · Today's zones\n${$('sub').textContent}\n${$('call').textContent}\n${PZ.map((q,i)=>`${q[0]}: ${fmt(ZV.thr*q[1]*ZV.m)}–${fmt(ZV.thr*q[2]*ZV.m)}/km`).join('\n')}\nDrink ${$('oFt').textContent}\n${last.w.t.toFixed(1)}°C, ${Math.round(last.w.rh)}% humidity`;
  try{await navigator.clipboard.writeText(t);$('cpd').textContent='Copied.'}catch(e){$('cpd').textContent='Copy blocked here.'}
 });
 
