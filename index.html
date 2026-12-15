@@ -209,7 +209,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--lav);outline-
 .mmTxt li{margin:2px 0}
 </style>
 <style>
-.zt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 0 10px}
+.zt{display:grid;grid-template-columns:repeat(var(--zn,5),minmax(0,1fr));gap:4px;margin:0 0 10px}
 .zt button{min-height:44px;padding:6px 2px;border-radius:12px;font-size:12px;color:var(--mut);border:1px solid transparent;position:relative;white-space:nowrap}
 .zt button::after{content:"";position:absolute;left:22%;right:22%;bottom:6px;height:3px;border-radius:2px;background:var(--zc);opacity:.35}
 .zt button[aria-selected=true]{color:var(--ink);border-color:rgba(244,239,232,.18);background:rgba(244,239,232,.05);font-weight:600}
@@ -274,6 +274,7 @@ details[open].box summary::after{content:"–"}
 <div><label for="sLthr">Threshold HR</label><input id="sLthr" type="number"></div>
 <div><label for="sTerr">Usual route</label><select id="sTerr"><option value="0">Flat</option><option value="2">Rolling</option><option value="4">Hilly</option><option value="10">Beach sand</option><option value="5">Trail</option></select></div>
 <div><label for="sHr">HR source</label><select id="sHr"><option value="strap">Chest strap</option><option value="wrist">Wrist</option></select></div>
+<div style="grid-column:1/-1"><label for="sZs">Zone system</label><select id="sZs"><option value="tn">Tri Nirvana · 5 zones</option><option value="8020">80/20 Endurance · 7 zones (1, 2, X, 3, Y, 4, 5)</option></select></div>
 <div><label for="sCoef">Heat coefficient</label><input id="sCoef" type="number" step="0.05"></div>
 <div><label for="sPlace">Different place</label><input id="sPlace" placeholder="e.g. Hua Hin"></div>
 </div>
@@ -333,24 +334,37 @@ const I=(k,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">$
 const SESS=[['easy','Easy',45,0],['long','Long run',90,1],['steady','Tempo',60,2],['thr','Threshold',60,3],['int','Intervals',60,4],['mix','Tempo + endurance',90,2]];
 const SHORT={long:'Long',thr:'Thresh',int:'Reps',mix:'Mix'};
 const FEEL=[[1,'Wrecked',3],[2,'Tired',1],[3,'OK',0],[4,'Good',0],[5,'Great',0]];
-const PZ=[['Easy',1.30,1.45,0,.85],['Endurance',1.17,1.29,.85,.89],['Tempo',1.06,1.15,.90,.94],['Threshold',.98,1.04,.95,1.00],['VO2 max',.90,.96,1.00,1.06]];
-const ZC=['#7ef0ff','#3ccf7e','#f2b84b','#ff8a3d','#ff4d3d'];
-const RPE=['2–3','3–4','5–6','7','8–9'];
+// Zone systems. Pace factors multiply threshold pace (min/km); HR factors multiply threshold HR.
+// 80/20 Endurance running zones, as published at 8020endurance.com (pace bands are % of threshold SPEED,
+// converted here to pace factors = 1 / speed%): Z1 60-76%, Z2 76-87%, X 87-93%, Z3 93-100%, Y 100-102%,
+// Z4 102-115%, Z5 >115% of threshold speed; HR Z1 72-81%, Z2 81-90%, X 90-95%, Z3 95-100%, Y 100-102%,
+// Z4 102-105%, Z5 >105% of LTHR. null = open-ended.
+const ZSYS={
+ tn:{name:'Tri Nirvana',z:[['Easy',1.30,1.45,0,.85],['Endurance',1.17,1.29,.85,.89],['Tempo',1.06,1.15,.90,.94],['Threshold',.98,1.04,.95,1.00],['VO2 max',.90,.96,1.00,1.06]],
+  short:['Easy','Endur.','Tempo','Thresh','VO2'],col:['#7ef0ff','#3ccf7e','#f2b84b','#ff8a3d','#ff4d3d'],rpe:['2–3','3–4','5–6','7','8–9'],
+  map:{easy:[0],long:[1],steady:[2],thr:[3],int:[4],mix:[2,1]}},
+ '8020':{name:'80/20',z:[['Zone 1',1/.76,1/.60,.72,.81],['Zone 2',1/.87,1/.76,.81,.90],['Zone X',1/.93,1/.87,.90,.95],['Zone 3',1,1/.93,.95,1.00],['Zone Y',1/1.02,1,1.00,1.02],['Zone 4',1/1.15,1/1.02,1.02,1.05],['Zone 5',null,1/1.15,1.05,null]],
+  short:['Z1','Z2','X','Z3','Y','Z4','Z5'],col:['#7ef0ff','#3ccf7e','#7a7381','#f2b84b','#7a7381','#ff8a3d','#ff4d3d'],rpe:['1–2','3–4','5','6–7','7–8','8–9','9–10'],
+  map:{easy:[1],long:[1],steady:[3],thr:[3],int:[5],mix:[3,1]}}};
+let PZ,ZC,RPE,ZS,ZMAP;
+function applyZS(){const k=(S.p&&S.p.zs)||'tn',d=ZSYS[k]||ZSYS.tn;PZ=d.z;ZC=d.col;RPE=d.rpe;ZS=d.short;ZMAP=d.map}
+applyZS();
+const zPace=(q,thr,m)=>q[1]==null?`< ${fmt(thr*q[2]*m)}`:`${fmt(thr*q[1]*m)}–${fmt(thr*q[2]*m)}`;
+const zHR=(q,lthr,adj)=>q[3]===0?'<'+(Math.round(lthr*q[4])+adj):q[4]==null?'>'+(Math.round(lthr*q[3])+adj):`${Math.round(lthr*q[3])+adj}–${Math.round(lthr*q[4])+adj}`;
 let feel=3,sick=false,last=null,MM=null;
 const MANTRA=['Be here now.','Visualise. Practice. Optimise. Repeat.','Adapt what is useful. Discard what is useless. Add what is your own.','Master the elements, don\'t fight them.','Power. Position. Preparation.','Today\'s target is the right target.'];
 
 const SC={green:'#3ccf7e',amber:'#f2b84b',red:'#ff4d3d'};
 let OPEN=null,ZV=null;
-const ZS=['Easy','Endur.','Tempo','Thresh','VO2'];
 function drawZones(){ZV.sel=ZV.hlz[0];
- $('zt').innerHTML=PZ.map((q,i)=>`<button type="button" role="tab" data-z="${i}" style="--zc:${ZC[i]}" class="${ZV.hlz.includes(i)?'plan':''}" aria-label="${q[0]}${ZV.hlz.includes(i)?', in today\'s plan':''}">${ZS[i]}</button>`).join('');
+ $('zt').style.setProperty('--zn',PZ.length);$('zt').innerHTML=PZ.map((q,i)=>`<button type="button" role="tab" data-z="${i}" style="--zc:${ZC[i]}" class="${ZV.hlz.includes(i)?'plan':''}" aria-label="${q[0]}${ZV.hlz.includes(i)?', in today\'s plan':''}">${ZS[i]}</button>`).join('');
  $('zdots').innerHTML=PZ.map(()=>'<i></i>').join('');showZone(ZV.sel)}
 function showZone(i){if(!ZV)return;ZV.sel=i;const {thr,m,lthr,status,dur,heat}=ZV,q=PZ[i];
- $('oP').textContent=`${fmt(thr*q[1]*m)}–${fmt(thr*q[2]*m)}`;
- const adj=(status==='amber'?-3:0)+(dur>60&&heat>=2.5&&i<=1?3:0);
- $('oH').textContent=i===0?'<'+(Math.round(lthr*q[4])+adj):`${Math.round(lthr*q[3])+adj}–${Math.round(lthr*q[4])+adj}`;
- $('oR').innerHTML=[0,1,2,3,4].map(k=>`<i class="${k<=i?'on':''}" style="height:${10+k*5}px"></i>`).join('');$('oRt').textContent='Effort '+RPE[i];$('oR').setAttribute('aria-label','Effort '+RPE[i]+' of 10');
- const off=status==='red'&&i>0;$('zLab').textContent=off?`${q[0]} · not today, easy only`:`${q[0]} · min / km`;$('zLab').classList.toggle('warn',off);
+ $('oP').textContent=zPace(q,thr,m);
+ const easyish=q[4]!=null&&q[4]<=.90,adj=(status==='amber'?-3:0)+(dur>60&&heat>=2.5&&easyish?3:0);
+ $('oH').textContent=zHR(q,lthr,adj);
+ const lv=Math.round(i*4/(PZ.length-1));$('oR').innerHTML=[0,1,2,3,4].map(k=>`<i class="${k<=lv?'on':''}" style="height:${10+k*5}px"></i>`).join('');$('oRt').textContent='Effort '+RPE[i];$('oR').setAttribute('aria-label','Effort '+RPE[i]+' of 10');
+ const off=status==='red'&&i>ZV.hlz[0];$('zLab').textContent=off?`${q[0]} · not today, easy only`:`${q[0]} · min / km`;$('zLab').classList.toggle('warn',off);
  document.querySelectorAll('#zt button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.z===i));
  document.querySelectorAll('#zdots i').forEach((d,k)=>d.classList.toggle('on',k===i));
  $('card').style.setProperty('--zc',ZC[i]);}
@@ -368,12 +382,12 @@ function drawChips(){
 $('sess').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.sess=b.dataset.s;save();drawChips();if(last)compute(last.w)});
 $('feel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f==='sick')sick=!sick;else{feel=+b.dataset.f;sick=false}drawChips();if(last)compute(last.w)});
 
-function show(){
+function show(){applyZS();
  const has=!!S.p;
  $('setup').hidden=has;['today','after','settings'].forEach(i=>$(i).hidden=!has);
  if(has){
   $('hello').textContent=`Hi ${S.p.name}. Pick your session and tap.`;
-  $('sNm').value=S.p.name;$('sThr').value=S.p.thr;$('sLthr').value=S.p.lthr;$('sTerr').value=S.p.terr||0;$('sHr').value=S.p.hr||'strap';$('sCoef').value=(+S.p.coef||1).toFixed(2);$('sPlace').value=S.place||'';
+  $('sNm').value=S.p.name;$('sThr').value=S.p.thr;$('sLthr').value=S.p.lthr;$('sTerr').value=S.p.terr||0;$('sHr').value=S.p.hr||'strap';$('sCoef').value=(+S.p.coef||1).toFixed(2);$('sZs').value=S.p.zs||'tn';$('sPlace').value=S.place||'';
   drawChips();hist();
  }
 }
@@ -384,7 +398,7 @@ $('saveSetup').addEventListener('click',()=>{
 });
 $('saveSet').addEventListener('click',()=>{
  if(!toSec($('sThr').value))return;
- Object.assign(S.p,{name:$('sNm').value.trim()||S.p.name,thr:$('sThr').value,lthr:+$('sLthr').value||S.p.lthr,terr:+$('sTerr').value,hr:$('sHr').value,coef:+$('sCoef').value||1});
+ Object.assign(S.p,{name:$('sNm').value.trim()||S.p.name,thr:$('sThr').value,lthr:+$('sLthr').value||S.p.lthr,terr:+$('sTerr').value,hr:$('sHr').value,coef:+$('sCoef').value||1,zs:$('sZs').value});applyZS();
  S.place=$('sPlace').value.trim();save();show();if(last)compute(last.w);
 });
 
@@ -421,9 +435,9 @@ $('useTown').addEventListener('click',async()=>{const n=$('town').value.trim();i
  catch(e){$('st').textContent='';$('fbMsg').textContent='Couldn\'t find "'+n+'". Try a bigger town nearby:';$('manual').hidden=false}});
 $('go').addEventListener('click',go);
 $('zt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showZone(+b.dataset.z)});
-$('zt').addEventListener('keydown',e=>{if(!ZV)return;if(e.key==='ArrowRight'){e.preventDefault();showZone(Math.min(4,ZV.sel+1));$('zt').children[ZV.sel].focus()}if(e.key==='ArrowLeft'){e.preventDefault();showZone(Math.max(0,ZV.sel-1));$('zt').children[ZV.sel].focus()}});
+$('zt').addEventListener('keydown',e=>{if(!ZV)return;if(e.key==='ArrowRight'){e.preventDefault();showZone(Math.min(PZ.length-1,ZV.sel+1));$('zt').children[ZV.sel].focus()}if(e.key==='ArrowLeft'){e.preventDefault();showZone(Math.max(0,ZV.sel-1));$('zt').children[ZV.sel].focus()}});
 {let x0=null;$('hero').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
- $('hero').addEventListener('touchend',e=>{if(x0==null||!ZV)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)showZone(Math.max(0,Math.min(4,ZV.sel+(dx<0?1:-1))))},{passive:true})}
+ $('hero').addEventListener('touchend',e=>{if(x0==null||!ZV)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)showZone(Math.max(0,Math.min(PZ.length-1,ZV.sel+(dx<0?1:-1))))},{passive:true})}
 document.querySelector('.mx2').addEventListener('click',e=>{const g=e.target.closest('.mb,.ob');if(g)showMM(g.dataset.k)});
 {const d=new Date();$('mantra').textContent=MANTRA[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%MANTRA.length]}
 $('useManual').addEventListener('click',()=>{const t=+$('t').value,rh=+$('rh').value;if(!$('t').value||!rh)return;$('manual').hidden=true;compute({t,rh,cc:50,day:1,wind:5,pm:null,where:'manual weather'})});
@@ -442,10 +456,10 @@ function compute(w){
  if(dur>60&&heat>=2.5)pct+=1;
  if(w.pm!=null&&w.pm>75)status='red';else if(w.pm!=null&&w.pm>37.5&&status==='green')status='amber';
  if(status==='amber')pct+=2;
- if(status==='red')zi=0;
- const hlz=status==='red'?[0]:s[0]==='mix'?[2,1]:[zi];
+ let hlz=ZMAP[s[0]]||[0];zi=hlz[0];
+ if(status==='red'){hlz=[S.p.zs==='8020'?1:0];zi=hlz[0]}
  const m=1+pct/100,z=PZ[zi];
- const cap=zi===0?Math.round(lthr*z[4]):Math.round(lthr*z[4])+(dur>60&&heat>=2.5&&zi<=1?3:0)-(status==='amber'?3:0);
+ const cap=Math.round(lthr*(z[4]||z[3]))+(dur>60&&heat>=2.5&&(z[4]||1)<=.90?3:0)-(status==='amber'?3:0);
  const fl=Math.round(Math.min(1000,Math.max(400,400+heat*70+(sun>1?100:0)))/50)*50;
 
  why.E=`${w.t.toFixed(1)}°C, ${Math.round(w.rh)}% humidity, dew point ${td.toFixed(1)}°C at ${w.where}${w.pm!=null?`, PM2.5 ${Math.round(w.pm)}`:''}. Heat costs ${heat.toFixed(1)}%${ex.length?', plus '+ex.join(', '):''}.`;
@@ -501,7 +515,7 @@ function compute(w){
 
 $('copy').addEventListener('click',async()=>{
  if(!last)return;
- const t=`TRI NIRVANA · Today's zones\n${$('sub').textContent}\n${$('call').textContent}\n${PZ.map((q,i)=>`${q[0]}: ${fmt(ZV.thr*q[1]*ZV.m)}–${fmt(ZV.thr*q[2]*ZV.m)}/km`).join('\n')}\nDrink ${$('oFt').textContent}\n${last.w.t.toFixed(1)}°C, ${Math.round(last.w.rh)}% humidity`;
+ const t=`TRI NIRVANA · Today's zones\n${$('sub').textContent}\n${$('call').textContent}\n${PZ.map(q=>`${q[0]}: ${zPace(q,ZV.thr,ZV.m)}/km`).join('\n')}\nDrink ${$('oFt').textContent}\n${last.w.t.toFixed(1)}°C, ${Math.round(last.w.rh)}% humidity`;
  try{await navigator.clipboard.writeText(t);$('cpd').textContent='Copied.'}catch(e){$('cpd').textContent='Copy blocked here.'}
 });
 
