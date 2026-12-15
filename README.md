@@ -15,6 +15,7 @@ Daily training zones adjusted for heat, humidity, sun, wind, air quality and how
 - Location blocked → the athlete types a town (found with Open-Meteo geocoding).
 - Offline → the athlete can type temperature and humidity by hand.
 - Zone systems: Tri Nirvana (5 zones) or 80/20 Endurance (7 zones: 1, 2, X, 3, Y, 4, 5), chosen in Settings. 80/20 boundaries follow the table published at 8020endurance.com (pace as % of threshold speed, HR as % of LTHR).
+- Race targets: predicted 5K, 10K, half and marathon pace and finish time (Riegel formula from threshold pace), adjusted for today's weather and route, with an even-pace or negative-split plan for each race.
 - All data stays on the athlete's phone. Settings has **Copy backup** and **Restore backup** for changing phones.
 
 ## Files
