@@ -56,6 +56,30 @@ html[lang=th] *{letter-spacing:0!important}
 .hint{font-size:13px;color:var(--mut);margin:0}
 .pri{width:100%;min-height:58px;background:var(--ink);color:#0b0a0c;border-color:var(--ink);font-weight:600;font-size:16px;letter-spacing:.02em}
 .pri:hover{background:#fff}
+.pkb{width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:18px;font-variant-numeric:tabular-nums;text-align:left}
+.pkb small{font-size:13px;color:var(--mut);margin-left:3px}
+.pkb .ph{color:var(--mut)}
+.pkb::after{content:"";flex:none;width:7px;height:7px;border-right:1.6px solid var(--mut);border-bottom:1.6px solid var(--mut);transform:translateY(-2px) rotate(45deg)}
+.pkb:hover{border-bottom-color:var(--lav)}
+#pks{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+#pks[hidden]{display:none}
+.pkbg{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.pksh{position:relative;width:100%;max-width:520px;background:#141216;border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;padding:6px 16px calc(20px + env(safe-area-inset-bottom));animation:pkup .22s ease}
+@keyframes pkup{from{transform:translateY(40px);opacity:0}}
+.pkhd{display:flex;justify-content:space-between;align-items:center;min-height:52px}
+.pkhd b{font-weight:500;font-size:15px;color:var(--mut)}
+.pkhd button{border:0;background:none;min-height:44px;padding:0 6px;color:var(--mut);font-size:16px;border-radius:8px}
+#pkOk{color:var(--ink);font-weight:600}
+.pkw{position:relative;display:flex;justify-content:center;align-items:center;gap:2px;height:220px}
+.pkw::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%);border-radius:12px;background:rgba(244,239,232,.07);pointer-events:none}
+.whl{height:220px;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;min-width:80px;overscroll-behavior:contain;outline:none;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.whl::-webkit-scrollbar{display:none}
+.whl::before,.whl::after{content:"";display:block;height:88px}
+.whl div{height:44px;line-height:44px;text-align:center;scroll-snap-align:center;font-size:24px;font-variant-numeric:tabular-nums;color:var(--mut);padding:0 12px;cursor:pointer;white-space:nowrap}
+.whl div.on{color:var(--ink)}
+.whl:focus-visible{outline:2px solid var(--lav);border-radius:12px}
+.pksep{font-size:24px;color:var(--ink);position:relative}
+.pku{font-size:14px;color:var(--mut);position:relative;margin-left:4px}
 </style>
 <section class="box" id="setup" hidden>
 <h2 class="serif">Set up once</h2>
@@ -83,6 +107,7 @@ html[lang=th] *{letter-spacing:0!important}
 <div class="chips sess" id="sess"></div>
 <p class="lab" id="labFeel">How you feel</p>
 <div class="chips feel" id="feel"></div>
+<div class="row" id="planRow" style="margin-top:0"><div><label for="pp">Plan pace /km</label><input id="pp"></div><div><label for="rd">Rep distance</label><input id="rd"></div></div>
 <button class="pri" id="go" type="button" aria-label="Get today's zones"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg><span>Get today's zones</span></button>
 <p class="status" id="st"></p>
 <div id="manual" hidden>
@@ -117,6 +142,16 @@ html[lang=th] *{letter-spacing:0!important}
 .why h3{font-size:12px;letter-spacing:.14em;color:var(--lav);font-weight:500;margin:0 0 2px;text-transform:none}
 .why p{margin:0;font-size:14px;color:#cfc8d3;line-height:1.55}
 .acts button{width:100%;margin-top:10px}
+.tgt{text-align:center;margin:0 0 18px;padding:16px 12px 14px;border:1px solid var(--line);border-radius:20px;background:rgba(244,239,232,.03)}
+.tgt small{display:block;font-size:12px;color:var(--mut);letter-spacing:.08em}
+#tgP{font-family:"Instrument Serif","Noto Serif Thai",serif;font-size:clamp(64px,19vw,88px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+#tgP span{font-family:"Inter Tight","Noto Sans Thai",sans-serif;font-size:15px;color:var(--mut);margin-left:4px}
+.tgt p{margin:4px 0 0;font-size:13px;color:var(--mut)}
+.tgt p:empty{display:none}
+#tgR{font-size:17px;color:var(--ink)}
+#tgR b{font-weight:600}
+#tgS i{font-style:normal;color:var(--tz,var(--ink))}
+#tgW{color:#f2b84b}
 </style>
 <style>
 .ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -261,6 +296,7 @@ html[lang=th] *{letter-spacing:0!important}
 <div class="ringw"><svg viewBox="0 0 132 132" aria-hidden="true"><circle class="trk" cx="66" cy="66" r="60"/><circle id="ring" cx="66" cy="66" r="60" style="stroke-dashoffset:377"/></svg><div id="dot"></div></div>
 <h2 class="serif" id="call"></h2>
 <p id="sub"></p>
+<div class="tgt" id="tgt" hidden><small id="tgL">Today's target</small><div id="tgP"></div><p id="tgS"></p><p id="tgR"></p><p id="tgH"></p><p id="tgW"></p></div>
 <div class="zt" id="zt" role="tablist" aria-label="Pace zone"></div>
 <div class="hero" id="hero" aria-live="polite"><small id="heatB"></small><div id="oP"></div><small id="zLab">min / km</small><div class="zdots" id="zdots" aria-hidden="true"></div></div>
 <div class="big">
@@ -346,7 +382,7 @@ const TX={
  en:{
   hiT:"Today's <i>zones</i>",hello0:"Your targets, tuned to the air you'll run in.",hello:n=>`Hi ${n}. Pick your session and tap.`,
   setupH:'Set up once',setupHint:'From your latest test. Never asked again.',name:'Name',namePh:'Your name',thr:'Threshold pace /km',lthr:'Threshold HR',save:'Save',
-  setupErr:'Enter threshold pace like 4:05 and threshold HR.',athlete:'Athlete',
+  setupErr:'Set your threshold pace and threshold HR.',plan:'Plan pace /km',rep:'Rep distance',pkDone:'Done',pkClr:'Clear',pkSet:'Set',m:'m',tgL:"Today's target",tgS:(p,h,z)=>`Plan ${p} · conditions ${h}% · <i>${z}</i>`,tgR:(d,x,c)=>`Each ${d}: <b>${x}</b> (cool ${c})`,tgH:h=>`Back off if HR goes over ${h}`,tgRed:'Red light today: think about moving this session.',tgAmb:'Amber today: start at the slow end and build into it.',copyT:(x,p)=>`Target: ${x}/km (plan ${p})`,copyR:(d,x)=>`${d} in ${x}`,athlete:'Athlete',
   session:'Session',feel:'How you feel',go:"Get today's zones",
   fbNoLoc:"Couldn't get your location. Type your town instead:",fbOffline:'You look offline. Enter the weather by hand:',fbWx:"Weather service didn't answer. Try again, or type your town:",fbNotFound:n=>`Couldn't find "${n}". Try a bigger town nearby:`,
   town:'Town or area',townPh:'e.g. Pattaya',useTown:'Use this place',manualSum:'No internet? Enter weather by hand',temp:'Temperature °C',hum:'Humidity %',useManual:'Use these',
@@ -392,7 +428,7 @@ const TX={
  th:{
   hiT:'<i>โซน</i>วันนี้',hello0:'เป้าหมายของคุณ ปรับตามอากาศที่คุณจะวิ่งจริง',hello:n=>`สวัสดี ${n} เลือกเซสชันแล้วแตะเลย`,
   setupH:'ตั้งค่าครั้งเดียว',setupHint:'ใช้ค่าจากการทดสอบล่าสุด ตั้งครั้งเดียวจบ',name:'ชื่อ',namePh:'ชื่อของคุณ',thr:'Threshold pace (นาที/กม.)',lthr:'Threshold HR',save:'บันทึก',
-  setupErr:'ใส่ threshold pace เช่น 4:05 และ threshold HR',athlete:'นักวิ่ง',
+  setupErr:'ตั้ง threshold pace และ threshold HR',plan:'Pace ตามแผน /กม.',rep:'ระยะต่อรอบ',pkDone:'เสร็จ',pkClr:'ล้าง',pkSet:'ตั้งค่า',m:'ม.',tgL:'เป้าวันนี้',tgS:(p,h,z)=>`แผน ${p} · ปรับตามสภาพ ${h}% · <i>${z}</i>`,tgR:(d,x,c)=>`รอบละ ${d}: <b>${x}</b> (อากาศเย็น ${c})`,tgH:h=>`ถ้าชีพจรเกิน ${h} ให้ผ่อนลง`,tgRed:'วันนี้ไฟแดง: ควรเลื่อนเซสชันนี้ไปก่อน',tgAmb:'วันนี้ไฟเหลือง: เริ่มที่ฝั่งช้าแล้วค่อยเพิ่ม',copyT:(x,p)=>`เป้า: ${x}/กม. (แผน ${p})`,copyR:(d,x)=>`${d} ใน ${x}`,athlete:'นักวิ่ง',
   session:'เซสชัน',feel:'วันนี้รู้สึกอย่างไร',go:'ดูโซนวันนี้',
   fbNoLoc:'หาตำแหน่งไม่ได้ พิมพ์ชื่อเมืองแทน:',fbOffline:'ดูเหมือนออฟไลน์อยู่ ใส่ข้อมูลอากาศเอง:',fbWx:'บริการข้อมูลอากาศไม่ตอบ ลองใหม่ หรือพิมพ์ชื่อเมือง:',fbNotFound:n=>`ไม่พบ "${n}" ลองเมืองใหญ่ที่อยู่ใกล้ๆ:`,
   town:'เมืองหรือพื้นที่',townPh:'เช่น Pattaya',useTown:'ใช้สถานที่นี้',manualSum:'ไม่มีเน็ต? ใส่ข้อมูลอากาศเอง',temp:'อุณหภูมิ °C',hum:'ความชื้น %',useManual:'ใช้ค่านี้',
@@ -439,7 +475,7 @@ const t=k=>(TX[LANG]&&TX[LANG][k]!==undefined?TX[LANG][k]:TX.en[k]);
 const locName=l=>!l||l==='your location'||l==='@loc'?t('locHere'):l==='your last location'||l==='@last'?t('locLast'):l==='manual weather'||l==='@manual'?t('locManual'):l;
 // [selector, key, what] for fixed text on the page
 const STATIC=[['#hiT','hiT','html'],['#setup h2','setupH'],['#setup .hint','setupHint'],['label[for=nm]','name'],['#nm','namePh','ph'],['label[for=thr]','thr'],['label[for=lthr]','lthr'],['#saveSetup','save'],
- ['#labSess','session'],['#labFeel','feel'],['#go span','go'],['#go','go','aria'],['label[for=town]','town'],['#town','townPh','ph'],['#useTown','useTown'],['#manual summary','manualSum'],['label[for=t]','temp'],['label[for=rh]','hum'],['#useManual','useManual'],
+ ['#labSess','session'],['label[for=pp]','plan'],['label[for=rd]','rep'],['#tgL','tgL'],['#labFeel','feel'],['#go span','go'],['#go','go','aria'],['label[for=town]','town'],['#town','townPh','ph'],['#useTown','useTown'],['#manual summary','manualSum'],['label[for=t]','temp'],['label[for=rh]','hum'],['#useManual','useManual'],
  ['#oH+small','hr'],['#race summary span','raceSum'],['#spMode [data-m=even]','even'],['#spMode [data-m=neg]','neg'],['#spAmt [data-a="0.02"]','gentle'],['#spAmt [data-a="0.04"]','strong'],
  ['#labIn','inside'],['#labOut','outside'],['#copy','copy'],
  ['#after summary','afterSum'],['#after .hint','afterHint'],['label[for=aHr]','avgHr'],['label[for=aHit]','paceTarget'],['#aHit [value=hit]','hit'],['#aHit [value=fast]','fast'],['#aHit [value=miss]','miss'],['#logBtn','logSave'],
@@ -657,7 +693,7 @@ function compute(w){
  $('card').style.setProperty('--st',col);$('ring').style.strokeDashoffset={green:0,amber:120,red:240}[status];$('dot').textContent=t('dot')[status];
  $('call').textContent=t('call')[status];
  $('sub').textContent=`${p.name} · ${status==='red'?t('easy'):s[1]} · ${pct>=0?'+':''}${pct.toFixed(1)}% ${t('vsBase')}`;
- ZV={thr,m,lthr,status,dur,heat,hlz,me:1+envPct/100};drawZones();drawRace();
+ ZV={thr,m,lthr,status,dur,heat,hlz,me:1+envPct/100};drawZones();drawTarget();drawRace();
  $('iH').innerHTML=I('heart');
  const nd=Math.max(1,Math.round(fl/250));$('oF').innerHTML=Array.from({length:nd},()=>I('drop','full')).join('');$('oFt').textContent=fl+(LANG==='th'?' มล./ชม.':' ml /h');
  $('heatB').innerHTML=pct>0.05?I('temp')+t('heatB')(pct.toFixed(1)):t('noAdj');
@@ -699,7 +735,7 @@ function compute(w){
 
 $('copy').addEventListener('click',async()=>{
  if(!last)return;
- const tx=`${t('copyHead')}\n${$('sub').textContent}\n${$('call').textContent}\n${PZ.map(q=>`${q[0]}: ${zPace(q,ZV.thr,ZV.m)}/${t('km')}`).join('\n')}\n${t('drink')} ${$('oFt').textContent}\n${last.w.t.toFixed(1)}°C, ${t('humidity')} ${Math.round(last.w.rh)}%`;
+ const tx=`${t('copyHead')}\n${$('sub').textContent}\n${$('call').textContent}\n${ZV.tg?ZV.tg.copy+'\n':''}${PZ.map(q=>`${q[0]}: ${zPace(q,ZV.thr,ZV.m)}/${t('km')}`).join('\n')}\n${t('drink')} ${$('oFt').textContent}\n${last.w.t.toFixed(1)}°C, ${t('humidity')} ${Math.round(last.w.rh)}%`;
  try{await navigator.clipboard.writeText(tx);$('cpd').textContent=t('copied')}catch(e){$('cpd').textContent=t('copyBlocked')}
 });
 
@@ -715,6 +751,77 @@ $('logBtn').addEventListener('click',()=>{
  S.log.push({d:local(new Date()),zone:last.zone,hr,cap:last.cap,hit,coef:c.toFixed(2)});save();
  $('sCoef').value=c.toFixed(2);hist();$('logMsg').textContent=t('logSaved')(c.toFixed(2));
 });
+
+// ---- Today's target: plan pace (cool conditions) x today's environment only (heat, sun, wind, route) ----
+const REPS=[0,200,300,400,500,600,800,1000,1200,1500,1600,2000,3000,5000];
+const repL=m=>!m?'—':m<1000?`${m} ${t('m')}`:`${+(m/1000).toFixed(1)} ${t('km')}`;
+function drawTarget(){
+ const pp=toSec($('pp').value);
+ if(!ZV||!pp){$('tgt').hidden=true;if(ZV)ZV.tg=null;return}
+ const tp=pp*ZV.me,f=pp/ZV.thr;
+ // which zone the plan pace sits in (nearest zone if it falls in a gap between zones)
+ let zi=0,best=1e9;PZ.forEach((q,i)=>{const lo=q[1]==null?0:q[1],hi=q[2],d=f<lo?lo-f:f>hi?f-hi:0;if(d<best-1e-9){best=d;zi=i}});
+ const q=PZ[zi],hc=Math.round(ZV.lthr*(q[4]||q[3]||1)),rd=+$('rd').value||0;
+ $('tgP').innerHTML=`${fmt(tp)}<span>/${t('km')}</span>`;
+ $('tgS').innerHTML=t('tgS')(fmt(pp),`${ZV.me>=1?'+':''}${((ZV.me-1)*100).toFixed(1)}`,esc(q[0]));$('tgt').style.setProperty('--tz',ZC[zi]);
+ $('tgR').innerHTML=rd?t('tgR')(repL(rd),fmtT(tp*rd/1000),fmtT(pp*rd/1000)):'';
+ $('tgH').textContent=t('tgH')(hc);
+ $('tgW').textContent=ZV.status==='red'?t('tgRed'):ZV.status==='amber'?t('tgAmb'):'';
+ $('tgt').hidden=false;ZV.sel=zi;
+ ZV.tg={copy:t('copyT')(fmt(tp),fmt(pp))+(rd?' · '+t('copyR')(repL(rd),fmtT(tp*rd/1000)):'')};
+}
+const ppDef=()=>{if(!S.p)return '4:30';const z=PZ[(ZMAP[S.sess]||[0])[0]];return fmt(toSec(S.p.thr)*(z[1]==null?z[2]:(z[1]+z[2])/2))};
+
+// ---- Picker wheels: every number is set by scrolling a wheel, never typed ----
+const C=(a,b,s=1,d=0)=>{const o=[];for(let i=0;a+i*s<=b+1e-9;i++){const v=(a+i*s).toFixed(d);o.push([v,v])}return o};
+const SEC=C(0,59).map(([v])=>[v.padStart(2,'0'),v.padStart(2,'0')]);
+const num=(d,st)=>v=>v===''||v==null||isNaN(+v)?null:[(Math.round(+v/st)*st).toFixed(d)];
+const PKS={
+ pace:{cols:()=>[C(2,9),SEC],sep:':',parse:v=>{const x=toSec(v);return isNaN(x)?null:[String(Math.floor(x/60)),String(x%60).padStart(2,'0')]},join:a=>a.join(':')},
+ hr:{cols:()=>[C(100,210)],parse:num(0,1),join:a=>a[0],unit:'bpm'},
+ temp:{cols:()=>[C(5,45,.5,1)],parse:num(1,.5),join:a=>a[0],unit:'°C'},
+ rh:{cols:()=>[C(5,100)],parse:num(0,1),join:a=>a[0],unit:'%'},
+ coef:{cols:()=>[C(.6,1.6,.05,2)],parse:num(2,.05),join:a=>a[0]},
+ rep:{cols:()=>[REPS.map(m=>[String(m),repL(m)])],parse:v=>[String(+v||0)],join:a=>a[0]==='0'?'':a[0],show:v=>repL(+v)}
+};
+// id: [kind, default when empty, can be cleared]
+const PKI={thr:['pace',()=>'4:30'],sThr:['pace',()=>'4:30'],lthr:['hr',()=>'165'],sLthr:['hr',()=>'165'],t:['temp',()=>'28'],rh:['rh',()=>'75'],aHr:['hr',()=>last?String(last.cap):'150'],sCoef:['coef',()=>'1.00'],pp:['pace',ppDef,1],rd:['rep',()=>'0',1]};
+const VD=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+const labOf=id=>{const l=document.querySelector(`label[for=${id}]`);return l?l.textContent:''};
+function paint(id){const inp=$(id),b=$(id+'_pk'),[k,,opt]=PKI[id],sp=PKS[k],v=VD.get.call(inp);
+ b.innerHTML=v?`<span>${esc(sp.show?sp.show(v):v)}${sp.unit?`<small>${sp.unit}</small>`:''}</span>`:`<span class="ph">${opt?'—':esc(t('pkSet'))}</span>`;
+ b.setAttribute('aria-label',`${labOf(id)}: ${v?(sp.show?sp.show(v):v)+(sp.unit?' '+sp.unit:''):opt?'—':t('pkSet')}`)}
+document.body.insertAdjacentHTML('beforeend',`<div id="pks" hidden><div class="pkbg"></div><div class="pksh" role="dialog" aria-modal="true" aria-labelledby="pkT"><div class="pkhd"><button type="button" id="pkClr"></button><b id="pkT"></b><button type="button" id="pkOk"></button></div><div class="pkw" id="pkW"></div></div></div>`);
+let PKO=null;
+const ROW=44;
+function openPk(id){
+ const [k,def,opt]=PKI[id],sp=PKS[k],cols=sp.cols(),cur=sp.parse(VD.get.call($(id)))||sp.parse(def())||cols.map(c=>c[0][0]);
+ $('pkT').textContent=labOf(id);$('pkOk').textContent=t('pkDone');$('pkClr').textContent=opt?t('pkClr'):'';$('pkClr').style.visibility=opt?'visible':'hidden';$('pkClr').disabled=!opt;
+ $('pkW').innerHTML=cols.map((c,ci)=>`${ci&&sp.sep?`<span class="pksep">${sp.sep}</span>`:''}<div class="whl" tabindex="0" role="listbox" data-c="${ci}">${c.map(([v,l],i)=>`<div role="option" data-i="${i}">${esc(l)}</div>`).join('')}</div>`).join('')+(sp.unit?`<span class="pku">${sp.unit}</span>`:'');
+ $('pks').hidden=false;PKO={id,cols,idx:[]};
+ document.querySelectorAll('#pkW .whl').forEach((w,ci)=>{
+  let i=cols[ci].findIndex(([v])=>v===cur[ci]);if(i<0)i=0;PKO.idx[ci]=i;w.scrollTop=i*ROW;mark(w,i);
+  w.addEventListener('scroll',()=>{const j=Math.max(0,Math.min(cols[ci].length-1,Math.round(w.scrollTop/ROW)));if(j!==PKO.idx[ci]){PKO.idx[ci]=j;mark(w,j);if(navigator.vibrate)try{navigator.vibrate(4)}catch(e){}}},{passive:true});
+  w.addEventListener('click',e=>{const o=e.target.closest('[data-i]');if(o)w.scrollTo({top:+o.dataset.i*ROW,behavior:'smooth'})});
+  w.addEventListener('keydown',e=>{const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(!d)return;e.preventDefault();const j=Math.max(0,Math.min(cols[ci].length-1,PKO.idx[ci]+d));w.scrollTop=j*ROW;PKO.idx[ci]=j;mark(w,j)});
+ });
+ $('pkOk').focus({preventScroll:true});
+}
+function mark(w,i){w.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));const o=w.children[i];if(o){o.classList.add('on');w.setAttribute('aria-activedescendant','');o.setAttribute('aria-selected','true')}}
+function closePk(val){if(!PKO)return;const id=PKO.id;$('pks').hidden=true;PKO=null;
+ if(val!==undefined){$(id).value=val;$(id).dispatchEvent(new Event('change'))}$(id+'_pk').focus({preventScroll:true})}
+$('pkOk').addEventListener('click',()=>{const sp=PKS[PKI[PKO.id][0]];closePk(sp.join(PKO.cols.map((c,ci)=>c[PKO.idx[ci]][0])))});
+$('pkClr').addEventListener('click',()=>closePk(''));
+document.querySelector('.pkbg').addEventListener('click',()=>closePk());
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PKO)closePk()});
+Object.keys(PKI).forEach(id=>{const inp=$(id);if(!inp)return;
+ inp.type='hidden';inp.insertAdjacentHTML('afterend',`<button type="button" class="pkb" id="${id}_pk"></button>`);
+ Object.defineProperty(inp,'value',{get(){return VD.get.call(this)},set(v){VD.set.call(this,v==null?'':String(v));paint(id)}});
+ $(id+'_pk').addEventListener('click',()=>openPk(id));paint(id)});
+// plan pace and rep distance are for today only
+{const P=S.plan&&S.plan.d===local(new Date())?S.plan:null;$('pp').value=P?P.pp:'';$('rd').value=P?P.rd:''}
+['pp','rd'].forEach(id=>$(id).addEventListener('change',()=>{S.plan={pp:$('pp').value,rd:$('rd').value,d:local(new Date())};save();if(last){NOSCROLL=true;compute(last.w)}}));
+const _al=applyLang;applyLang=function(){_al();Object.keys(PKI).forEach(id=>$(id+'_pk')&&paint(id))};
 
 $('langBtn').addEventListener('click',()=>{LANG=LANG==='th'?'en':'th';S.lang=LANG;save();show();if(last){NOSCROLL=true;const sel=ZV&&ZV.sel;compute(last.w);if(sel!=null)showZone(sel)}});
 applyLang();

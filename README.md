@@ -16,6 +16,8 @@ Daily training zones adjusted for heat, humidity, sun, wind, air quality and how
 - Offline → the athlete can type temperature and humidity by hand.
 - Zone systems: Tri Nirvana (5 zones) or 80/20 Endurance (7 zones: 1, 2, X, 3, Y, 4, 5), chosen in Settings. 80/20 boundaries follow the table published at 8020endurance.com (pace as % of threshold speed, HR as % of LTHR).
 - Race targets: predicted 5K, 10K, half and marathon pace and finish time (Riegel formula from threshold pace), adjusted for today's weather and route, with an even-pace or negative-split plan for each race.
+- No typing except your name: every number (paces, heart rates, weather, rep distance, heat coefficient) is set on a scroll wheel.
+- Today's target: set your plan pace (cool-weather pace from your plan) and rep distance on the wheels, and the card shows one target pace adjusted for today's conditions, the time for each rep, the zone it falls in and an HR limit. Plan pace and rep reset each day.
 - Thai and English: picks the phone's language automatically; the ไทย / EN button in the header switches. Running terms (Zone 2, Tempo, Threshold, pace, HR) stay in English in both.
 - All data stays on the athlete's phone. Settings has **Copy backup** and **Restore backup** for changing phones.
 
