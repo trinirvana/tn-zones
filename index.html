@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tri Nirvana Zones</title>
+<meta name="description" content="Daily training zones adjusted for heat, humidity, air quality and readiness. By Tri Nirvana.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TN Zones">
+<meta name="theme-color" content="#08070a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08070a;--card:#121014;--ink:#f4efe8;--mut:#8f8893;--line:rgba(244,239,232,.09);--red:#e8352a;--lav:#c9b8f2;--st:#3ccf7e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;font-weight:400;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px 56px}
+input,select,button{font:inherit;font-size:16px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:6px;letter-spacing:.02em}
+input,select{width:100%;min-height:48px;padding:10px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink)}
+input:focus,select:focus{border-bottom-color:var(--lav);outline:none}
+select option{background:#121014}
+button{min-height:48px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--lav);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:baseline;padding:28px 0 8px}
+.mark{font-size:13px;letter-spacing:.18em;color:var(--mut)}
+.mark b{color:var(--red);font-weight:600}
+.date{font-size:13px;color:var(--mut)}
+.hi{font-size:clamp(40px,11vw,56px);line-height:1;margin:18px 0 6px}
+.hi i{color:var(--lav)}
+.lede{color:var(--mut);margin:0 0 28px;font-size:15px}
+</style>
+<div class="wrap">
+<header class="top"><span class="mark">TRI <b>NIRVANA</b></span><span class="date" id="dt"></span></header>
+<h1 class="hi serif" id="hiT">Today's <i>zones</i></h1>
+<p class="lede" id="hello">Your targets, tuned to the air you'll run in.</p>
+
+<style>
+.box{border-top:1px solid var(--line);padding:22px 0}
+.box h2{font-size:30px;margin:0 0 4px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;margin:14px 0 18px}
+.hint{font-size:13px;color:var(--mut);margin:0}
+.pri{width:100%;min-height:58px;background:var(--ink);color:#0b0a0c;border-color:var(--ink);font-weight:600;font-size:16px;letter-spacing:.02em}
+.pri:hover{background:#fff}
+</style>
+<section class="box" id="setup" hidden>
+<h2 class="serif">Set up once</h2>
+<p class="hint">From your latest test. Never asked again.</p>
+<div class="row">
+<div style="grid-column:1/-1"><label for="nm">Name</label><input id="nm" placeholder="Your name"></div>
+<div><label for="thr">Threshold pace /km</label><input id="thr" placeholder="4:05" inputmode="numeric"></div>
+<div><label for="lthr">Threshold HR</label><input id="lthr" type="number" placeholder="168"></div>
+</div>
+<button class="pri" id="saveSetup" type="button">Save</button>
+<p class="hint" id="setupErr" style="color:#ff8f87;margin-top:10px"></p>
+</section>
+
+<style>
+.lab{font-size:12px;color:var(--mut);margin:0 0 10px;letter-spacing:.02em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chips button{flex:1 1 auto;min-height:44px;padding:8px 14px;font-size:15px;color:#cfc8d3}
+.chips button:hover{border-color:rgba(244,239,232,.25)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#0b0a0c;font-weight:500}
+.chips button.sick[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.status{font-size:14px;color:var(--mut);margin:12px 0 0;min-height:1.5em;text-align:center}
+</style>
+<section class="box" id="today" hidden>
+<p class="lab">Session</p>
+<div class="chips sess" id="sess"></div>
+<p class="lab">How you feel</p>
+<div class="chips feel" id="feel"></div>
+<button class="pri" id="go" type="button" aria-label="Get today's zones"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg><span>Get today's zones</span></button>
+<p class="status" id="st"></p>
+<div id="manual" hidden>
+<p class="hint" id="fbMsg" style="margin-top:12px">Couldn't get your location. Type your town instead:</p>
+<div class="row"><div style="grid-column:1/-1"><label for="town">Town or area</label><input id="town" placeholder="e.g. Pattaya" autocomplete="address-level2"></div></div>
+<button id="useTown" type="button" style="width:100%">Use this place</button>
+<details style="margin-top:14px"><summary class="hint" style="cursor:pointer;min-height:44px">No internet? Enter weather by hand</summary>
+<div class="row"><div><label for="t">Temperature °C</label><input id="t" type="number" step="0.1" placeholder="28"></div><div><label for="rh">Humidity %</label><input id="rh" type="number" placeholder="75"></div></div>
+<button id="useManual" type="button" style="width:100%">Use these</button></details>
+</div>
+</section>
+
+<style>
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px 24px 22px;margin:8px 0 22px;overflow:hidden}
+.card::before{content:"";position:absolute;inset:-40% -20% auto auto;width:320px;height:320px;border-radius:50%;background:var(--st);opacity:.07}
+.ringw{position:relative;width:132px;height:132px;margin:0 auto 14px}
+.ringw svg{width:132px;height:132px;transform:rotate(-90deg)}
+.ringw circle{fill:none;stroke-width:6}
+.ringw .trk{stroke:rgba(244,239,232,.08)}
+#ring{stroke:var(--st);stroke-linecap:round;stroke-dasharray:377;transition:stroke-dashoffset .8s ease}
+#dot{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;letter-spacing:.22em;font-weight:600;color:var(--st)}
+#call{font-size:clamp(34px,9vw,44px);text-align:center;margin:0}
+#sub{text-align:center;color:var(--mut);font-size:13px;margin:4px 0 22px;letter-spacing:.02em}
+.hero{text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0 16px}
+.hero small{display:block;font-size:12px;color:var(--mut);letter-spacing:.08em}
+#oP{font-family:"Instrument Serif",serif;font-size:clamp(54px,16vw,76px);line-height:1;font-weight:400;color:var(--ink)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;padding:16px 0 4px}
+.big div+div{border-left:1px solid var(--line)}
+.big small{display:block;font-size:12px;color:var(--mut)}
+.big b{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(26px,7vw,32px)}
+.why{display:grid;gap:14px;padding:18px 0 6px}
+.why h3{font-size:12px;letter-spacing:.14em;color:var(--lav);font-weight:500;margin:0 0 2px;text-transform:none}
+.why p{margin:0;font-size:14px;color:#cfc8d3;line-height:1.55}
+.acts button{width:100%;margin-top:10px}
+</style>
+<style>
+.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pri{display:flex;align-items:center;justify-content:center;gap:10px}
+.chips.sess button{display:grid;justify-items:center;gap:4px;padding:10px 2px;white-space:nowrap;border-radius:18px;font-size:12px;min-height:68px;flex:1 1 0}
+.chips.sess .ic{width:26px;height:26px}
+.chips.feel button{flex:1 1 0;padding:8px 0;min-height:56px;border-radius:50%;aspect-ratio:1;max-width:58px;display:grid;place-items:center}
+.chips.feel .ic{width:30px;height:30px}
+.chips.feel{justify-content:space-between;flex-wrap:nowrap}
+.big .mi{display:flex;justify-content:center;align-items:center;height:30px;margin-bottom:4px}
+.big .mi .ic{width:22px;height:22px;color:#ff6b6b}
+.big div{display:grid;justify-items:center;align-content:start}
+.meter{gap:3px}
+.meter i{width:6px;border-radius:3px;background:rgba(244,239,232,.12)}
+.meter i.on{background:var(--st)}
+.drops{gap:2px;color:#7cc4ff}
+.big .drops .ic{width:18px;height:18px;color:#7cc4ff}
+.drops .ic.full{fill:#7cc4ff33}
+.hero small#heatB{display:inline-flex;align-items:center;gap:6px;color:#f2b84b;letter-spacing:.02em;font-size:13px;margin-bottom:6px}
+.hero small#heatB .ic{width:16px;height:16px}
+.wx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:16px 0 4px}
+.wx div{display:grid;justify-items:center;gap:4px;background:rgba(244,239,232,.04);border-radius:14px;padding:10px 2px}
+.wx .ic{width:22px;height:22px;color:#cfc8d3}
+.wx span{font-size:13px;color:var(--ink)}
+.wx .pmdot{width:12px;height:12px;border-radius:50%;margin:5px 0}
+.whyd summary{cursor:pointer;color:var(--mut);font-size:13px;text-align:center;list-style:none;padding:12px 0 0;min-height:44px}
+.whyd summary::-webkit-details-marker{display:none}
+.why div{display:flex;gap:12px;align-items:flex-start}
+.why .ic{color:var(--lav);margin-top:2px}
+</style>
+<style>
+.mm>svg{display:block;width:min(240px,70vw);margin:0 auto}
+.tri{cursor:pointer;outline:none}
+.tri polygon{stroke:#08070a;stroke-width:2;transition:fill .4s,opacity .2s}
+.tri text{fill:#fff;font:600 8px "Inter Tight",sans-serif;letter-spacing:.08em;text-anchor:middle;pointer-events:none}
+.tri:hover polygon,.tri:focus-visible polygon{opacity:.85}
+.tri.sel polygon{stroke:#f4efe8;stroke-width:2.5}
+.mmTxt{display:flex;gap:12px;align-items:flex-start;min-height:64px;margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:rgba(244,239,232,.04);font-size:14px;color:#ddd3e5}
+.mmTxt .ic{color:var(--lav);margin-top:1px}
+.mmTxt b{display:block;color:var(--ink);font-weight:600;font-size:13px;letter-spacing:.06em;margin-bottom:2px}
+.ring3{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:12px 0 0}
+.ring3 span{font-size:11px;letter-spacing:.1em;color:var(--lav);border:1px solid rgba(201,184,242,.3);border-radius:999px;padding:4px 10px}
+.mantra{text-align:center;font-size:20px;font-style:italic;color:#cfc8d3;margin:14px 0 2px}
+</style>
+<style>
+.mm>svg{width:min(300px,82vw)}
+.ringtxt{fill:#c9b8f2;font:600 7px "Inter Tight",sans-serif;letter-spacing:.28em}
+.sweep{transform-origin:120px 120px;transform-box:view-box;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.poly{fill:url(#holo);fill-opacity:.28;stroke:url(#holo);stroke-width:1.6;filter:url(#glow);transition:all .8s ease}
+.ax{font:600 7px "Inter Tight",sans-serif;letter-spacing:.16em;fill:#f4efe8}
+.sc{font:400 12px "Instrument Serif",serif;letter-spacing:0}
+.tri{cursor:pointer}
+.tri .hit{fill:transparent}
+.tri.sel .ax{fill:#7ef0ff}
+.tri.sel .vd{stroke:#fff;stroke-width:1.5}
+.pulse{transform-origin:120px 120px;transform-box:view-box;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(.98)}45%{transform:scale(1.06)}}
+.hs{font:400 17px "Instrument Serif",serif;fill:#fff;text-anchor:middle}
+.hl{font:600 5px "Inter Tight",sans-serif;letter-spacing:.2em;fill:#ffd9d4;text-anchor:middle}
+.card{border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,rgba(201,184,242,.5),rgba(126,240,255,.25),rgba(255,143,209,.4),rgba(201,184,242,.15)) border-box}
+</style>
+<style>
+.lad{list-style:none;margin:0;padding:12px 0 4px;display:grid;gap:2px;border-bottom:1px solid var(--line)}
+.lad li{display:grid;grid-template-columns:4px minmax(0,1fr) auto 38px;align-items:center;gap:10px;padding:5px 0;opacity:.38;transition:opacity .3s}
+.lad li.on{opacity:1}
+.lad i{height:18px;border-radius:2px}
+.lad span{font-size:13px;color:var(--mut)}
+.lad li.on span{color:var(--ink)}
+.lad b{font:400 20px "Instrument Serif",serif;letter-spacing:.01em;white-space:nowrap}
+.lad em{font-style:normal;font-size:11px;color:#f2b84b;text-align:right}
+.chips.sess button{font-size:11px}
+</style>
+<section class="card" id="card" hidden aria-live="polite">
+<div class="ringw"><svg viewBox="0 0 132 132" aria-hidden="true"><circle class="trk" cx="66" cy="66" r="60"/><circle id="ring" cx="66" cy="66" r="60" style="stroke-dashoffset:377"/></svg><div id="dot"></div></div>
+<h2 class="serif" id="call"></h2>
+<p id="sub"></p>
+<div class="hero"><small id="heatB"></small><div id="oP"></div><small>min / km</small></div>
+<ol class="lad" id="lad" aria-label="All pace zones today"></ol>
+<div class="big">
+<div><span class="mi" id="iH"></span><b id="oH"></b><small>HR cap</small></div>
+<div><span class="mi meter" id="oR"></span><small id="oRt">Effort</small></div>
+<div><span class="mi drops" id="oF"></span><small id="oFt">Drink /h</small></div>
+</div>
+<div class="wx" id="wx"></div>
+<div class="mm">
+<p class="lab" style="text-align:center;margin:18px 0 6px">Mastery Matrix radar · tap a layer</p>
+<svg id="mm" viewBox="0 0 240 240" role="img" aria-label="Mastery Matrix radar">
+<defs>
+<linearGradient id="holo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9b8f2"/><stop offset=".35" stop-color="#7ef0ff"/><stop offset=".65" stop-color="#ff8fd1"/><stop offset="1" stop-color="#c9b8f2"/></linearGradient>
+<radialGradient id="core"><stop offset="0" stop-color="#ff6a5c"/><stop offset=".6" stop-color="#e8352a"/><stop offset="1" stop-color="#7a120c"/></radialGradient>
+<radialGradient id="swp" cx="0" cy="1" r="1"><stop offset="0" stop-color="#7ef0ff" stop-opacity=".0"/><stop offset="1" stop-color="#7ef0ff" stop-opacity=".18"/></radialGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<path id="arcT" d="M5,120 a115,115 0 0,1 230,0"/><path id="arcB" d="M3,120 a117,117 0 0,0 234,0"/>
+</defs>
+<circle cx="120" cy="120" r="110" fill="none" stroke="#e8352a" stroke-width="1.5" opacity=".9"/>
+<g id="ticks"></g>
+<text class="ringtxt"><textPath href="#arcT" startOffset="25%" text-anchor="middle">KNOWLEDGE</textPath></text><text class="ringtxt"><textPath href="#arcT" startOffset="75%" text-anchor="middle">MOTIVATION</textPath></text><text class="ringtxt"><textPath href="#arcB" startOffset="50%" text-anchor="middle">NUTRITION</textPath></text>
+<g id="grid"></g>
+<g class="sweep"><path d="M120 120 L120 38 A82 82 0 0 1 191 79 Z" fill="url(#swp)"/><line x1="120" y1="120" x2="191" y2="79" stroke="#7ef0ff" stroke-opacity=".45" stroke-width="1"/></g>
+<g id="rd"></g>
+</svg>
+<div id="mmTxt" class="mmTxt" aria-live="polite"></div>
+<div class="why" id="why" hidden></div>
+<p class="mantra serif" id="mantra"></p>
+</div>
+<div class="acts"><button id="copy" type="button">Copy for LINE</button><p class="status" id="cpd"></p></div>
+</section>
+
+<style>
+details.box summary{cursor:pointer;font-family:"Instrument Serif",serif;font-size:26px;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+details.box summary::-webkit-details-marker{display:none}
+details.box summary::after{content:"+";font-family:"Inter Tight",sans-serif;font-size:22px;color:var(--mut)}
+details[open].box summary::after{content:"–"}
+.hist{list-style:none;padding:0;margin:12px 0 0;font-size:13px;color:var(--mut)}
+.hist li{border-bottom:1px solid var(--line);padding:8px 0}
+</style>
+<details class="box" id="after" hidden>
+<summary>After your run</summary>
+<p class="hint">Ten seconds. It teaches the app how your body handles heat.</p>
+<div class="row">
+<div><label for="aHr">Avg HR, main set</label><input id="aHr" type="number" placeholder="163"></div>
+<div><label for="aHit">Pace target</label><select id="aHit"><option value="hit">Hit it</option><option value="fast">Faster</option><option value="miss">Couldn't hold it</option></select></div>
+</div>
+<button id="logBtn" type="button" style="width:100%">Save</button>
+<p class="status" id="logMsg"></p>
+<ul class="hist" id="hist"></ul>
+</details>
+
+<details class="box" id="settings" hidden>
+<summary>Settings</summary>
+<div class="row">
+<div style="grid-column:1/-1"><label for="sNm">Name</label><input id="sNm"></div>
+<div><label for="sThr">Threshold pace /km</label><input id="sThr" inputmode="numeric"></div>
+<div><label for="sLthr">Threshold HR</label><input id="sLthr" type="number"></div>
+<div><label for="sTerr">Usual route</label><select id="sTerr"><option value="0">Flat</option><option value="2">Rolling</option><option value="4">Hilly</option><option value="10">Beach sand</option><option value="5">Trail</option></select></div>
+<div><label for="sHr">HR source</label><select id="sHr"><option value="strap">Chest strap</option><option value="wrist">Wrist</option></select></div>
+<div><label for="sCoef">Heat coefficient</label><input id="sCoef" type="number" step="0.05"></div>
+<div><label for="sPlace">Different place</label><input id="sPlace" placeholder="e.g. Hua Hin"></div>
+</div>
+<button id="saveSet" type="button" style="width:100%">Save settings</button>
+<div class="row" style="margin-top:12px"><button id="bkCopy" type="button">Copy backup</button><button id="bkRest" type="button">Restore backup</button></div>
+<textarea id="bkTxt" hidden rows="4" style="width:100%;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:13px" aria-label="Backup text"></textarea>
+<p class="hint" id="bkMsg"></p>
+<p class="hint" style="margin-top:12px">1.0 is average heat response. It updates from your after-run logs. Your data stays on this phone.</p>
+</details>
+
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='tn-az-v2';
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S)S={p:null,log:[],sess:'easy',place:''};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toSec=s=>{const m=String(s).trim().match(/^(\d{1,2})[:.](\d{1,2})$/);return m?(+m[1])*60+(+m[2]):NaN};
+const fmt=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const dew=(t,rh)=>{const a=17.27,b=237.7,g=a*t/(b+t)+Math.log(Math.max(rh,1)/100);return b*g/(a-g)};
+const F=c=>c*9/5+32;
+const heatPct=(t,td)=>{const s=F(t)+F(td);for(const [l,p] of [[100,0],[110,.25],[120,.75],[130,1.5],[140,2.5],[150,3.75],[160,5.25],[170,7],[180,9]])if(s<=l)return p;return 11};
+
+const P={
+easy:'<path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14z"/><path d="M5 19l7-7"/>',
+long:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>',
+steady:'<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/>',
+thr:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 1 1 2 2 3 2 0-2-1-4 0-6z"/>',
+int:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+mix:'<path d="M3 17h4l3-9 4 9 3-5h4"/>',
+f1:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01"/><path d="M8.5 16.5c2-2 5-2 7 0"/>',
+f2:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01"/><path d="M8.5 16c2-1 5-1 7 0"/>',
+f3:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01"/><path d="M9 15h6"/>',
+f4:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01"/><path d="M8.5 14.5c2 1.5 5 1.5 7 0"/>',
+f5:'<circle cx="12" cy="12" r="9"/><path d="M9 9.5h.01M15 9.5h.01"/><path d="M8 13.5c2 3.5 6 3.5 8 0z"/>',
+sick:'<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v6"/>',
+heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor"/>',
+drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+temp:'<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+cloud:'<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 18z"/>',
+moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+wind:'<path d="M3 8h10a3 3 0 1 0-3-3M3 16h12a3 3 0 1 1-3 3M3 12h16"/>',
+air:'<path d="M4 12h.01M8 8h.01M8 16h.01M12 12h.01M16 8h.01M16 16h.01M20 12h.01" stroke-width="3"/>',
+R:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+T:'<path d="M4 20h16M6 16l4-6 3 3 5-7"/>',
+E:'<path d="M3 19l6-9 4 6 3-4 5 7z"/>',
+H:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'};
+const I=(k,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
+const SESS=[['easy','Easy',45,0],['long','Long run',90,1],['steady','Tempo',60,2],['thr','Threshold',60,3],['int','Intervals',60,4],['mix','Tempo + endurance',90,2]];
+const SHORT={long:'Long',thr:'Thresh',int:'Reps',mix:'Mix'};
+const FEEL=[[1,'Wrecked',3],[2,'Tired',1],[3,'OK',0],[4,'Good',0],[5,'Great',0]];
+const PZ=[['Easy',1.30,1.45,0,.85],['Endurance',1.17,1.29,.85,.89],['Tempo',1.06,1.15,.90,.94],['Threshold',.98,1.04,.95,1.00],['VO2 max',.90,.96,1.00,1.06]];
+const ZC=['#7ef0ff','#3ccf7e','#f2b84b','#ff8a3d','#ff4d3d'];
+const RPE=['2–3','3–4','5–6','7','8–9'];
+let feel=3,sick=false,last=null,MM=null;
+const MANTRA=['Be here now.','Visualise. Practice. Optimise. Repeat.','Adapt what is useful. Discard what is useless. Add what is your own.','Master the elements, don\'t fight them.','Power. Position. Preparation.','Today\'s target is the right target.'];
+
+const AX={R:-90,E:30,T:150},RR=82,CX=120;
+const pt=(deg,r)=>[CX+r*Math.cos(deg*Math.PI/180),CX+r*Math.sin(deg*Math.PI/180)];
+const SC={green:'#3ccf7e',amber:'#f2b84b',red:'#ff4d3d'};
+const NM={R:'REALITY',T:'TIME',E:'ELEMENTS'};
+{let g='';for(let i=0;i<72;i++){const a=i*5,[x1,y1]=pt(a,105),[x2,y2]=pt(a,i%6?107:109);g+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#f4efe8" stroke-opacity="${i%6?.15:.4}" stroke-width=".6"/>`}document.getElementById('ticks').innerHTML=g;
+ let gr='';[20.5,41,61.5,82].forEach(r=>{gr+=`<polygon points="${['R','E','T'].map(k=>pt(AX[k],r).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#c9b8f2" stroke-opacity="${r===82?.35:.12}" stroke-width=".7"/>`;gr+=`<circle cx="120" cy="120" r="${r}" fill="none" stroke="#f4efe8" stroke-opacity=".04"/>`});
+ ['R','E','T'].forEach(k=>{const [x,y]=pt(AX[k],RR);gr+=`<line x1="120" y1="120" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#c9b8f2" stroke-opacity=".18" stroke-width=".7"/>`});
+ document.getElementById('grid').innerHTML=gr}
+function radar(v,overall){
+ const pts=['R','E','T'].map(k=>pt(AX[k],RR*v[k][0]/100));
+ let h=`<polygon class="poly" points="${pts.map(q=>q.map(n=>n.toFixed(1)).join(',')).join(' ')}"/>`;
+ const lab={R:[120,28,'middle'],T:[42,176,'start'],E:[184,176,'end']};
+ ['R','T','E'].forEach(k=>{const [x,y]=pt(AX[k],RR*v[k][0]/100),[lx,ly,an]=lab[k],c=SC[v[k][1]];
+  h+=`<g class="tri" data-k="${k}" tabindex="0" role="button" aria-label="${NM[k]} ${v[k][0]} of 100"><circle class="hit" cx="${lx}" cy="${ly}" r="22"/><circle class="vd" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${c}" filter="url(#glow)"/><text class="ax" x="${lx}" y="${ly}" text-anchor="${an}">${NM[k]} <tspan class="sc" fill="${c}" dx="3">${v[k][0]}</tspan></text></g>`});
+ h+=`<g class="tri" data-k="H" tabindex="0" role="button" aria-label="Heart, overall ${overall}"><circle cx="120" cy="120" r="26" fill="#e8352a" opacity=".12"/><g class="pulse"><circle cx="120" cy="120" r="19" fill="url(#core)" filter="url(#glow)"/></g><text class="hs" x="120" y="123">${overall}</text><text class="hl" x="120" y="131">HEART</text></g>`;
+ document.getElementById('rd').innerHTML=h;
+}
+function showMM(k){if(!MM)return;document.querySelectorAll('.tri').forEach(g=>g.classList.toggle('sel',g.dataset.k===k));$('mmTxt').innerHTML=`${I(k)}<div><b>${esc(MM[k][0])}</b>${esc(MM[k][1])}</div>`}
+
+function drawChips(){
+ $('sess').innerHTML=SESS.map(s=>`<button type="button" data-s="${s[0]}" aria-label="${s[1]}" aria-pressed="${S.sess===s[0]}">${I(s[0])}${SHORT[s[0]]||s[1]}</button>`).join('');
+ $('feel').innerHTML=FEEL.map(f=>`<button type="button" data-f="${f[0]}" aria-label="${f[1]}" title="${f[1]}" aria-pressed="${feel===f[0]&&!sick}">${I('f'+f[0])}</button>`).join('')+`<button type="button" class="sick" data-f="sick" aria-label="Sick" title="Sick" aria-pressed="${sick}">${I('sick')}</button>`;
+}
+$('sess').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.sess=b.dataset.s;save();drawChips();if(last)compute(last.w)});
+$('feel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f==='sick')sick=!sick;else{feel=+b.dataset.f;sick=false}drawChips();if(last)compute(last.w)});
+
+function show(){
+ const has=!!S.p;
+ $('setup').hidden=has;['today','after','settings'].forEach(i=>$(i).hidden=!has);
+ if(has){
+  $('hello').textContent=`Hi ${S.p.name}. Pick your session and tap.`;
+  $('sNm').value=S.p.name;$('sThr').value=S.p.thr;$('sLthr').value=S.p.lthr;$('sTerr').value=S.p.terr||0;$('sHr').value=S.p.hr||'strap';$('sCoef').value=(+S.p.coef||1).toFixed(2);$('sPlace').value=S.place||'';
+  drawChips();hist();
+ }
+}
+$('saveSetup').addEventListener('click',()=>{
+ const thr=$('thr').value,lthr=+$('lthr').value;
+ if(!toSec(thr)||!lthr){$('setupErr').textContent='Enter threshold pace like 4:05 and threshold HR.';return}
+ S.p={name:$('nm').value.trim()||'Athlete',thr,lthr,terr:0,hr:'strap',coef:1};save();show();
+});
+$('saveSet').addEventListener('click',()=>{
+ if(!toSec($('sThr').value))return;
+ Object.assign(S.p,{name:$('sNm').value.trim()||S.p.name,thr:$('sThr').value,lthr:+$('sLthr').value||S.p.lthr,terr:+$('sTerr').value,hr:$('sHr').value,coef:+$('sCoef').value||1});
+ S.place=$('sPlace').value.trim();save();show();if(last)compute(last.w);
+});
+
+const local=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+async function weather(lat,lon,label){
+ const st=$('st');st.textContent='Getting weather and air quality…';
+ const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,cloud_cover,wind_speed_10m,is_day&timezone=auto`);
+ if(!r.ok)throw new Error('wx');const c=(await r.json()).current;
+ const w={t:c.temperature_2m,rh:c.relative_humidity_2m,cc:c.cloud_cover,day:c.is_day,wind:c.wind_speed_10m,pm:null,where:label};
+ try{const q=await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=pm2_5&timezone=auto`);if(q.ok)w.pm=(await q.json()).current.pm2_5}catch(e){}
+ st.textContent='';return w;
+}
+async function geocode(name){
+ const j=await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1`)).json();
+ if(!j.results||!j.results.length)throw new Error('place');const g=j.results[0];return [g.latitude,g.longitude,g.name];
+}
+const pos=()=>new Promise((ok,no)=>{if(!navigator.geolocation)return no();navigator.geolocation.getCurrentPosition(p=>ok([p.coords.latitude.toFixed(3),p.coords.longitude.toFixed(3)]),no,{timeout:9000,maximumAge:600000})});
+
+async function go(){
+ $('manual').hidden=true;
+ if(!navigator.onLine){$('st').textContent='';$('fbMsg').textContent='You look offline. Enter the weather by hand:';$('manual').hidden=false;return}
+ $('st').textContent='Finding you…';
+ let lat,lon,label='your location';
+ try{
+  if(S.place){[lat,lon,label]=await geocode(S.place)}
+  else{try{[lat,lon]=await pos()}catch(e){if(S.loc){[lat,lon,label]=[S.loc.lat,S.loc.lon,S.loc.label||'your last location']}else throw e}}
+  const w=await weather(lat,lon,label);
+  if(!S.place){S.loc={lat,lon,label,ts:Date.now()};save()}
+  compute(w);
+ }catch(e){$('st').textContent='';$('fbMsg').textContent=lat?'Weather service didn\'t answer. Try again, or type your town:':'Couldn\'t get your location. Type your town instead:';$('manual').hidden=false}
+}
+$('useTown').addEventListener('click',async()=>{const n=$('town').value.trim();if(!n)return;$('st').textContent='Finding '+n+'…';$('manual').hidden=true;
+ try{const [lat,lon,label]=await geocode(n);const w=await weather(lat,lon,label);S.loc={lat,lon,label,ts:Date.now()};save();compute(w)}
+ catch(e){$('st').textContent='';$('fbMsg').textContent='Couldn\'t find "'+n+'". Try a bigger town nearby:';$('manual').hidden=false}});
+$('go').addEventListener('click',go);
+$('mm').addEventListener('click',e=>{const g=e.target.closest('.tri');if(g)showMM(g.dataset.k)});
+$('mm').addEventListener('keydown',e=>{const g=e.target.closest('.tri');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showMM(g.dataset.k)}});
+{const d=new Date();$('mantra').textContent=MANTRA[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%MANTRA.length]}
+$('useManual').addEventListener('click',()=>{const t=+$('t').value,rh=+$('rh').value;if(!$('t').value||!rh)return;$('manual').hidden=true;compute({t,rh,cc:50,day:1,wind:5,pm:null,where:'manual weather'})});
+
+function compute(w){
+ const p=S.p,thr=toSec(p.thr),lthr=p.lthr,coef=+p.coef||1;
+ const s=SESS.find(x=>x[0]===S.sess)||SESS[0];let zi=s[3];const dur=s[2];
+ const td=dew(w.t,w.rh),heat=heatPct(w.t,td)*coef;
+ const fp=sick?9:FEEL.find(f=>f[0]===feel)[2];
+ let status=sick||fp>=3?'red':fp>=1?'amber':'green';
+ const why={R:'',T:'',E:'',H:''};
+ let pct=heat;let ex=[];
+ const sun=w.day&&w.cc<30?1.5:w.day&&w.cc<70?.5:0;if(sun){pct+=sun;ex.push('sun')}
+ if(w.wind>20){pct+=1;ex.push('wind')}
+ if(p.terr){pct+=p.terr;ex.push('terrain')}
+ if(dur>60&&heat>=2.5)pct+=1;
+ if(w.pm!=null&&w.pm>75)status='red';else if(w.pm!=null&&w.pm>37.5&&status==='green')status='amber';
+ if(status==='amber')pct+=2;
+ if(status==='red')zi=0;
+ const hlz=status==='red'?[0]:s[0]==='mix'?[2,1]:[zi];
+ const m=1+pct/100,z=PZ[zi];
+ const cap=zi===0?Math.round(lthr*z[4]):Math.round(lthr*z[4])+(dur>60&&heat>=2.5&&zi<=1?3:0)-(status==='amber'?3:0);
+ const fl=Math.round(Math.min(1000,Math.max(400,400+heat*70+(sun>1?100:0)))/50)*50;
+
+ why.E=`${w.t.toFixed(1)}°C, ${Math.round(w.rh)}% humidity, dew point ${td.toFixed(1)}°C at ${w.where}${w.pm!=null?`, PM2.5 ${Math.round(w.pm)}`:''}. Heat costs ${heat.toFixed(1)}%${ex.length?', plus '+ex.join(', '):''}.`;
+ if(w.pm!=null&&w.pm>75)why.E+=' Air quality is poor: run easy or go indoors.';
+ else if(w.pm!=null&&w.pm>37.5)why.E+=' Air quality is above Thailand\'s daily guideline: keep the hard part short.';
+ why.R=sick?'You marked sick: no hard training today.':`Feeling ${FEEL.find(f=>f[0]===feel)[1].toLowerCase()}.`+(status==='amber'?' Targets eased 2% and HR cap lowered 3 bpm.':'');
+ why.T=status==='red'?`${s[1]} moves to another day. Easy only, or rest.`:`${s[1]}, about ${dur} min. Base threshold ${fmt(thr)}/km.`+(status==='amber'?' Cut the hard part by about a quarter.':'');
+ why.H=`Drink about ${fl} ml/h${heat>=2.5?' with electrolytes':''}. `+(status==='green'?'Green light. Execute.':status==='amber'?'Slower today is the right call. Hitting these numbers is a successful session.':'Rest is training today.');
+
+ const col={green:'#3ccf7e',amber:'#f2b84b',red:'#ff4d3d'}[status];
+ $('card').style.setProperty('--st',col);$('ring').style.strokeDashoffset={green:0,amber:120,red:240}[status];$('dot').textContent={green:'GO',amber:'EASE',red:'REST'}[status];
+ $('call').textContent={green:'Go as planned',amber:'Ease off a little',red:'Easy or rest'}[status];
+ $('sub').textContent=`${p.name} · ${status==='red'?'Easy':s[1]} · ${pct>=0?'+':''}${pct.toFixed(1)}% vs base`;
+ $('oP').textContent=`${fmt(thr*z[1]*m)}–${fmt(thr*z[2]*m)}`;
+ $('lad').innerHTML=PZ.map((q,i)=>{const on=hlz.includes(i),sh=Math.round(thr*(q[1]+q[2])/2*(m-1));return `<li class="${on?'on':''}"><i style="background:${ZC[i]}"></i><span>${q[0]}</span><b>${fmt(thr*q[1]*m)}–${fmt(thr*q[2]*m)}</b><em>${sh>0?'+'+sh+'s':sh<0?sh+'s':''}</em></li>`}).join('');
+ $('oH').textContent=zi===0?'<'+cap:cap;
+ $('iH').innerHTML=I('heart');
+ $('oR').innerHTML=[0,1,2,3,4].map(k=>`<i class="${k<=zi?'on':''}" style="height:${10+k*5}px"></i>`).join('');$('oRt').textContent='Effort '+RPE[zi];$('oR').setAttribute('aria-label','Effort '+RPE[zi]+' of 10');
+ const nd=Math.max(1,Math.round(fl/250));$('oF').innerHTML=Array.from({length:nd},()=>I('drop','full')).join('');$('oFt').textContent=fl+' ml /h';
+ $('heatB').innerHTML=pct>0.05?I('temp')+`+${pct.toFixed(1)}% today`:'No adjustment today';
+ const sky=!w.day?'moon':w.cc<30?'sun':w.cc<70?'sun':'cloud';const pmC=w.pm==null?'#5d5762':w.pm>75?'#ff4d3d':w.pm>37.5?'#f2b84b':'#3ccf7e';
+ $('wx').innerHTML=`<div>${I('temp')}<span>${Math.round(w.t)}°</span></div><div>${I('drop')}<span>${Math.round(w.rh)}%</span></div><div>${I(sky)}<span>${!w.day?'Night':w.cc<30?'Sun':w.cc<70?'Mixed':'Cloud'}</span></div><div>${I('wind')}<span>${Math.round(w.wind)}</span></div><div>${I('air')}<i class="pmdot" style="background:${pmC}" aria-label="Air quality"></i></div>`;
+ $('why').innerHTML=[['R',why.R],['T',why.T],['E',why.E],['H',why.H]].map(x=>`<div>${I(x[0])}<p>${esc(x[1])}</p></div>`).join('');
+ const rS=sick||fp>=3?'red':fp>=1?'amber':'green';
+ const eS=(w.pm!=null&&w.pm>75)||heat>=7?'red':heat>=2.5||(w.pm!=null&&w.pm>37.5)?'amber':'green';
+ const tS=status==='red'?'red':status==='amber'||(dur>60&&heat>=2.5)?'amber':'green';
+ const LC={green:'#1f7a4a',amber:'#b9821f',red:'#b3261e'};
+ const rV=sick?10:Math.max(10,100-fp*25);
+ const tV=Math.max(10,100-(dur>60&&heat>=2.5?15:0)-(status==='amber'?20:0)-(status==='red'?60:0));
+ const eV=Math.max(10,Math.round(100-(heat+sun+(w.wind>20?1:0)+(p.terr||0))*7-(w.pm!=null&&w.pm>37.5?15:0)-(w.pm!=null&&w.pm>75?30:0)));
+ radar({R:[rV,rS],T:[tV,tS],E:[eV,eS]},Math.round((rV+tV+eV)/3));
+ MM={R:['Reality · past, present, future',why.R],T:['Time · power, position, preparation',why.T],E:['Elements · weather, tech, terrain',why.E+(p.hr==='wrist'?' Wrist HR can lock onto cadence: trust pace and feel if it looks odd.':'')],H:['Heart · knowledge, nutrition, motivation',why.H]};
+ showMM('H');
+
+ $('card').hidden=false;$('cpd').textContent='';
+ last={w,cap,heat,zone:z[0],status,pace:$('oP').textContent};
+ $('card').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+$('copy').addEventListener('click',async()=>{
+ if(!last)return;
+ const t=`TRI NIRVANA · Today's zones\n${$('sub').textContent}\n${$('call').textContent}\nPace ${last.pace}/km · HR cap ${$('oH').textContent} · ${$('oRt').textContent}\nDrink ${$('oFt').textContent}\n${last.w.t.toFixed(1)}°C, ${Math.round(last.w.rh)}% humidity`;
+ try{await navigator.clipboard.writeText(t);$('cpd').textContent='Copied.'}catch(e){$('cpd').textContent='Copy blocked here.'}
+});
+
+function hist(){
+ const L=(S.log||[]).slice(-6).reverse();
+ $('hist').innerHTML=L.length?L.map(x=>`<li>${esc(x.d)} · ${esc(x.zone)} · HR ${esc(x.hr)} vs cap ${esc(x.cap)} · ${esc(x.hit)} · heat coef ${esc(x.coef)}</li>`).join(''):'';
+}
+$('logBtn').addEventListener('click',()=>{
+ const hr=+$('aHr').value;if(!hr||!last){$('logMsg').textContent=last?'Enter your average HR.':'Get today\'s zones first.';return}
+ let c=+S.p.coef||1;const hit=$('aHit').value,over=hr-last.cap;
+ if(last.heat>=1.5){if(over>3||hit==='miss')c+=0.1;else if(over<-8&&hit!=='miss')c-=0.05}
+ c=Math.min(1.6,Math.max(0.6,Math.round(c*100)/100));S.p.coef=c;
+ S.log.push({d:local(new Date()),zone:last.zone,hr,cap:last.cap,hit,coef:c.toFixed(2)});save();
+ $('sCoef').value=c.toFixed(2);hist();$('logMsg').textContent=`Saved. Your heat coefficient is now ${c.toFixed(2)}.`;
+});
+
+show();
+// Seamless: if location was already allowed, load zones as soon as the app opens
+$('bkCopy').addEventListener('click',async()=>{const t=btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(t);$('bkMsg').textContent='Backup copied. Paste it somewhere safe, like LINE Keep.'}catch(e){$('bkTxt').hidden=false;$('bkTxt').value=t;$('bkMsg').textContent='Copy this text and keep it somewhere safe.'}});
+$('bkRest').addEventListener('click',()=>{const x=$('bkTxt');if(x.hidden){x.hidden=false;x.value='';x.focus();$('bkMsg').textContent='Paste your backup, then tap Restore backup again.';return}
+ try{const d=JSON.parse(decodeURIComponent(escape(atob(x.value.trim()))));if(!d||!d.p)throw 0;S=d;save();x.hidden=true;$('bkMsg').textContent='Restored.';show()}catch(e){$('bkMsg').textContent='That backup text isn\'t valid.'}});
+// Open the app = zones load by themselves when we already know where you are
+if(S.p){const auto=()=>go();
+ if(S.place||S.loc)auto();
+ else if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')auto()}).catch(()=>{})}}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+
+{const d=new Date();document.getElementById('dt').textContent=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}
+</script>
+</body>
+</html>
