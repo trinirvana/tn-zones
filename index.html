@@ -187,6 +187,27 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--lav);outline-
 .lad em{font-style:normal;font-size:11px;color:#f2b84b;text-align:right}
 .chips.sess button{font-size:11px}
 </style>
+<style>
+.mx2{padding-top:18px}
+.mxh{display:flex;justify-content:space-between;align-items:center;margin:4px 0 8px}
+.mxh .lab{margin:0}
+.hb{font-size:12px;color:#ffd9d4;background:rgba(232,53,42,.16);border:1px solid rgba(232,53,42,.45);border-radius:999px;padding:3px 10px}
+.inn,.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.mb{position:relative;display:grid;justify-items:start;gap:2px;text-align:left;padding:12px 12px 10px;border-radius:16px;border:1px solid rgba(201,184,242,.35);background:rgba(244,239,232,.03);min-height:84px}
+.mb:hover{border-color:rgba(201,184,242,.7)}
+.mb[aria-expanded=true]{border-color:var(--lav);background:rgba(201,184,242,.1)}
+.mb .dt{width:9px;height:9px;border-radius:50%}
+.mb .nm{font-size:11px;letter-spacing:.12em;color:#cfc8d3;font-weight:600}
+.mb .sv{font:400 26px "Instrument Serif",serif;line-height:1}
+.mb .cv{position:absolute;right:8px;bottom:8px;width:16px;height:16px;color:var(--lav);transition:transform .2s}
+.mb[aria-expanded=true] .cv{transform:rotate(180deg)}
+.ob{display:flex;align-items:center;justify-content:center;gap:4px;min-height:48px;padding:8px 4px;border-radius:999px;border:1px solid rgba(201,184,242,.35);font-size:12px;color:#e8e1ee;white-space:nowrap}
+.ob .ic{width:16px;height:16px;color:var(--lav)}
+.ob[aria-expanded=true]{background:var(--lav);border-color:var(--lav);color:#140d19}
+.ob[aria-expanded=true] .ic{color:#140d19}
+.mmTxt ul{margin:4px 0 0;padding-left:18px}
+.mmTxt li{margin:2px 0}
+</style>
 <section class="card" id="card" hidden aria-live="polite">
 <div class="ringw"><svg viewBox="0 0 132 132" aria-hidden="true"><circle class="trk" cx="66" cy="66" r="60"/><circle id="ring" cx="66" cy="66" r="60" style="stroke-dashoffset:377"/></svg><div id="dot"></div></div>
 <h2 class="serif" id="call"></h2>
@@ -199,24 +220,12 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--lav);outline-
 <div><span class="mi drops" id="oF"></span><small id="oFt">Drink /h</small></div>
 </div>
 <div class="wx" id="wx"></div>
-<div class="mm">
-<p class="lab" style="text-align:center;margin:18px 0 6px">Mastery Matrix radar · tap a layer</p>
-<svg id="mm" viewBox="0 0 240 240" role="img" aria-label="Mastery Matrix radar">
-<defs>
-<linearGradient id="holo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9b8f2"/><stop offset=".35" stop-color="#7ef0ff"/><stop offset=".65" stop-color="#ff8fd1"/><stop offset="1" stop-color="#c9b8f2"/></linearGradient>
-<radialGradient id="core"><stop offset="0" stop-color="#ff6a5c"/><stop offset=".6" stop-color="#e8352a"/><stop offset="1" stop-color="#7a120c"/></radialGradient>
-<radialGradient id="swp" cx="0" cy="1" r="1"><stop offset="0" stop-color="#7ef0ff" stop-opacity=".0"/><stop offset="1" stop-color="#7ef0ff" stop-opacity=".18"/></radialGradient>
-<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<path id="arcT" d="M5,120 a115,115 0 0,1 230,0"/><path id="arcB" d="M3,120 a117,117 0 0,0 234,0"/>
-</defs>
-<circle cx="120" cy="120" r="110" fill="none" stroke="#e8352a" stroke-width="1.5" opacity=".9"/>
-<g id="ticks"></g>
-<text class="ringtxt"><textPath href="#arcT" startOffset="25%" text-anchor="middle">KNOWLEDGE</textPath></text><text class="ringtxt"><textPath href="#arcT" startOffset="75%" text-anchor="middle">MOTIVATION</textPath></text><text class="ringtxt"><textPath href="#arcB" startOffset="50%" text-anchor="middle">NUTRITION</textPath></text>
-<g id="grid"></g>
-<g class="sweep"><path d="M120 120 L120 38 A82 82 0 0 1 191 79 Z" fill="url(#swp)"/><line x1="120" y1="120" x2="191" y2="79" stroke="#7ef0ff" stroke-opacity=".45" stroke-width="1"/></g>
-<g id="rd"></g>
-</svg>
-<div id="mmTxt" class="mmTxt" aria-live="polite"></div>
+<div class="mx2">
+<div class="mxh"><span class="lab">Inside · what you control</span><span class="hb" id="hb"></span></div>
+<div class="inn" id="inn"></div>
+<div class="mxh"><span class="lab">Outside · what you bring in</span></div>
+<div class="out" id="out"></div>
+<div id="mmTxt" class="mmTxt" aria-live="polite" hidden></div>
 <div class="why" id="why" hidden></div>
 <p class="mantra serif" id="mantra"></p>
 </div>
@@ -284,6 +293,10 @@ steady:'<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/>',
 thr:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 1 1 2 2 3 2 0-2-1-4 0-6z"/>',
 int:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
 mix:'<path d="M3 17h4l3-9 4 9 3-5h4"/>',
+know:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/>',
+nut:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>',
+mot:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 1 1 2 2 3 2 0-2-1-4 0-6z"/>',
+chev:'<path d="M6 9l6 6 6-6"/>',
 f1:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01"/><path d="M8.5 16.5c2-2 5-2 7 0"/>',
 f2:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01"/><path d="M8.5 16c2-1 5-1 7 0"/>',
 f3:'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01"/><path d="M9 15h6"/>',
@@ -312,25 +325,14 @@ const RPE=['2–3','3–4','5–6','7','8–9'];
 let feel=3,sick=false,last=null,MM=null;
 const MANTRA=['Be here now.','Visualise. Practice. Optimise. Repeat.','Adapt what is useful. Discard what is useless. Add what is your own.','Master the elements, don\'t fight them.','Power. Position. Preparation.','Today\'s target is the right target.'];
 
-const AX={R:-90,E:30,T:150},RR=82,CX=120;
-const pt=(deg,r)=>[CX+r*Math.cos(deg*Math.PI/180),CX+r*Math.sin(deg*Math.PI/180)];
 const SC={green:'#3ccf7e',amber:'#f2b84b',red:'#ff4d3d'};
-const NM={R:'REALITY',T:'TIME',E:'ELEMENTS'};
-{let g='';for(let i=0;i<72;i++){const a=i*5,[x1,y1]=pt(a,105),[x2,y2]=pt(a,i%6?107:109);g+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#f4efe8" stroke-opacity="${i%6?.15:.4}" stroke-width=".6"/>`}document.getElementById('ticks').innerHTML=g;
- let gr='';[20.5,41,61.5,82].forEach(r=>{gr+=`<polygon points="${['R','E','T'].map(k=>pt(AX[k],r).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#c9b8f2" stroke-opacity="${r===82?.35:.12}" stroke-width=".7"/>`;gr+=`<circle cx="120" cy="120" r="${r}" fill="none" stroke="#f4efe8" stroke-opacity=".04"/>`});
- ['R','E','T'].forEach(k=>{const [x,y]=pt(AX[k],RR);gr+=`<line x1="120" y1="120" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#c9b8f2" stroke-opacity=".18" stroke-width=".7"/>`});
- document.getElementById('grid').innerHTML=gr}
-function radar(v,overall){
- const pts=['R','E','T'].map(k=>pt(AX[k],RR*v[k][0]/100));
- let h=`<polygon class="poly" points="${pts.map(q=>q.map(n=>n.toFixed(1)).join(',')).join(' ')}"/>`;
- const lab={R:[120,28,'middle'],T:[42,176,'start'],E:[184,176,'end']};
- ['R','T','E'].forEach(k=>{const [x,y]=pt(AX[k],RR*v[k][0]/100),[lx,ly,an]=lab[k],c=SC[v[k][1]];
-  h+=`<g class="tri" data-k="${k}" tabindex="0" role="button" aria-label="${NM[k]} ${v[k][0]} of 100"><circle class="hit" cx="${lx}" cy="${ly}" r="22"/><circle class="vd" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${c}" filter="url(#glow)"/><text class="ax" x="${lx}" y="${ly}" text-anchor="${an}">${NM[k]} <tspan class="sc" fill="${c}" dx="3">${v[k][0]}</tspan></text></g>`});
- h+=`<g class="tri" data-k="H" tabindex="0" role="button" aria-label="Heart, overall ${overall}"><circle cx="120" cy="120" r="26" fill="#e8352a" opacity=".12"/><g class="pulse"><circle cx="120" cy="120" r="19" fill="url(#core)" filter="url(#glow)"/></g><text class="hs" x="120" y="123">${overall}</text><text class="hl" x="120" y="131">HEART</text></g>`;
- document.getElementById('rd').innerHTML=h;
+let OPEN=null;
+function showMM(k){
+ if(!MM)return;OPEN=OPEN===k?null:k;
+ document.querySelectorAll('.mb,.ob').forEach(x=>x.setAttribute('aria-expanded',x.dataset.k===OPEN));
+ const t=$('mmTxt');if(!OPEN){t.hidden=true;return}
+ const m=MM[OPEN];t.hidden=false;t.innerHTML=`${I(m[2])}<div><b>${esc(m[0])}</b>${Array.isArray(m[1])?'<ul>'+m[1].map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':esc(m[1])}</div>`;
 }
-function showMM(k){if(!MM)return;document.querySelectorAll('.tri').forEach(g=>g.classList.toggle('sel',g.dataset.k===k));$('mmTxt').innerHTML=`${I(k)}<div><b>${esc(MM[k][0])}</b>${esc(MM[k][1])}</div>`}
-
 function drawChips(){
  $('sess').innerHTML=SESS.map(s=>`<button type="button" data-s="${s[0]}" aria-label="${s[1]}" aria-pressed="${S.sess===s[0]}">${I(s[0])}${SHORT[s[0]]||s[1]}</button>`).join('');
  $('feel').innerHTML=FEEL.map(f=>`<button type="button" data-f="${f[0]}" aria-label="${f[1]}" title="${f[1]}" aria-pressed="${feel===f[0]&&!sick}">${I('f'+f[0])}</button>`).join('')+`<button type="button" class="sick" data-f="sick" aria-label="Sick" title="Sick" aria-pressed="${sick}">${I('sick')}</button>`;
@@ -390,8 +392,7 @@ $('useTown').addEventListener('click',async()=>{const n=$('town').value.trim();i
  try{const [lat,lon,label]=await geocode(n);const w=await weather(lat,lon,label);S.loc={lat,lon,label,ts:Date.now()};save();compute(w)}
  catch(e){$('st').textContent='';$('fbMsg').textContent='Couldn\'t find "'+n+'". Try a bigger town nearby:';$('manual').hidden=false}});
 $('go').addEventListener('click',go);
-$('mm').addEventListener('click',e=>{const g=e.target.closest('.tri');if(g)showMM(g.dataset.k)});
-$('mm').addEventListener('keydown',e=>{const g=e.target.closest('.tri');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showMM(g.dataset.k)}});
+document.querySelector('.mx2').addEventListener('click',e=>{const g=e.target.closest('.mb,.ob');if(g)showMM(g.dataset.k)});
 {const d=new Date();$('mantra').textContent=MANTRA[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%MANTRA.length]}
 $('useManual').addEventListener('click',()=>{const t=+$('t').value,rh=+$('rh').value;if(!$('t').value||!rh)return;$('manual').hidden=true;compute({t,rh,cc:50,day:1,wind:5,pm:null,where:'manual weather'})});
 
@@ -443,9 +444,26 @@ function compute(w){
  const rV=sick?10:Math.max(10,100-fp*25);
  const tV=Math.max(10,100-(dur>60&&heat>=2.5?15:0)-(status==='amber'?20:0)-(status==='red'?60:0));
  const eV=Math.max(10,Math.round(100-(heat+sun+(w.wind>20?1:0)+(p.terr||0))*7-(w.pm!=null&&w.pm>37.5?15:0)-(w.pm!=null&&w.pm>75?30:0)));
- radar({R:[rV,rS],T:[tV,tS],E:[eV,eS]},Math.round((rV+tV+eV)/3));
- MM={R:['Reality · past, present, future',why.R],T:['Time · power, position, preparation',why.T],E:['Elements · weather, tech, terrain',why.E+(p.hr==='wrist'?' Wrist HR can lock onto cadence: trust pace and feel if it looks odd.':'')],H:['Heart · knowledge, nutrition, motivation',why.H]};
- showMM('H');
+ const overall=Math.round((rV+tV+eV)/3);$('hb').textContent='Heart '+overall;
+ const IN=[['R','Reality',rV,rS],['T','Time',tV,tS],['E','Elements',eV,eS]];
+ $('inn').innerHTML=IN.map(x=>`<button type="button" class="mb" data-k="${x[0]}" aria-expanded="false" aria-label="${x[1]} ${x[2]} of 100, tap for details"><i class="dt" style="background:${SC[x[3]]}"></i><span class="nm">${x[1].toUpperCase()}</span><span class="sv" style="color:${SC[x[3]]}">${x[2]}</span>${I('chev','cv')}</button>`).join('');
+ const OUT=[['K','Knowledge','know'],['N','Nutrition','nut'],['M','Motivation','mot']];
+ $('out').innerHTML=OUT.map(x=>`<button type="button" class="ob" data-k="${x[0]}" aria-expanded="false">${I(x[2])}${x[1]}</button>`).join('');
+ const kn=[];
+ if(td>=24)kn.push(`Dew point ${td.toFixed(0)}°C: sweat can barely evaporate, so heart rate climbs at the same pace. Run today by heart rate and feel, not watch pace.`);
+ else if(td>=20)kn.push(`Humid air (dew point ${td.toFixed(0)}°C) costs about ${heat.toFixed(1)}%. Slower pace at the same effort still builds the same fitness.`);
+ else kn.push('Cooler, drier air today. A good day to see your true pace.');
+ if(w.pm!=null&&w.pm>37.5)kn.push(`PM2.5 is ${Math.round(w.pm)}. Keep hard efforts short and choose a route away from traffic.`);
+ if(p.hr==='wrist')kn.push('Wrist HR can lock onto your step rate. If HR looks odd, trust pace and feel.');
+ kn.push('Easy days easy, hard days hard: most of your running should feel conversational.');
+ const nu=[];
+ if(zi>=2||dur>60)nu.push('Before: 30–60 g carbs and 500 ml with electrolytes, 30–60 min before you start.');
+ nu.push(`During: about ${fl} ml per hour${heat>=2.5?' with electrolytes':''}${dur>60?', plus '+(dur>90?'60–90':'30–60')+' g carbs per hour':''}.`);
+ nu.push('After: within 30 min, protein (20–30 g) with carbs, and drink back what you lost.');
+ const mo=[status==='green'?'Green light. Trust the work and execute.':status==='amber'?'Adapting is a skill. Hitting today\'s numbers is a win.':'Rest is part of the plan. Recovery today protects the next key session.',$('mantra').textContent];
+ MM={R:['Reality · past, present, future',why.R,'R'],T:['Time · power, position, preparation',why.T,'T'],E:['Elements · weather, tech, terrain',why.E,'E'],
+  K:['Knowledge · learn from today',kn,'know'],N:['Nutrition · fuel today\'s session',nu,'nut'],M:['Motivation · today\'s focus',mo,'mot']};
+ OPEN=null;$('mmTxt').hidden=true;
 
  $('card').hidden=false;$('cpd').textContent='';
  last={w,cap,heat,zone:z[0],status,pace:$('oP').textContent};
