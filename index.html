@@ -107,7 +107,7 @@ html[lang=th] *{letter-spacing:0!important}
 <div class="chips sess" id="sess"></div>
 <p class="lab" id="labFeel">How you feel</p>
 <div class="chips feel" id="feel"></div>
-<div class="row" id="planRow" style="margin-top:0"><div><label for="pp">Plan pace /km</label><input id="pp"></div><div><label for="rd">Rep distance</label><input id="rd"></div></div>
+<div class="row" id="planRow" style="margin-top:0"><div><label for="pp">Plan pace /km</label><input id="pp"></div><div><label for="rd">Rep distance</label><input id="rd"></div><div><label for="rhr">Resting HR</label><input id="rhr"></div></div>
 <button class="pri" id="go" type="button" aria-label="Get today's zones"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg><span>Get today's zones</span></button>
 <p class="status" id="st"></p>
 <div id="manual" hidden>
@@ -152,6 +152,28 @@ html[lang=th] *{letter-spacing:0!important}
 #tgR b{font-weight:600}
 #tgS i{font-style:normal;color:var(--tz,var(--ink))}
 #tgW{color:#f2b84b}
+#planRow{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}
+#planRow label{font-size:12px}
+#planRow .pkb{font-size:16px}
+.bt{padding:16px 0 4px;border-top:1px solid var(--line);margin-top:12px}
+.bth{display:flex;justify-content:space-between;align-items:center;min-height:36px}
+#btL{margin:0;font-size:12px;letter-spacing:.14em;color:var(--lav)}
+#btNow{min-height:36px;padding:4px 12px;font-size:13px}
+.btb{display:flex;align-items:flex-end;gap:3px;overflow-x:auto;padding:18px 0 4px;scrollbar-width:none;height:120px;scroll-behavior:smooth}
+.btb::-webkit-scrollbar{display:none}
+.btb button{flex:0 0 26px;min-height:0;height:100%;padding:0;border:0;border-radius:6px;background:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.btb button i{display:block;width:16px;border-radius:4px;background:var(--bc);opacity:.85}
+.btb button span{font-size:10px;color:var(--mut);font-variant-numeric:tabular-nums}
+.btb button.best i{opacity:1;box-shadow:0 0 0 2px var(--ink)}
+.btb button[aria-pressed=true] span{color:var(--ink);font-weight:600}
+.btb button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--lav)}
+.dsep{flex:0 0 1px;align-self:stretch;background:var(--line);position:relative;margin:0 8px 0 4px}
+.dsep em{position:absolute;top:-16px;left:4px;font-size:10px;font-style:normal;color:var(--mut);white-space:nowrap;letter-spacing:.06em}
+.cta{display:grid;gap:10px;margin-top:14px}
+.cbtn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
+.cbtn.pri{color:#0b0a0c}
+.cbtn[hidden]{display:none}
+.sw{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
 </style>
 <style>
 .ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -304,6 +326,7 @@ html[lang=th] *{letter-spacing:0!important}
 <div><span class="mi meter" id="oR"></span><small id="oRt">Effort</small></div>
 <div><span class="mi drops" id="oF"></span><small id="oFt">Drink /h</small></div>
 </div>
+<div class="bt" id="bt" hidden><div class="bth"><p id="btL">Best time to run</p><button type="button" id="btNow" hidden>Back to now</button></div><div class="btb" id="btb" role="group" aria-labelledby="btL"></div><p class="hint" id="btN"></p></div>
 <details class="race" id="race"><summary><span>Race targets today</span></summary>
 <div class="rt" id="rt"></div>
 <div id="sp" hidden>
@@ -325,6 +348,7 @@ html[lang=th] *{letter-spacing:0!important}
 <p class="mantra serif" id="mantra"></p>
 </div>
 <div class="acts"><button id="copy" type="button">Copy for LINE</button><p class="status" id="cpd"></p></div>
+<div class="cta"><a id="coachBtn" class="cbtn pri" href="https://trinirvana.com" target="_blank" rel="noopener">Get coached by Tri Nirvana</a><a id="fbBtn" class="cbtn" target="_blank" rel="noopener" hidden>Send feedback</a></div>
 </section>
 
 <style>
@@ -345,6 +369,9 @@ details[open].box summary::after{content:"–"}
 <button id="logBtn" type="button" style="width:100%">Save</button>
 <p class="status" id="logMsg"></p>
 <ul class="hist" id="hist"></ul>
+<div class="sw"><p class="lab" id="swL">Sweat test</p><p class="hint" id="swH">Weigh yourself just before and just after a run, towel-dried, no toilet stops.</p>
+<div class="row"><div><label for="swB">Weight before</label><input id="swB"></div><div><label for="swA">Weight after</label><input id="swA"></div><div><label for="swD">Drank during</label><input id="swD"></div><div><label for="swM">Run time</label><input id="swM"></div></div>
+<button id="swBtn" type="button" style="width:100%">Work out my sweat rate</button><p class="status" id="swR"></p><ul class="hist" id="swHist"></ul></div>
 </details>
 
 <details class="box" id="settings" hidden>
@@ -371,6 +398,12 @@ details[open].box summary::after{content:"–"}
 <script>
 {
 const $=id=>document.getElementById(id);
+// ---- Settings for the owner: fill these in ----
+// umami: website ID from cloud.umami.is (cookie-free usage stats). line: LINE OA link for coaching. feedback: link for feedback (defaults to the LINE link).
+const CFG={umami:'',umamiSrc:'https://cloud.umami.is/script.js',line:'',feedback:'',site:'https://trinirvana.com'};
+if(CFG.umami){const sc=document.createElement('script');sc.defer=true;sc.src=CFG.umamiSrc;sc.dataset.websiteId=CFG.umami;document.head.appendChild(sc)}
+const track=(n,d)=>{try{if(window.umami)window.umami.track(n,d)}catch(e){}};
+window.addEventListener('appinstalled',()=>track('installed'));
 const KEY='tn-az-v2';
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S)S={p:null,log:[],sess:'easy',place:''};
@@ -382,7 +415,7 @@ const TX={
  en:{
   hiT:"Today's <i>zones</i>",hello0:"Your targets, tuned to the air you'll run in.",hello:n=>`Hi ${n}. Pick your session and tap.`,
   setupH:'Set up once',setupHint:'From your latest test. Never asked again.',name:'Name',namePh:'Your name',thr:'Threshold pace /km',lthr:'Threshold HR',save:'Save',
-  setupErr:'Set your threshold pace and threshold HR.',plan:'Plan pace /km',rep:'Rep distance',pkDone:'Done',pkClr:'Clear',pkSet:'Set',m:'m',tgL:"Today's target",tgS:(p,h,z)=>`Plan ${p} · conditions ${h}% · <i>${z}</i>`,tgR:(d,x,c)=>`Each ${d}: <b>${x}</b> (cool ${c})`,tgH:h=>`Back off if HR goes over ${h}`,tgRed:'Red light today: think about moving this session.',tgAmb:'Amber today: start at the slow end and build into it.',copyT:(x,p)=>`Target: ${x}/km (plan ${p})`,copyR:(d,x)=>`${d} in ${x}`,athlete:'Athlete',
+  setupErr:'Set your threshold pace and threshold HR.',plan:'Plan pace /km',rep:'Rep distance',pkDone:'Done',pkClr:'Clear',pkSet:'Set',m:'m',tgL:"Today's target",tgS:(p,h,z)=>`Plan ${p} · conditions ${h}% · <i>${z}</i>`,tgR:(d,x,c)=>`Each ${d}: <b>${x}</b> (cool ${c})`,tgH:h=>`Back off if HR goes over ${h}`,tgRed:'Red light today: think about moving this session.',tgAmb:'Amber today: start at the slow end and build into it.',copyT:(x,p)=>`Target: ${x}/km (plan ${p})`,copyR:(d,x)=>`${d} in ${x}`,coach:'Get coached by Tri Nirvana',fb:'Send feedback',btL:'Best time to run',btToday:'Today',btTom:'Tomorrow',btNow:'Back to now',at:x=>`planned for ${x.toLowerCase()}`,btTap:'Tap an hour to plan your run for it.',btBest:(d,h,p)=>`${d}: ${h} (${p}%)`,rhr:'Resting HR',whyRhr:(v,b,d)=>` Resting HR ${v}, ${d>0?'+':''}${d} vs your usual ${b}.`,rhrBase:n=>` Resting HR saved. ${n} more morning${n>1?'s':''} to learn your normal.`,swL:'Sweat test',swH:'Weigh yourself just before and just after a run, towel-dried, no toilet stops.',swB:'Weight before',swA:'Weight after',swD:'Drank during',swM:'Run time',swBtn:'Work out my sweat rate',swNeed:'Set all four wheels first.',swBad:'Weight after is higher than before plus what you drank. Check the numbers.',swRes:(r,pc,na,dr)=>`Sweat rate ${r} L/h · lost ${pc}% of body weight · about ${na} mg sodium/h at average sweat saltiness. In similar heat, drink about ${dr} ml/h.`,swWarn:' Over 2% lost: performance drops. Drink more next time.',swHist:(d,r,tt)=>`${d} · ${r} L/h${tt!=null?' · '+tt+'°C':''}`,n4:d=>`Drink figure is from your sweat test on ${d}.`,athlete:'Athlete',
   session:'Session',feel:'How you feel',go:"Get today's zones",
   fbNoLoc:"Couldn't get your location. Type your town instead:",fbOffline:'You look offline. Enter the weather by hand:',fbWx:"Weather service didn't answer. Try again, or type your town:",fbNotFound:n=>`Couldn't find "${n}". Try a bigger town nearby:`,
   town:'Town or area',townPh:'e.g. Pattaya',useTown:'Use this place',manualSum:'No internet? Enter weather by hand',temp:'Temperature °C',hum:'Humidity %',useManual:'Use these',
@@ -428,7 +461,7 @@ const TX={
  th:{
   hiT:'<i>โซน</i>วันนี้',hello0:'เป้าหมายของคุณ ปรับตามอากาศที่คุณจะวิ่งจริง',hello:n=>`สวัสดี ${n} เลือกเซสชันแล้วแตะเลย`,
   setupH:'ตั้งค่าครั้งเดียว',setupHint:'ใช้ค่าจากการทดสอบล่าสุด ตั้งครั้งเดียวจบ',name:'ชื่อ',namePh:'ชื่อของคุณ',thr:'Threshold pace (นาที/กม.)',lthr:'Threshold HR',save:'บันทึก',
-  setupErr:'ตั้ง threshold pace และ threshold HR',plan:'Pace ตามแผน /กม.',rep:'ระยะต่อรอบ',pkDone:'เสร็จ',pkClr:'ล้าง',pkSet:'ตั้งค่า',m:'ม.',tgL:'เป้าวันนี้',tgS:(p,h,z)=>`แผน ${p} · ปรับตามสภาพ ${h}% · <i>${z}</i>`,tgR:(d,x,c)=>`รอบละ ${d}: <b>${x}</b> (อากาศเย็น ${c})`,tgH:h=>`ถ้าชีพจรเกิน ${h} ให้ผ่อนลง`,tgRed:'วันนี้ไฟแดง: ควรเลื่อนเซสชันนี้ไปก่อน',tgAmb:'วันนี้ไฟเหลือง: เริ่มที่ฝั่งช้าแล้วค่อยเพิ่ม',copyT:(x,p)=>`เป้า: ${x}/กม. (แผน ${p})`,copyR:(d,x)=>`${d} ใน ${x}`,athlete:'นักวิ่ง',
+  setupErr:'ตั้ง threshold pace และ threshold HR',plan:'Pace ตามแผน /กม.',rep:'ระยะต่อรอบ',pkDone:'เสร็จ',pkClr:'ล้าง',pkSet:'ตั้งค่า',m:'ม.',tgL:'เป้าวันนี้',tgS:(p,h,z)=>`แผน ${p} · ปรับตามสภาพ ${h}% · <i>${z}</i>`,tgR:(d,x,c)=>`รอบละ ${d}: <b>${x}</b> (อากาศเย็น ${c})`,tgH:h=>`ถ้าชีพจรเกิน ${h} ให้ผ่อนลง`,tgRed:'วันนี้ไฟแดง: ควรเลื่อนเซสชันนี้ไปก่อน',tgAmb:'วันนี้ไฟเหลือง: เริ่มที่ฝั่งช้าแล้วค่อยเพิ่ม',copyT:(x,p)=>`เป้า: ${x}/กม. (แผน ${p})`,copyR:(d,x)=>`${d} ใน ${x}`,coach:'ให้ Tri Nirvana โค้ชคุณ',fb:'ส่งความคิดเห็น',btL:'เวลาวิ่งที่ดีที่สุด',btToday:'วันนี้',btTom:'พรุ่งนี้',btNow:'กลับไปตอนนี้',at:x=>`วางแผนไว้ ${x}`,btTap:'แตะชั่วโมงเพื่อวางแผนวิ่งเวลานั้น',btBest:(d,h,p)=>`${d}: ${h} (${p}%)`,rhr:'ชีพจรขณะพัก',whyRhr:(v,b,d)=>` ชีพจรขณะพัก ${v} (${d>0?'+':''}${d} จากค่าปกติ ${b})`,rhrBase:n=>` บันทึกชีพจรขณะพักแล้ว อีก ${n} เช้าจะรู้ค่าปกติของคุณ`,swL:'ทดสอบเหงื่อ',swH:'ชั่งน้ำหนักก่อนและหลังวิ่งทันที เช็ดตัวให้แห้ง และไม่เข้าห้องน้ำระหว่างนั้น',swB:'น้ำหนักก่อนวิ่ง',swA:'น้ำหนักหลังวิ่ง',swD:'ดื่มระหว่างวิ่ง',swM:'เวลาวิ่ง',swBtn:'คำนวณอัตราเหงื่อ',swNeed:'ตั้งค่าให้ครบทั้งสี่ช่องก่อน',swBad:'น้ำหนักหลังวิ่งมากกว่าก่อนวิ่งรวมน้ำที่ดื่ม ลองตรวจตัวเลขอีกครั้ง',swRes:(r,pc,na,dr)=>`อัตราเหงื่อ ${r} ลิตร/ชม. · น้ำหนักลด ${pc}% · โซเดียมประมาณ ${na} มก./ชม. (ความเค็มเหงื่อเฉลี่ย) ในอากาศใกล้เคียงกัน ควรดื่มประมาณ ${dr} มล./ชม.`,swWarn:' ลดเกิน 2% ประสิทธิภาพจะตก ครั้งหน้าดื่มให้มากขึ้น',swHist:(d,r,tt)=>`${d} · ${r} ลิตร/ชม.${tt!=null?' · '+tt+'°C':''}`,n4:d=>`ปริมาณน้ำคำนวณจากการทดสอบเหงื่อวันที่ ${d}`,athlete:'นักวิ่ง',
   session:'เซสชัน',feel:'วันนี้รู้สึกอย่างไร',go:'ดูโซนวันนี้',
   fbNoLoc:'หาตำแหน่งไม่ได้ พิมพ์ชื่อเมืองแทน:',fbOffline:'ดูเหมือนออฟไลน์อยู่ ใส่ข้อมูลอากาศเอง:',fbWx:'บริการข้อมูลอากาศไม่ตอบ ลองใหม่ หรือพิมพ์ชื่อเมือง:',fbNotFound:n=>`ไม่พบ "${n}" ลองเมืองใหญ่ที่อยู่ใกล้ๆ:`,
   town:'เมืองหรือพื้นที่',townPh:'เช่น Pattaya',useTown:'ใช้สถานที่นี้',manualSum:'ไม่มีเน็ต? ใส่ข้อมูลอากาศเอง',temp:'อุณหภูมิ °C',hum:'ความชื้น %',useManual:'ใช้ค่านี้',
@@ -475,7 +508,7 @@ const t=k=>(TX[LANG]&&TX[LANG][k]!==undefined?TX[LANG][k]:TX.en[k]);
 const locName=l=>!l||l==='your location'||l==='@loc'?t('locHere'):l==='your last location'||l==='@last'?t('locLast'):l==='manual weather'||l==='@manual'?t('locManual'):l;
 // [selector, key, what] for fixed text on the page
 const STATIC=[['#hiT','hiT','html'],['#setup h2','setupH'],['#setup .hint','setupHint'],['label[for=nm]','name'],['#nm','namePh','ph'],['label[for=thr]','thr'],['label[for=lthr]','lthr'],['#saveSetup','save'],
- ['#labSess','session'],['label[for=pp]','plan'],['label[for=rd]','rep'],['#tgL','tgL'],['#labFeel','feel'],['#go span','go'],['#go','go','aria'],['label[for=town]','town'],['#town','townPh','ph'],['#useTown','useTown'],['#manual summary','manualSum'],['label[for=t]','temp'],['label[for=rh]','hum'],['#useManual','useManual'],
+ ['#labSess','session'],['label[for=rhr]','rhr'],['#coachBtn','coach'],['#fbBtn','fb'],['#btL','btL'],['#btNow','btNow'],['#swL','swL'],['#swH','swH'],['label[for=swB]','swB'],['label[for=swA]','swA'],['label[for=swD]','swD'],['label[for=swM]','swM'],['#swBtn','swBtn'],['label[for=pp]','plan'],['label[for=rd]','rep'],['#tgL','tgL'],['#labFeel','feel'],['#go span','go'],['#go','go','aria'],['label[for=town]','town'],['#town','townPh','ph'],['#useTown','useTown'],['#manual summary','manualSum'],['label[for=t]','temp'],['label[for=rh]','hum'],['#useManual','useManual'],
  ['#oH+small','hr'],['#race summary span','raceSum'],['#spMode [data-m=even]','even'],['#spMode [data-m=neg]','neg'],['#spAmt [data-a="0.02"]','gentle'],['#spAmt [data-a="0.04"]','strong'],
  ['#labIn','inside'],['#labOut','outside'],['#copy','copy'],
  ['#after summary','afterSum'],['#after .hint','afterHint'],['label[for=aHr]','avgHr'],['label[for=aHit]','paceTarget'],['#aHit [value=hit]','hit'],['#aHit [value=fast]','fast'],['#aHit [value=miss]','miss'],['#logBtn','logSave'],
@@ -622,9 +655,9 @@ $('saveSet').addEventListener('click',()=>{
 const local=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 async function weather(lat,lon,label){
  const st=$('st');st.textContent=t('gettingWx');
- const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,cloud_cover,wind_speed_10m,is_day&timezone=auto`);
- if(!r.ok)throw new Error('wx');const c=(await r.json()).current;
- const w={t:c.temperature_2m,rh:c.relative_humidity_2m,cc:c.cloud_cover,day:c.is_day,wind:c.wind_speed_10m,pm:null,where:label};
+ const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,cloud_cover,wind_speed_10m,is_day&hourly=temperature_2m,relative_humidity_2m,cloud_cover,wind_speed_10m,is_day&forecast_days=2&timezone=auto`);
+ if(!r.ok)throw new Error('wx');const j=await r.json(),c=j.current;
+ const w={t:c.temperature_2m,rh:c.relative_humidity_2m,cc:c.cloud_cover,day:c.is_day,wind:c.wind_speed_10m,pm:null,where:label,hourly:j.hourly||null,now:c.time||null};
  try{const q=await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=pm2_5&timezone=auto`);if(q.ok)w.pm=(await q.json()).current.pm2_5}catch(e){}
  st.textContent='';return w;
 }
@@ -644,29 +677,32 @@ async function go(){
   else{try{[lat,lon]=await pos()}catch(e){if(S.loc){[lat,lon,label]=[S.loc.lat,S.loc.lon,'@last']}else throw e}}
   const w=await weather(lat,lon,label);
   if(!S.place){S.loc={lat,lon,label,ts:Date.now()};save()}
-  compute(w);
+  compute(w);loaded('gps');
  }catch(e){$('st').textContent='';$('fbMsg').textContent=lat?t('fbWx'):t('fbNoLoc');$('manual').hidden=false}
 }
 $('useTown').addEventListener('click',async()=>{const n=$('town').value.trim();if(!n)return;$('st').textContent=t('findingN')(n);$('manual').hidden=true;
- try{const [lat,lon,label]=await geocode(n);const w=await weather(lat,lon,label);S.loc={lat,lon,label,ts:Date.now()};save();compute(w)}
+ try{const [lat,lon,label]=await geocode(n);const w=await weather(lat,lon,label);S.loc={lat,lon,label,ts:Date.now()};save();compute(w);loaded('town')}
  catch(e){$('st').textContent='';$('fbMsg').textContent=t('fbNotFound')(n);$('manual').hidden=false}});
 $('go').addEventListener('click',go);
-$('rt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.r;RSEL=RSEL===i?null:i;drawRace()});
-$('spMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.spm=b.dataset.m;save();drawSplits()});
+$('rt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.r;RSEL=RSEL===i?null:i;drawRace();if(RSEL!=null)track('race_open',{race:RACES[i][0]})});
+$('spMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.spm=b.dataset.m;save();drawSplits();track('splits',{mode:S.spm})});
 $('spAmt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.spa=b.dataset.a;save();drawSplits()});
 $('zt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showZone(+b.dataset.z)});
 $('zt').addEventListener('keydown',e=>{if(!ZV)return;if(e.key==='ArrowRight'){e.preventDefault();showZone(Math.min(PZ.length-1,ZV.sel+1));$('zt').children[ZV.sel].focus()}if(e.key==='ArrowLeft'){e.preventDefault();showZone(Math.max(0,ZV.sel-1));$('zt').children[ZV.sel].focus()}});
 {let x0=null;$('hero').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
  $('hero').addEventListener('touchend',e=>{if(x0==null||!ZV)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)showZone(Math.max(0,Math.min(PZ.length-1,ZV.sel+(dx<0?1:-1))))},{passive:true})}
 document.querySelector('.mx2').addEventListener('click',e=>{const g=e.target.closest('.mb,.ob');if(g)showMM(g.dataset.k)});
-$('useManual').addEventListener('click',()=>{const t=+$('t').value,rh=+$('rh').value;if(!$('t').value||!rh)return;$('manual').hidden=true;compute({t,rh,cc:50,day:1,wind:5,pm:null,where:'@manual'})});
+$('useManual').addEventListener('click',()=>{const t=+$('t').value,rh=+$('rh').value;if(!$('t').value||!rh)return;$('manual').hidden=true;compute({t,rh,cc:50,day:1,wind:5,pm:null,where:'@manual'});loaded('manual')});
 
 function compute(w){
  const p=S.p,thr=toSec(p.thr),lthr=p.lthr,coef=+p.coef||1;
  const s=SESS.find(x=>x[0]===S.sess)||SESS[0];let zi=s[3];const dur=s[2];
  const td=dew(w.t,w.rh),heat=heatPct(w.t,td)*coef;
  const fp=sick?9:FEEL.find(f=>f[0]===feel)[2];
+ if(!w.at&&w.hourly)NOWW=w;
  let status=sick||fp>=3?'red':fp>=1?'amber':'green';
+ const RH=rhrInfo();if(RH&&RH.d!=null){if(RH.d>=10)status='red';else if(RH.d>=5&&status==='green')status='amber'}
+ const RDY=status;
  const why={R:'',T:'',E:'',H:''};
  let pct=heat;let ex=[];const EX=t('ex');
  const sun=w.day&&w.cc<30?1.5:w.day&&w.cc<70?.5:0;if(sun){pct+=sun;ex.push(EX.sun)}
@@ -680,31 +716,32 @@ function compute(w){
  if(status==='red'){hlz=[S.p.zs==='8020'?1:0];zi=hlz[0]}
  const m=1+pct/100,z=PZ[zi];
  const cap=Math.round(lthr*(z[4]||z[3]))+(dur>60&&heat>=2.5&&(z[4]||1)<=.90?3:0)-(status==='amber'?3:0);
- const fl=Math.round(Math.min(1000,Math.max(400,400+heat*70+(sun>1?100:0)))/50)*50;
+ let fl=Math.round(Math.min(1000,Math.max(400,400+heat*70+(sun>1?100:0)))/50)*50;
+ if(S.sweat){const adj=S.sweat.heat!=null?1+(heat-S.sweat.heat)*0.04:1;fl=Math.round(Math.min(1200,Math.max(300,S.sweat.rate*800*adj))/50)*50}
 
  why.E=t('whyE')(w.t.toFixed(1),Math.round(w.rh),td.toFixed(1),locName(w.where),w.pm!=null?Math.round(w.pm):null,heat.toFixed(1),ex);
  if(w.pm!=null&&w.pm>75)why.E+=t('pmPoor');
  else if(w.pm!=null&&w.pm>37.5)why.E+=t('pmHigh');
- why.R=sick?t('whySick'):t('whyFeel')(t('feelN')[feel])+(status==='amber'?t('whyAmber'):'');
+ why.R=(sick?t('whySick'):t('whyFeel')(t('feelN')[feel]))+(RH?(RH.d!=null?t('whyRhr')(RH.v,RH.b,RH.d):t('rhrBase')(RH.need)):'')+(status==='amber'?t('whyAmber'):'');
  why.T=status==='red'?t('whyTRed')(s[1]):t('whyT')(s[1],dur,fmt(thr))+(status==='amber'?t('whyTAmber'):'');
  why.H=t('whyH')(fl,heat>=2.5)+(status==='green'?t('hG'):status==='amber'?t('hA'):t('hR'));
 
  const col={green:'#3ccf7e',amber:'#f2b84b',red:'#ff4d3d'}[status];
  $('card').style.setProperty('--st',col);$('ring').style.strokeDashoffset={green:0,amber:120,red:240}[status];$('dot').textContent=t('dot')[status];
  $('call').textContent=t('call')[status];
- $('sub').textContent=`${p.name} · ${status==='red'?t('easy'):s[1]} · ${pct>=0?'+':''}${pct.toFixed(1)}% ${t('vsBase')}`;
- ZV={thr,m,lthr,status,dur,heat,hlz,me:1+envPct/100};drawZones();drawTarget();drawRace();
+ $('sub').textContent=`${p.name} · ${status==='red'?t('easy'):s[1]} · ${pct>=0?'+':''}${pct.toFixed(1)}% ${t('vsBase')}`+(w.at?` · ${t('at')(dayLab(w.at)+' '+w.at.slice(11,16))}`:'');
+ ZV={thr,m,lthr,status,dur,heat,hlz,me:1+envPct/100};drawZones();drawTarget();drawRace();drawBest(w,dur);
  $('iH').innerHTML=I('heart');
  const nd=Math.max(1,Math.round(fl/250));$('oF').innerHTML=Array.from({length:nd},()=>I('drop','full')).join('');$('oFt').textContent=fl+(LANG==='th'?' มล./ชม.':' ml /h');
  $('heatB').innerHTML=pct>0.05?I('temp')+t('heatB')(pct.toFixed(1)):t('noAdj');
  const sky=!w.day?'moon':w.cc<30?'sun':w.cc<70?'sun':'cloud';const pmC=w.pm==null?'#5d5762':w.pm>75?'#ff4d3d':w.pm>37.5?'#f2b84b':'#3ccf7e';
  $('wx').innerHTML=`<div>${I('temp')}<span>${Math.round(w.t)}°</span></div><div>${I('drop')}<span>${Math.round(w.rh)}%</span></div><div>${I(sky)}<span>${t('sky')[!w.day?'night':w.cc<30?'sun':w.cc<70?'mixed':'cloud']}</span></div><div>${I('wind')}<span>${Math.round(w.wind)}</span></div><div>${I('air')}<i class="pmdot" style="background:${pmC}" aria-label="${t('air')}"></i></div>`;
  $('why').innerHTML=[['R',why.R],['T',why.T],['E',why.E],['H',why.H]].map(x=>`<div>${I(x[0])}<p>${esc(x[1])}</p></div>`).join('');
- const rS=sick||fp>=3?'red':fp>=1?'amber':'green';
+ const rS=RDY;
  const eS=(w.pm!=null&&w.pm>75)||heat>=7?'red':heat>=2.5||(w.pm!=null&&w.pm>37.5)?'amber':'green';
  const tS=status==='red'?'red':status==='amber'||(dur>60&&heat>=2.5)?'amber':'green';
  const LC={green:'#1f7a4a',amber:'#b9821f',red:'#b3261e'};
- const rV=sick?10:Math.max(10,100-fp*25);
+ const rV=sick?10:Math.max(10,100-fp*25-(RH&&RH.d>=10?50:RH&&RH.d>=5?25:0));
  const tV=Math.max(10,100-(dur>60&&heat>=2.5?15:0)-(status==='amber'?20:0)-(status==='red'?60:0));
  const eV=Math.max(10,Math.round(100-(heat+sun+(w.wind>20?1:0)+(p.terr||0))*7-(w.pm!=null&&w.pm>37.5?15:0)-(w.pm!=null&&w.pm>75?30:0)));
  const overall=Math.round((rV+tV+eV)/3);$('hb').textContent=t('heart')+' '+overall;
@@ -722,7 +759,7 @@ function compute(w){
  const nu=[];
  if(zi>=2||dur>60)nu.push(t('n1'));
  nu.push(t('n2')(fl,heat>=2.5,dur>60?(dur>90?'60–90':'30–60'):''));
- nu.push(t('n3'));
+ nu.push(t('n3'));if(S.sweat)nu.push(t('n4')(S.sweat.d));
  const mo=[status==='green'?t('mG'):status==='amber'?t('mA'):t('mR'),$('mantra').textContent];
  MM={R:[t('mmR'),why.R,'R'],T:[t('mmT'),why.T,'T'],E:[t('mmE'),why.E,'E'],
   K:[t('mmK'),kn,'know'],N:[t('mmN'),nu,'nut'],M:[t('mmM'),mo,'mot']};
@@ -736,7 +773,7 @@ function compute(w){
 $('copy').addEventListener('click',async()=>{
  if(!last)return;
  const tx=`${t('copyHead')}\n${$('sub').textContent}\n${$('call').textContent}\n${ZV.tg?ZV.tg.copy+'\n':''}${PZ.map(q=>`${q[0]}: ${zPace(q,ZV.thr,ZV.m)}/${t('km')}`).join('\n')}\n${t('drink')} ${$('oFt').textContent}\n${last.w.t.toFixed(1)}°C, ${t('humidity')} ${Math.round(last.w.rh)}%`;
- try{await navigator.clipboard.writeText(tx);$('cpd').textContent=t('copied')}catch(e){$('cpd').textContent=t('copyBlocked')}
+ track('copy_line');try{await navigator.clipboard.writeText(tx);$('cpd').textContent=t('copied')}catch(e){$('cpd').textContent=t('copyBlocked')}
 });
 
 function hist(){
@@ -749,7 +786,7 @@ $('logBtn').addEventListener('click',()=>{
  if(last.heat>=1.5){if(over>3||hit==='miss')c+=0.1;else if(over<-8&&hit!=='miss')c-=0.05}
  c=Math.min(1.6,Math.max(0.6,Math.round(c*100)/100));S.p.coef=c;
  S.log.push({d:local(new Date()),zone:last.zone,hr,cap:last.cap,hit,coef:c.toFixed(2)});save();
- $('sCoef').value=c.toFixed(2);hist();$('logMsg').textContent=t('logSaved')(c.toFixed(2));
+ $('sCoef').value=c.toFixed(2);hist();track('after_log',{hit});$('logMsg').textContent=t('logSaved')(c.toFixed(2));
 });
 
 // ---- Today's target: plan pace (cool conditions) x today's environment only (heat, sun, wind, route) ----
@@ -782,10 +819,58 @@ const PKS={
  temp:{cols:()=>[C(5,45,.5,1)],parse:num(1,.5),join:a=>a[0],unit:'°C'},
  rh:{cols:()=>[C(5,100)],parse:num(0,1),join:a=>a[0],unit:'%'},
  coef:{cols:()=>[C(.6,1.6,.05,2)],parse:num(2,.05),join:a=>a[0]},
+ rhr:{cols:()=>[C(30,110)],parse:num(0,1),join:a=>a[0],unit:'bpm'},
+ kg:{cols:()=>[C(35,150),C(0,9)],sep:'.',parse:v=>{if(v===''||v==null||isNaN(+v))return null;const x=Math.round(+v*10);return [String(Math.floor(x/10)),String(x%10)]},join:a=>a[0]+'.'+a[1],unit:'kg'},
+ ml:{cols:()=>[C(0,3000,50)],parse:num(0,50),join:a=>a[0],unit:'ml'},
+ min:{cols:()=>[C(10,300,5)],parse:num(0,5),join:a=>a[0],unit:'min'},
  rep:{cols:()=>[REPS.map(m=>[String(m),repL(m)])],parse:v=>[String(+v||0)],join:a=>a[0]==='0'?'':a[0],show:v=>repL(+v)}
 };
 // id: [kind, default when empty, can be cleared]
-const PKI={thr:['pace',()=>'4:30'],sThr:['pace',()=>'4:30'],lthr:['hr',()=>'165'],sLthr:['hr',()=>'165'],t:['temp',()=>'28'],rh:['rh',()=>'75'],aHr:['hr',()=>last?String(last.cap):'150'],sCoef:['coef',()=>'1.00'],pp:['pace',ppDef,1],rd:['rep',()=>'0',1]};
+// ---- Stage 2: best time to run, resting HR, sweat test, coaching links ----
+let NOWW=null,BTL=[];
+const envOf=x=>{const p=S.p,td=dew(x.t,x.rh),h=heatPct(x.t,td)*(+p.coef||1),sun=x.day&&x.cc<30?1.5:x.day&&x.cc<70?.5:0;return h+sun+(x.wind>20?1:0)+(p.terr||0)};
+const dayLab=tm=>NOWW&&NOWW.now&&tm.slice(0,10)!==NOWW.now.slice(0,10)?t('btTom'):t('btToday');
+function drawBest(w,dur){
+ const H=w.hourly;if(!H||!H.time){$('bt').hidden=true;return}
+ const ref=w.now||(NOWW&&NOWW.now)||H.time[0],nowH=ref.slice(0,13),d0=ref.slice(0,10),L=[];
+ H.time.forEach((tm,i)=>{const hr=+tm.slice(11,13);if(tm.slice(0,13)<nowH||hr<4||hr>21)return;
+  const x={t:H.temperature_2m[i],rh:H.relative_humidity_2m[i],cc:H.cloud_cover[i],wind:H.wind_speed_10m[i],day:H.is_day[i]};if(x.t==null||x.rh==null)return;
+  L.push({tm,hr,day:tm.slice(0,10)===d0?0:1,x,p:envOf(x)})});
+ if(!L.length){$('bt').hidden=true;return}
+ // coolest run window of the session's length, for today and for tomorrow
+ const n=Math.max(1,Math.ceil(dur/60)),best=[null,null];
+ for(let i=0;i<L.length;i++){const g=L.slice(i,i+n);if(g.length<n||g.some((q,k)=>q.day!==L[i].day||(k&&q.hr!==g[k-1].hr+1)))continue;
+  const a=g.reduce((q,x)=>q+x.p,0)/n;if(!best[L[i].day]||a<best[L[i].day].a)best[L[i].day]={i,a,n}}
+ const isBest=i=>best.some(b=>b&&i>=b.i&&i<b.i+b.n);
+ let html='',pd=-1;
+ L.forEach((q,i)=>{if(q.day!==pd){html+=`<b class="dsep"><em>${q.day?t('btTom'):t('btToday')}</em></b>`;pd=q.day}
+  const c=q.p<2.5?SC.green:q.p<7?SC.amber:SC.red,h=10+Math.min(Math.max(q.p,0),12)/12*62;
+  html+=`<button type="button" data-i="${i}" class="${isBest(i)?'best':''}" aria-pressed="${w.at===q.tm}" aria-label="${q.day?t('btTom'):t('btToday')} ${q.tm.slice(11,16)}, +${q.p.toFixed(1)}%" style="--bc:${c}"><i style="height:${h.toFixed(0)}px"></i><span>${q.tm.slice(11,13)}</span></button>`});
+ $('btb').innerHTML=html;BTL=L;
+ const fm=b=>`${L[b.i].tm.slice(11,16)}–${String(L[b.i+b.n-1].hr+1).padStart(2,'0')}:00`;
+ $('btN').textContent=[best[0]&&t('btBest')(t('btToday'),fm(best[0]),'+'+best[0].a.toFixed(1)),best[1]&&t('btBest')(t('btTom'),fm(best[1]),'+'+best[1].a.toFixed(1))].filter(Boolean).join(' · ')+'. '+t('btTap');
+ $('btNow').hidden=!w.at;$('bt').hidden=false;
+ const sel=$('btb').querySelector('[aria-pressed=true]')||$('btb').querySelector('.best');if(sel)$('btb').scrollLeft=Math.max(0,sel.offsetLeft-$('btb').offsetLeft-80);
+}
+$('btb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!NOWW)return;const q=BTL[+b.dataset.i];if(!q)return;
+ NOSCROLL=true;compute({...q.x,pm:NOWW.pm,where:NOWW.where,hourly:NOWW.hourly,now:NOWW.now,at:q.tm});track('plan_hour',{hour:q.hr,day:q.day})});
+$('btNow').addEventListener('click',()=>{if(NOWW){NOSCROLL=true;compute(NOWW)}});
+function rhrInfo(){const v=+$('rhr').value;if(!v)return null;const td=local(new Date());
+ const prev=(S.rhr||[]).filter(x=>x.d!==td).slice(-7).map(x=>x.v).sort((a,b)=>a-b);
+ if(prev.length<3)return {v,need:3-prev.length};const b=prev[Math.floor(prev.length/2)];return {v,b,d:v-b}}
+function loaded(src){if(!last)return;track('zones_loaded',{src,status:last.status,session:S.sess,zones:(S.p&&S.p.zs)||'tn',lang:LANG,plan:!!$('pp').value,rhr:!!$('rhr').value,app:matchMedia('(display-mode: standalone)').matches})}
+function drawSweatHist(){$('swHist').innerHTML=(S.sweats||[]).slice().reverse().map(x=>`<li>${esc(t('swHist')(x.d,x.rate.toFixed(2),x.t!=null?Math.round(x.t):null))}</li>`).join('')}
+$('swBtn').addEventListener('click',()=>{const B=+$('swB').value,A=+$('swA').value,D=$('swD').value,M=+$('swM').value;
+ if(!B||!A||D===''||!M){$('swR').textContent=t('swNeed');return}
+ const loss=B-A,tot=loss+(+D)/1000;if(tot<=0){$('swR').textContent=t('swBad');return}
+ const rate=tot/(M/60),pc=loss/B*100,dr=Math.round(Math.min(1200,Math.max(300,rate*800))/50)*50;
+ S.sweat={d:local(new Date()),rate:+rate.toFixed(2),heat:last?+last.heat.toFixed(2):null,t:last?last.w.t:null,b:B};
+ S.sweats=(S.sweats||[]).concat([S.sweat]).slice(-5);save();
+ $('swR').textContent=t('swRes')(rate.toFixed(2),pc.toFixed(1),(Math.round(rate*1000/50)*50).toLocaleString(),dr)+(pc>2?t('swWarn'):'');
+ drawSweatHist();track('sweat_test',{rate:+rate.toFixed(1)});if(last){NOSCROLL=true;compute(last.w)}});
+{const cb=$('coachBtn'),fb=$('fbBtn');cb.href=CFG.line||CFG.site;const fl=CFG.feedback||CFG.line;if(fl){fb.href=fl;fb.hidden=false}
+ cb.addEventListener('click',()=>track('coach_tap'));fb.addEventListener('click',()=>track('feedback_tap'))}
+const PKI={thr:['pace',()=>'4:30'],sThr:['pace',()=>'4:30'],lthr:['hr',()=>'165'],sLthr:['hr',()=>'165'],t:['temp',()=>'28'],rh:['rh',()=>'75'],aHr:['hr',()=>last?String(last.cap):'150'],sCoef:['coef',()=>'1.00'],pp:['pace',ppDef,1],rd:['rep',()=>'0',1],rhr:['rhr',()=>{const r=S.rhr||[];return r.length?String(r[r.length-1].v):'55'},1],swB:['kg',()=>S.sweat&&S.sweat.b?S.sweat.b.toFixed(1):'70.0'],swA:['kg',()=>{const b=+$('swB').value||(S.sweat&&S.sweat.b)||70;return (b-1).toFixed(1)}],swD:['ml',()=>'500'],swM:['min',()=>'60']};
 const VD=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
 const labOf=id=>{const l=document.querySelector(`label[for=${id}]`);return l?l.textContent:''};
 function paint(id){const inp=$(id),b=$(id+'_pk'),[k,,opt]=PKI[id],sp=PKS[k],v=VD.get.call(inp);
@@ -820,10 +905,13 @@ Object.keys(PKI).forEach(id=>{const inp=$(id);if(!inp)return;
  $(id+'_pk').addEventListener('click',()=>openPk(id));paint(id)});
 // plan pace and rep distance are for today only
 {const P=S.plan&&S.plan.d===local(new Date())?S.plan:null;$('pp').value=P?P.pp:'';$('rd').value=P?P.rd:''}
-['pp','rd'].forEach(id=>$(id).addEventListener('change',()=>{S.plan={pp:$('pp').value,rd:$('rd').value,d:local(new Date())};save();if(last){NOSCROLL=true;compute(last.w)}}));
+['pp','rd'].forEach(id=>$(id).addEventListener('change',()=>{S.plan={pp:$('pp').value,rd:$('rd').value,d:local(new Date())};save();if(id==='pp'&&$('pp').value)track('plan_set');if(last){NOSCROLL=true;compute(last.w)}}));
+{const td=local(new Date()),e=(S.rhr||[]).find(x=>x.d===td);$('rhr').value=e?String(e.v):''}
+$('rhr').addEventListener('change',()=>{const td=local(new Date()),v=+$('rhr').value;S.rhr=(S.rhr||[]).filter(x=>x.d!==td);if(v)S.rhr.push({d:td,v});S.rhr=S.rhr.slice(-30);save();if(v)track('rhr_set');if(last){NOSCROLL=true;compute(last.w)}});
+drawSweatHist();
 const _al=applyLang;applyLang=function(){_al();Object.keys(PKI).forEach(id=>$(id+'_pk')&&paint(id))};
 
-$('langBtn').addEventListener('click',()=>{LANG=LANG==='th'?'en':'th';S.lang=LANG;save();show();if(last){NOSCROLL=true;const sel=ZV&&ZV.sel;compute(last.w);if(sel!=null)showZone(sel)}});
+$('langBtn').addEventListener('click',()=>{LANG=LANG==='th'?'en':'th';S.lang=LANG;save();track('lang_switch',{to:LANG});show();if(last){NOSCROLL=true;const sel=ZV&&ZV.sel;compute(last.w);if(sel!=null)showZone(sel)}});
 applyLang();
 show();
 // Seamless: if location was already allowed, load zones as soon as the app opens

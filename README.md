@@ -62,3 +62,24 @@ Open-Meteo is free without a key for non-commercial use. If the app becomes part
 - Terrain from the athlete's route (set "usual route" in Settings)
 
 Zone percentages, heat adjustments and readiness scoring are starting estimates to be tuned with real athlete data.
+
+## Stage 2 (branch `stage-2`)
+
+- Best time to run: hourly forecast for the rest of today and tomorrow (04:00–21:00), with the coolest window for the session's length. Tap an hour to see the zones for it.
+- Resting HR wheel (optional): after 3 mornings it learns your normal. +5 bpm turns the light amber, +10 bpm red.
+- Sweat test (in After your run): weight before and after, drink and time give your sweat rate; the drink figure then uses it.
+- Get coached / Send feedback buttons, and cookie-free usage stats through Umami.
+
+Owner settings at the top of the script in `index.html`:
+
+```
+const CFG={umami:'',umamiSrc:'https://cloud.umami.is/script.js',line:'',feedback:'',site:'https://trinirvana.com'};
+```
+
+- `umami`: the website ID from cloud.umami.is. Leave empty and nothing is tracked.
+- `line`: your LINE OA link for the coaching button (falls back to `site`).
+- `feedback`: a link for feedback; defaults to the LINE link, hidden if both are empty.
+
+Events tracked (no names, no locations): zones_loaded, plan_set, plan_hour, rhr_set, race_open, splits, copy_line, after_log, sweat_test, coach_tap, feedback_tap, lang_switch, installed.
+
+v1.0 (before Stage 2) is kept on the branch `v1.0-banked`.
