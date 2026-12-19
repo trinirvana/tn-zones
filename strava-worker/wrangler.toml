@@ -1,0 +1,9 @@
+name = "tn-strava"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+APP_URL = "https://zones.trinirvana.com/"
+# STRAVA_CLIENT_ID and STRAVA_CLIENT_SECRET are set as secrets:
+#   npx wrangler secret put STRAVA_CLIENT_ID
+#   npx wrangler secret put STRAVA_CLIENT_SECRET
