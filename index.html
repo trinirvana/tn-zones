@@ -100,6 +100,29 @@ html[lang=th] .skH{font-size:12px}
 .skWait{opacity:.5;animation:skw 1.2s ease-in-out infinite alternate}
 @keyframes skw{to{opacity:.15}}
 </style>
+<style>
+.wmGo{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;gap:14px;align-items:center;width:100%;margin-top:14px;padding:14px 16px;border-radius:22px;border:1px solid rgba(255,255,255,.22);background:rgba(232,53,42,.88);color:#fff;text-align:left;text-shadow:none;cursor:pointer;min-height:72px}
+.wmGo:hover{background:rgba(232,53,42,1)}
+.wmGo .ic{width:26px;height:26px;justify-self:center}
+.wmGo b{display:block;font-size:18px;font-weight:600}
+.wmGo small{display:block;font-size:13.5px;opacity:.9}
+.wmGo .chv{width:10px;height:10px;border-right:2px solid #fff;border-top:2px solid #fff;transform:rotate(45deg)}
+#wmBar{display:none;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 16px}
+#wmBar h1{font-size:clamp(34px,9vw,44px);margin:0;line-height:1;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.3)}
+#wmBack{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;background:rgba(0,0,0,.25);border-color:rgba(255,255,255,.25);color:#fff;font-size:15px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#wmBack::before{content:"";width:8px;height:8px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg)}
+body.wm #wmBar{display:flex}
+body.wm #sky,body.wm #settings,body.wm #hiT,body.wm #hello{display:none!important}
+body.data:not(.wm) #today,body:not(.wm) #card,body:not(.wm) #after{display:none!important}
+.rmGo{margin-top:10px;background:rgba(10,12,20,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.rmGo:hover{background:rgba(10,12,20,.6)}
+body:not(.rm) #raceSec{display:none!important}
+body.rm #today,body.rm #card,body.rm #after{display:none!important}
+#raceSec .race{border:0;padding:0;margin:0}
+#raceSec .race summary{display:none}
+body.rm.nodata #raceSec .race{display:none}
+</style>
+<div id="wmBar"><h1 class="serif" id="wmT">Workout mode</h1><button type="button" id="wmBack">Today</button></div>
 <section id="sky" hidden aria-live="polite">
 <p class="skPlace" id="skPlace"></p>
 <button type="button" class="skBig" id="skBig"><span id="skMain"></span><span id="skMainSub"></span><span id="skHR"></span></button>
@@ -107,6 +130,8 @@ html[lang=th] .skH{font-size:12px}
 <p class="skCall" id="skCall"></p>
 <p class="skTip" id="skTip"></p>
 <div class="glass"><p class="skH"><span id="skZH"></span><span id="skZV"></span></p><ul id="skZ"></ul></div>
+<button type="button" class="wmGo" id="wmGo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span><b id="wmGoT">Workout mode</b><small id="wmGoS">Session calculator, rep targets, race pacing</small></span><i class="chv" aria-hidden="true"></i></button>
+<button type="button" class="wmGo rmGo" id="rmGo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span><b id="rmGoT">Race mode</b><small id="rmGoS">Race paces and split plans for today</small></span><i class="chv" aria-hidden="true"></i></button>
 <div class="glass" id="skHW"><p class="skH"><span id="skHH"></span></p><div class="hrs" id="skHr"></div><p class="skNote" id="skHN"></p></div>
 </section>
 <h1 class="hi serif" id="hiT">Today's <i>zones</i></h1>
@@ -166,6 +191,8 @@ html[lang=th] .skH{font-size:12px}
 .status{font-size:14px;color:var(--mut);margin:12px 0 0;min-height:1.5em;text-align:center}
 </style>
 <section class="box" id="today" hidden>
+<h2 class="serif" id="todayH" style="font-size:28px;margin:0 0 4px">Today's session</h2>
+<p class="hint" id="todayHint" style="margin:0 0 16px">Pick the workout you're doing and how you feel.</p>
 <p class="lab" id="labSess">Session</p>
 <div class="chips sess" id="sess"></div>
 <p class="lab" id="labFeel">How you feel</p>
@@ -367,16 +394,7 @@ html[lang=th] .skH{font-size:12px}
 <div><span class="mi meter" id="oR"></span><small id="oRt">Effort</small></div>
 <div><span class="mi drops" id="oF"></span><small id="oFt">Drink /h</small></div>
 </div>
-<details class="race" id="race"><summary><span>Race targets today</span></summary>
-<div class="rt" id="rt"></div>
-<div id="sp" hidden>
-<div class="seg" id="spMode" role="group" aria-label="Pacing strategy"><button type="button" data-m="even">Even pace</button><button type="button" data-m="neg">Negative split</button></div>
-<div class="seg" id="spAmt" role="group" aria-label="How much faster to finish"><button type="button" data-a="0.02">Gentle</button><button type="button" data-a="0.04">Strong</button></div>
-<ol class="spl" id="spl"></ol>
-<p class="hint" id="spNote"></p>
-</div>
-<p class="hint" id="rtNote"></p>
-</details>
+
 <div class="wx" id="wx"></div>
 <div class="mx2">
 <div class="mxh"><span class="lab" id="labIn">Inside · what you control</span><span class="hb" id="hb"></span></div>
@@ -398,6 +416,20 @@ details[open].box summary::after{content:"–"}
 .hist{list-style:none;padding:0;margin:12px 0 0;font-size:13px;color:var(--mut)}
 .hist li{border-bottom:1px solid var(--line);padding:8px 0}
 </style>
+<section class="box" id="raceSec">
+<p class="hint" id="raceHint" style="margin:0 0 6px">Predicted race paces for today's conditions. Tap a race for an even or negative-split plan.</p>
+<details class="race" id="race" open><summary><span>Race targets today</span></summary>
+<div class="rt" id="rt"></div>
+<div id="sp" hidden>
+<div class="seg" id="spMode" role="group" aria-label="Pacing strategy"><button type="button" data-m="even">Even pace</button><button type="button" data-m="neg">Negative split</button></div>
+<div class="seg" id="spAmt" role="group" aria-label="How much faster to finish"><button type="button" data-a="0.02">Gentle</button><button type="button" data-a="0.04">Strong</button></div>
+<ol class="spl" id="spl"></ol>
+<p class="hint" id="spNote"></p>
+</div>
+<p class="hint" id="rtNote"></p>
+</details>
+</section>
+
 <details class="box" id="after" hidden>
 <summary>After your run</summary>
 <p class="hint">Ten seconds. It teaches the app how your body handles heat.</p>
@@ -450,8 +482,8 @@ const TX={
  en:{
   hiT:"Today's <i>zones</i>",hello0:"Your targets, tuned to the air you'll run in.",hello:n=>`Hi ${n}. Pick your session and tap.`,
   setupH:'Set up once',setupHint:'From your latest test. Never asked again.',name:'Name',namePh:'Your name',thr:'Threshold pace /km',lthr:'Threshold HR',save:'Save',
-  setupErr:'Set your threshold pace and threshold HR.',plan:'Plan pace /km',rep:'Rep distance',pkDone:'Done',pkClr:'Clear',pkSet:'Set',m:'m',tgL:"Today's target",tgS:(p,h,z)=>`Plan ${p} · conditions ${h}% · <i>${z}</i>`,tgR:(d,x,c)=>`Each ${d}: <b>${x}</b> (cool ${c})`,tgH:h=>`Back off if HR goes over ${h}`,tgRed:'Red light today: think about moving this session.',tgAmb:'Amber today: start at the slow end and build into it.',copyT:(x,p)=>`Target: ${x}/km (plan ${p})`,copyR:(d,x)=>`${d} in ${x}`,athlete:'Athlete',
-  session:'Session',feel:'How you feel',go:"Get today's zones",
+  setupErr:'Set your threshold pace and threshold HR.',plan:'Workout pace /km (from your plan)',rep:'Rep distance (this workout)',todayH:"Today's session",todayHint:"Pick the workout you're doing and how you feel. Add the pace and rep distance from your plan to get the exact target for each rep in this workout.",pkDone:'Done',pkClr:'Clear',pkSet:'Set',m:'m',tgL:"This workout's target",tgS:(p,h,z)=>`Plan ${p} · conditions ${h}% · <i>${z}</i>`,tgR:(d,x,c)=>`Each ${d}: <b>${x}</b> (cool ${c})`,tgH:h=>`Back off if HR goes over ${h}`,tgRed:'Red light today: think about moving this session.',tgAmb:'Amber today: start at the slow end and build into it.',copyT:(x,p)=>`Target: ${x}/km (plan ${p})`,copyR:(d,x)=>`${d} in ${x}`,athlete:'Athlete',
+  session:'Session',feel:'How you feel',go:'Update zones for this session',
   fbNoLoc:"Couldn't get your location. Type your town instead:",fbOffline:'You look offline. Enter the weather by hand:',fbWx:"Weather service didn't answer. Try again, or type your town:",fbNotFound:n=>`Couldn't find "${n}". Try a bigger town nearby:`,
   town:'Town or area',townPh:'e.g. Pattaya',useTown:'Use this place',manualSum:'No internet? Enter weather by hand',temp:'Temperature °C',hum:'Humidity %',useManual:'Use these',
   finding:'Finding you…',findingN:n=>`Finding ${n}…`,gettingWx:'Getting weather and air quality…',
@@ -474,7 +506,7 @@ const TX={
   whySick:'You marked sick: no hard training today.',whyFeel:f=>`Feeling ${f.toLowerCase()}.`,whyAmber:' Targets eased 2% and HR cap lowered 3 bpm.',
   whyTRed:s=>`${s} moves to another day. Easy only, or rest.`,whyT:(s,d,t)=>`${s}, about ${d} min. Base threshold ${t}/km.`,whyTAmber:' Cut the hard part by about a quarter.',
   whyH:(fl,el)=>`Drink about ${fl} ml/h${el?' with electrolytes':''}. `,hG:'Green light. Execute.',hA:'Slower today is the right call. Hitting these numbers is a successful session.',hR:'Rest is training today.',
-  dot:{green:'GO',amber:'EASE',red:'REST'},call:{green:'Go as planned',amber:'Ease off a little',red:'Easy or rest'},vsBase:'vs base',easy:'Easy',
+  dot:{green:'GO',amber:'EASE',red:'REST'},call:{green:'Full session, adjusted pace',amber:'Ease off: shorter and slower',red:'Easy run or rest'},vsBase:'vs base',easy:'Easy',
   heatB:p=>`+${p}% today`,noAdj:'No adjustment today',sky:{night:'Night',sun:'Sun',mixed:'Mixed',cloud:'Cloud'},air:'Air quality',
   heart:'Heart',tap:'tap for details',
   mmR:'Reality · past, present, future',mmT:'Time · power, position, preparation',mmE:'Elements · weather, tech, terrain',mmK:'Knowledge · learn from today',mmN:"Nutrition · fuel today's session",mmM:"Motivation · today's focus",
@@ -496,8 +528,8 @@ const TX={
  th:{
   hiT:'<i>โซน</i>วันนี้',hello0:'เป้าหมายของคุณ ปรับตามอากาศที่คุณจะวิ่งจริง',hello:n=>`สวัสดี ${n} เลือกเซสชันแล้วแตะเลย`,
   setupH:'ตั้งค่าครั้งเดียว',setupHint:'ใช้ค่าจากการทดสอบล่าสุด ตั้งครั้งเดียวจบ',name:'ชื่อ',namePh:'ชื่อของคุณ',thr:'Threshold pace (นาที/กม.)',lthr:'Threshold HR',save:'บันทึก',
-  setupErr:'ตั้ง threshold pace และ threshold HR',plan:'Pace ตามแผน /กม.',rep:'ระยะต่อรอบ',pkDone:'เสร็จ',pkClr:'ล้าง',pkSet:'ตั้งค่า',m:'ม.',tgL:'เป้าวันนี้',tgS:(p,h,z)=>`แผน ${p} · ปรับตามสภาพ ${h}% · <i>${z}</i>`,tgR:(d,x,c)=>`รอบละ ${d}: <b>${x}</b> (อากาศเย็น ${c})`,tgH:h=>`ถ้าชีพจรเกิน ${h} ให้ผ่อนลง`,tgRed:'วันนี้ไฟแดง: ควรเลื่อนเซสชันนี้ไปก่อน',tgAmb:'วันนี้ไฟเหลือง: เริ่มที่ฝั่งช้าแล้วค่อยเพิ่ม',copyT:(x,p)=>`เป้า: ${x}/กม. (แผน ${p})`,copyR:(d,x)=>`${d} ใน ${x}`,athlete:'นักวิ่ง',
-  session:'เซสชัน',feel:'วันนี้รู้สึกอย่างไร',go:'ดูโซนวันนี้',
+  setupErr:'ตั้ง threshold pace และ threshold HR',plan:'เพซของเวิร์กเอาต์ /กม. (ตามแผน)',rep:'ระยะต่อรอบ (เวิร์กเอาต์นี้)',todayH:'เซสชันวันนี้',todayHint:'เลือกเวิร์กเอาต์ที่จะซ้อมและความรู้สึกวันนี้ ใส่เพซและระยะต่อรอบตามแผน เพื่อดูเป้าที่แม่นยำของแต่ละรอบในเวิร์กเอาต์นี้',pkDone:'เสร็จ',pkClr:'ล้าง',pkSet:'ตั้งค่า',m:'ม.',tgL:'เป้าของเวิร์กเอาต์นี้',tgS:(p,h,z)=>`แผน ${p} · ปรับตามสภาพ ${h}% · <i>${z}</i>`,tgR:(d,x,c)=>`รอบละ ${d}: <b>${x}</b> (อากาศเย็น ${c})`,tgH:h=>`ถ้าชีพจรเกิน ${h} ให้ผ่อนลง`,tgRed:'วันนี้ไฟแดง: ควรเลื่อนเซสชันนี้ไปก่อน',tgAmb:'วันนี้ไฟเหลือง: เริ่มที่ฝั่งช้าแล้วค่อยเพิ่ม',copyT:(x,p)=>`เป้า: ${x}/กม. (แผน ${p})`,copyR:(d,x)=>`${d} ใน ${x}`,athlete:'นักวิ่ง',
+  session:'เซสชัน',feel:'วันนี้รู้สึกอย่างไร',go:'อัปเดตโซนสำหรับเซสชันนี้',
   fbNoLoc:'หาตำแหน่งไม่ได้ พิมพ์ชื่อเมืองแทน:',fbOffline:'ดูเหมือนออฟไลน์อยู่ ใส่ข้อมูลอากาศเอง:',fbWx:'บริการข้อมูลอากาศไม่ตอบ ลองใหม่ หรือพิมพ์ชื่อเมือง:',fbNotFound:n=>`ไม่พบ "${n}" ลองเมืองใหญ่ที่อยู่ใกล้ๆ:`,
   town:'เมืองหรือพื้นที่',townPh:'เช่น Pattaya',useTown:'ใช้สถานที่นี้',manualSum:'ไม่มีเน็ต? ใส่ข้อมูลอากาศเอง',temp:'อุณหภูมิ °C',hum:'ความชื้น %',useManual:'ใช้ค่านี้',
   finding:'กำลังหาตำแหน่ง…',findingN:n=>`กำลังค้นหา ${n}…`,gettingWx:'กำลังดึงข้อมูลอากาศและฝุ่น…',
@@ -520,7 +552,7 @@ const TX={
   whySick:'คุณระบุว่าไม่สบาย: งดซ้อมหนักวันนี้',whyFeel:f=>`วันนี้รู้สึก${f}`,whyAmber:' ปรับเป้าช้าลง 2% และลด HR cap 3 bpm',
   whyTRed:s=>`${s} เลื่อนไปวันอื่น วิ่งเบาหรือพัก`,whyT:(s,d,t)=>`${s} ประมาณ ${d} นาที threshold พื้นฐาน ${t}/กม.`,whyTAmber:' ลดช่วงหนักลงประมาณหนึ่งในสี่',
   whyH:(fl,el)=>`ดื่มประมาณ ${fl} มล./ชม.${el?' ผสมเกลือแร่':''} `,hG:'ไฟเขียว ลุยตามแผน',hA:'วันนี้ช้าลงคือการตัดสินใจที่ถูก ทำได้ตามตัวเลขนี้คือเซสชันที่สำเร็จ',hR:'วันนี้การพักคือการซ้อม',
-  dot:{green:'ลุย',amber:'ผ่อน',red:'พัก'},call:{green:'ลุยตามแผน',amber:'ผ่อนลงนิดหนึ่ง',red:'วิ่งเบาหรือพัก'},vsBase:'จากค่าพื้นฐาน',easy:'Easy',
+  dot:{green:'ลุย',amber:'ผ่อน',red:'พัก'},call:{green:'ซ้อมเต็มเซสชัน ปรับเพซ',amber:'ผ่อนลง: สั้นลงและช้าลง',red:'วิ่งเบาหรือพัก'},vsBase:'จากค่าพื้นฐาน',easy:'Easy',
   heatB:p=>`+${p}% วันนี้`,noAdj:'วันนี้ไม่ต้องปรับ',sky:{night:'กลางคืน',sun:'แดด',mixed:'แดดสลับเมฆ',cloud:'เมฆมาก'},air:'คุณภาพอากาศ',
   heart:'Heart',tap:'แตะเพื่อดูรายละเอียด',
   mmR:'Reality · อดีต ปัจจุบัน อนาคต',mmT:'Time · พลัง ตำแหน่ง การเตรียมพร้อม',mmE:'Elements · อากาศ อุปกรณ์ เส้นทาง',mmK:'Knowledge · เรียนรู้จากวันนี้',mmN:'Nutrition · เติมพลังให้เซสชันวันนี้',mmM:'Motivation · โฟกัสของวันนี้',
@@ -539,17 +571,17 @@ const TX={
   logNoHr:'ใส่ HR เฉลี่ย',logFirst:'กดดูโซนวันนี้ก่อน',logSaved:c=>`บันทึกแล้ว ค่าตอบสนองความร้อนตอนนี้คือ ${c}`,
   bkCopied:'คัดลอกข้อมูลสำรองแล้ว เก็บไว้ในที่ปลอดภัย เช่น LINE Keep',bkManual:'คัดลอกข้อความนี้เก็บไว้ในที่ปลอดภัย',bkPaste:'วางข้อมูลสำรอง แล้วกด กู้คืนข้อมูล อีกครั้ง',bkDone:'กู้คืนแล้ว',bkBad:'ข้อมูลสำรองไม่ถูกต้อง',
   locale:'th-TH'}};
-Object.assign(TX.en,{sk:{s:'s/km',slower:'slower than normal',same:'Same as normal',zonesH:"Today's zones",vsNorm:'vs normal',hoursH:'Best time to run',hoursN:'Extra seconds per km at your session pace. Blue % is chance of rain.',best:'BEST',now:'Now',feels:'feels',tapSwap:'Tap to switch between pace and seconds',hr:'HR',bpm:'bpm',byHR:(a)=>`Run by heart rate today: hold ${a} bpm and let the pace go.`,
+Object.assign(TX.en,{sk:{s:'s/km',slower:'slower than normal',same:'Same as normal',zonesH:"Today's zones",vsNorm:'vs normal',hoursH:'Best time to run',hoursN:'Extra seconds per km at your session pace. Blue % is chance of rain.',best:'BEST',now:'Now',feels:'feels',tapSwap:'Tap to switch between pace and seconds',wm:'Workout mode',wmSub:'Session calculator, rep targets, heart rate',back:'Today',rm:'Race mode',rmSub:'Race paces and split plans for today',rmHint:"Predicted race paces for today's conditions. Tap a race for an even or negative-split plan.",rmNo:"Load today's weather first, then race paces appear here.",callG:d=>d>0?`Do the full session · ${d} s/km slower`:'Do the full session · normal pace',hr:'HR',bpm:'bpm',byHR:(a)=>`Run by heart rate today: hold ${a} bpm and let the pace go.`,
  cond:{clear:'Clear',clearN:'Clear night',mostly:'Mostly clear',partly:'Partly cloudy',overcast:'Cloudy',fog:'Fog',drizzle:'Drizzle',rain:'Rain',heavy:'Heavy rain',showers:'Showers',storm:'Thunderstorm',snow:'Snow'},
  tip:{rain:'Rain cools you down. Run by feel and watch your footing.',storm:'Lightning about. Go indoors or wait for it to pass.',hot:'Hot and bright. Slow down, find shade, drink early.',haze:'Dusty air. Keep it short and easy.',sun:'Bright sun: cap, sunglasses, sunscreen.',cloud:'Cloud cover helps. Good day to run.',fog:'Low visibility. Wear something bright.',night:'Dark out. Lights on, be seen.',nightcloud:'Dark out. Lights on, be seen.',cool:'Cool, dry air. A day to see your true pace.'}}});
-Object.assign(TX.th,{sk:{s:'วิ/กม.',slower:'ช้ากว่าปกติ',same:'เท่าปกติ',zonesH:'โซนวันนี้',vsNorm:'เทียบปกติ',hoursH:'ช่วงเวลาที่ดีที่สุดในการวิ่ง',hoursN:'วินาทีที่ช้าลงต่อกม. ที่เพซของเซสชันคุณ ตัวเลขสีฟ้าคือโอกาสฝนตก',best:'ดีสุด',now:'ตอนนี้',feels:'รู้สึกเหมือน',tapSwap:'แตะเพื่อสลับระหว่างเพซกับวินาที',hr:'HR',bpm:'bpm',byHR:(a)=>`วันนี้ให้วิ่งตามชีพจร: คุม ${a} bpm แล้วปล่อยเพซไปตามนั้น`,
+Object.assign(TX.th,{sk:{s:'วิ/กม.',slower:'ช้ากว่าปกติ',same:'เท่าปกติ',zonesH:'โซนวันนี้',vsNorm:'เทียบปกติ',hoursH:'ช่วงเวลาที่ดีที่สุดในการวิ่ง',hoursN:'วินาทีที่ช้าลงต่อกม. ที่เพซของเซสชันคุณ ตัวเลขสีฟ้าคือโอกาสฝนตก',best:'ดีสุด',now:'ตอนนี้',feels:'รู้สึกเหมือน',tapSwap:'แตะเพื่อสลับระหว่างเพซกับวินาที',wm:'โหมดเวิร์กเอาต์',wmSub:'คำนวณเซสชัน เป้าแต่ละรอบ และชีพจร',back:'วันนี้',rm:'โหมดแข่ง',rmSub:'เพซแข่งและแผนสปลิทสำหรับวันนี้',rmHint:'เพซแข่งที่คาดการณ์ตามสภาพอากาศวันนี้ แตะการแข่งเพื่อดูแผนเพซคงที่หรือ negative split',rmNo:'โหลดสภาพอากาศวันนี้ก่อน แล้วเพซแข่งจะแสดงที่นี่',callG:d=>d>0?`ซ้อมเต็มเซสชัน · ช้าลง ${d} วิ/กม.`:'ซ้อมเต็มเซสชัน · เพซปกติ',hr:'HR',bpm:'bpm',byHR:(a)=>`วันนี้ให้วิ่งตามชีพจร: คุม ${a} bpm แล้วปล่อยเพซไปตามนั้น`,
  cond:{clear:'ท้องฟ้าแจ่มใส',clearN:'คืนฟ้าใส',mostly:'ค่อนข้างแจ่มใส',partly:'มีเมฆบางส่วน',overcast:'เมฆมาก',fog:'หมอก',drizzle:'ฝนปรอย',rain:'ฝนตก',heavy:'ฝนตกหนัก',showers:'ฝนเป็นช่วงๆ',storm:'พายุฝนฟ้าคะนอง',snow:'หิมะ'},
  tip:{rain:'ฝนช่วยให้ตัวเย็นลง วิ่งตามความรู้สึก ระวังพื้นลื่น',storm:'มีฟ้าผ่า เข้าในร่มหรือรอให้พายุผ่านไป',hot:'ร้อนและแดดจัด ช้าลง หาที่ร่ม ดื่มน้ำตั้งแต่เนิ่นๆ',haze:'ฝุ่นเยอะ วิ่งสั้นและเบา',sun:'แดดจ้า ใส่หมวก แว่นกันแดด ทากันแดด',cloud:'เมฆช่วยบังแดด วันนี้วิ่งดี',fog:'ทัศนวิสัยต่ำ ใส่เสื้อสีสว่าง',night:'ข้างนอกมืด เปิดไฟ ให้คนอื่นเห็นคุณ',nightcloud:'ข้างนอกมืด เปิดไฟ ให้คนอื่นเห็นคุณ',cool:'อากาศเย็นและแห้ง วันนี้จะเห็นเพซจริงของคุณ'}}});
 const t=k=>(TX[LANG]&&TX[LANG][k]!==undefined?TX[LANG][k]:TX.en[k]);
 const locName=l=>!l||l==='your location'||l==='@loc'?t('locHere'):l==='your last location'||l==='@last'?t('locLast'):l==='manual weather'||l==='@manual'?t('locManual'):l;
 // [selector, key, what] for fixed text on the page
 const STATIC=[['#hiT','hiT','html'],['#setup h2','setupH'],['#setup .hint','setupHint'],['label[for=nm]','name'],['#nm','namePh','ph'],['label[for=thr]','thr'],['label[for=lthr]','lthr'],['#saveSetup','save'],
- ['#labSess','session'],['label[for=pp]','plan'],['label[for=rd]','rep'],['#tgL','tgL'],['#labFeel','feel'],['#go span','go'],['#go','go','aria'],['label[for=town]','town'],['#town','townPh','ph'],['#useTown','useTown'],['#manual summary','manualSum'],['label[for=t]','temp'],['label[for=rh]','hum'],['#useManual','useManual'],
+ ['#todayH','todayH'],['#todayHint','todayHint'],['#labSess','session'],['label[for=pp]','plan'],['label[for=rd]','rep'],['#tgL','tgL'],['#labFeel','feel'],['#go span','go'],['#go','go','aria'],['label[for=town]','town'],['#town','townPh','ph'],['#useTown','useTown'],['#manual summary','manualSum'],['label[for=t]','temp'],['label[for=rh]','hum'],['#useManual','useManual'],
  ['#oH+small','hr'],['#race summary span','raceSum'],['#spMode [data-m=even]','even'],['#spMode [data-m=neg]','neg'],['#spAmt [data-a="0.02"]','gentle'],['#spAmt [data-a="0.04"]','strong'],
  ['#labIn','inside'],['#labOut','outside'],['#copy','copy'],
  ['#after summary','afterSum'],['#after .hint','afterHint'],['label[for=aHr]','avgHr'],['label[for=aHit]','paceTarget'],['#aHit [value=hit]','hit'],['#aHit [value=fast]','fast'],['#aHit [value=miss]','miss'],['#logBtn','logSave'],
@@ -624,6 +656,7 @@ applyZS();
 const zPace=(q,thr,m)=>q[1]==null?`< ${fmt(thr*q[2]*m)}`:`${fmt(thr*q[1]*m)}–${fmt(thr*q[2]*m)}`;
 const zHR=(q,lthr,adj)=>q[3]===0?'<'+(Math.round(lthr*q[4])+adj):q[4]==null?'>'+(Math.round(lthr*q[3])+adj):`${Math.round(lthr*q[3])+adj}–${Math.round(lthr*q[4])+adj}`;
 let feel=3,sick=false,last=null,MM=null,NOSCROLL=false;
+{const d=new Date(),k=`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;if(S.feelD&&S.feelD.d===k){feel=S.feelD.f;sick=!!S.feelD.s}}
 
 const SC={green:'#3ccf7e',amber:'#f2b84b',red:'#ff4d3d'};
 let OPEN=null,ZV=null;
@@ -676,7 +709,7 @@ function drawChips(){
  $('feel').innerHTML=FEEL.map(f=>`<button type="button" data-f="${f[0]}" aria-label="${t('feelN')[f[0]]}" title="${t('feelN')[f[0]]}" aria-pressed="${feel===f[0]&&!sick}">${I('f'+f[0])}</button>`).join('')+`<button type="button" class="sick" data-f="sick" aria-label="${t('sick')}" title="${t('sick')}" aria-pressed="${sick}">${I('sick')}</button>`;
 }
 $('sess').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.sess=b.dataset.s;save();drawChips();if(last){NOSCROLL=true;compute(last.w)}});
-$('feel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f==='sick')sick=!sick;else{feel=+b.dataset.f;sick=false}drawChips();if(last){NOSCROLL=true;compute(last.w)}});
+$('feel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f==='sick')sick=!sick;else{feel=+b.dataset.f;sick=false}{const d=new Date();S.feelD={d:`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`,f:feel,s:sick};save()}drawChips();if(last){NOSCROLL=true;compute(last.w)}});
 
 function show(){applyZS();applyLang();
  const has=!!S.p;
@@ -832,7 +865,8 @@ const hLab=(tm,i)=>{if(!i)return t('sk').now;const h=+tm.slice(11,13);return LAN
 const dCol=d=>d<=5?'#c8f7d8':d<=15?'#ffe6a6':'#ffbcb0';
 function drawSky(){if(!SKY)return;const [w,o]=SKY,L=t('sk');
  const scn=sceneOf(w,o.heat);BG.set(scn);
- $('sky').hidden=false;$('hiT').hidden=true;$('hello').hidden=true;
+ $('sky').hidden=false;$('hiT').hidden=true;$('hello').hidden=true;document.body.classList.add('data');
+ $('wmGoT').textContent=L.wm;$('wmGoS').textContent=L.wmSub;$('rmGoT').textContent=L.rm;$('rmGoS').textContent=L.rmSub;$('raceHint').textContent=L.rmHint;$('wmBack').textContent=L.back;view(1);
  {const pl=locName(w.where);$('skPlace').innerHTML=I('pin')+esc(pl.charAt(0).toUpperCase()+pl.slice(1))}
  const q=PZ[o.zi],mid=o.thr*(q[1]==null?q[2]:(q[1]+q[2])/2),d=Math.round(mid*(o.m-1)),ds=d>0?'+'+d:'±0';
  if(S.big==='delta'){$('skMain').innerHTML=`${ds}<small>${L.s}</small>`;$('skMainSub').textContent=`${d>0?L.slower:L.same} · ${q[0]} ${zPace(q,o.thr,o.m)}`}
@@ -843,7 +877,7 @@ function drawSky(){if(!SKY)return;const [w,o]=SKY,L=t('sk');
  $('skHR').innerHTML=`${I('heart')}${L.hr} ${hrS} ${L.bpm}`;$('skHR').classList.toggle('lead',byHR);
  const ck=condKey(w.code,w.day,w.cc);
  $('skCond').textContent=`${L.cond[ck]} · ${Math.round(w.t)}°${w.feels!=null?` · ${L.feels} ${Math.round(w.feels)}°`:''}`;
- $('skCall').style.setProperty('--sc',SC[o.status]);$('skCall').innerHTML=`<i></i>${esc(t('call')[o.status])}`;
+ $('skCall').style.setProperty('--sc',SC[o.status]);$('skCall').innerHTML=`<i></i>${esc(o.status==='green'?L.callG(d):t('call')[o.status])}`;
  $('skTip').textContent=(byHR&&scn!=='storm'?L.byHR(hrS)+' ':'')+((o.heat<=.25&&['sun','cloud','night','nightcloud'].includes(scn))?L.tip.cool:(L.tip[scn]||''));
  // every zone, today's pace and how many seconds it moved
  $('skZH').textContent=L.zonesH;$('skZV').textContent=L.vsNorm;
@@ -857,6 +891,14 @@ function drawSky(){if(!SKY)return;const [w,o]=SKY,L=t('sk');
   $('skHr').innerHTML=hr.map((h,i)=>{const k=condKey(h.code,h.day,h.cc);return `<div class="${i===bi?'best':''}">${bi>=0?`<span class="bl">${i===bi?L.best:''}</span>`:''}<small>${hLab(h.tm,i)}</small>${I(condIcon(k,h.day))}<u>${h.pp!=null&&h.pp>=30?h.pp+'%':''}</u><span>${Math.round(h.t)}°</span><b style="color:${dCol(cs[i])}">${cs[i]?'+'+cs[i]+'s':'±0'}</b></div>`}).join('')}
 }
 $('skBig').addEventListener('click',()=>{S.big=S.big==='delta'?'pace':'delta';save();drawSky()});
+function view(keep){const h=location.hash,rm=h==='#race',wm=rm||h==='#workout',L=t('sk'),B=document.body;
+ B.classList.toggle('wm',wm);B.classList.toggle('rm',rm);B.classList.toggle('nodata',!last);
+ $('wmT').textContent=rm?L.rm:L.wm;if(rm&&!last)$('raceHint').textContent=L.rmNo;else $('raceHint').textContent=L.rmHint;
+ if(!keep)window.scrollTo(0,0)}
+$('wmGo').addEventListener('click',()=>{location.hash='workout'});
+$('rmGo').addEventListener('click',()=>{location.hash='race'});
+$('wmBack').addEventListener('click',()=>{history.replaceState(null,'',location.pathname+location.search);view()});
+addEventListener('hashchange',()=>view());view();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.p&&(S.place||S.loc)&&FT&&Date.now()-FT>30*60e3){NOSCROLL=true;go()}});
 
 const BG=(()=>{

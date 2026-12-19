@@ -31,6 +31,13 @@ Daily training zones adjusted for heat, humidity, sun, wind, air quality and how
 - Best time to run: the next 12 hours, with the extra seconds per km each hour costs and the chance of rain. The best hour is marked.
 - Thunderstorms set the light to at least "ease off". Coming back to the app after 30 minutes fetches fresh weather.
 
+## Three screens
+
+- **Today** (front): the weather-app screen. Light, big pace, heart rate, every zone, best time to run, Settings.
+- **Workout mode** (`#workout`): today's session calculator (session, how you feel, workout pace and rep distance from your plan), the detailed zones card, Copy for LINE, after-run log.
+- **Race mode** (`#race`): predicted 5K, 10K, half and marathon paces for today's conditions, with even or negative-split plans.
+- The session you pick and how you feel are remembered, so the front screen shows that session's pace.
+
 ## Previous version
 
 The version before the weather-app screen is saved as git tag `v-before-weather-screen` and branch `previous-version`. To roll back, copy that `index.html` over the current one.
