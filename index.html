@@ -97,6 +97,8 @@ html[lang=th] .skH{font-size:12px}
 .hrs:not(:has(u:not(:empty))) u{display:none}
 .hrs .bl{font-size:10px;letter-spacing:.1em;font-weight:700;color:#fff;opacity:.9;min-height:13px}
 .skNote{font-size:12px;opacity:.7;margin:6px 0 0}
+.skWait{opacity:.5;animation:skw 1.2s ease-in-out infinite alternate}
+@keyframes skw{to{opacity:.15}}
 </style>
 <section id="sky" hidden aria-live="polite">
 <p class="skPlace" id="skPlace"></p>
@@ -699,7 +701,7 @@ $('saveSet').addEventListener('click',()=>{
 const local=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 let FT=0;
 async function weather(lat,lon,label){
- const st=$('st');st.textContent=t('gettingWx');
+ const st=$('st');if(!last)st.textContent=t('gettingWx');
  const base=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&timezone=auto`;
  let r=await fetch(`${base}&current=temperature_2m,relative_humidity_2m,apparent_temperature,cloud_cover,wind_speed_10m,is_day,weather_code&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,cloud_cover,is_day&forecast_hours=14`).catch(()=>null);
  if(!r||!r.ok)r=await fetch(`${base}&current=temperature_2m,relative_humidity_2m,cloud_cover,wind_speed_10m,is_day`);
@@ -719,7 +721,7 @@ const pos=()=>new Promise((ok,no)=>{if(!navigator.geolocation)return no();naviga
 async function go(){
  $('manual').hidden=true;
  if(!navigator.onLine){$('st').textContent='';$('fbMsg').textContent=t('fbOffline');$('manual').hidden=false;return}
- $('st').textContent=t('finding');
+ if(!last)$('st').textContent=t('finding');
  let lat,lon,label='@loc';
  try{
   if(S.place){[lat,lon,label]=await geocode(S.place)}
@@ -814,6 +816,7 @@ function compute(w){
  $('card').hidden=false;$('cpd').textContent='';
  last={w,cap,heat,zone:z[0],status,pace:$('oP').textContent};showZone(ZV.sel);
  SKY=[w,{zi,status,heat,sun,thr,m,coef,pct,terr:p.terr||0,lthr,dur,td}];drawSky();
+ if(!w.cached){S.lastW={w,ts:Date.now()};save()}
  if(!NOSCROLL)window.scrollTo({top:0,behavior:'smooth'});NOSCROLL=false;
 }
 
@@ -993,7 +996,11 @@ $('bkCopy').addEventListener('click',async()=>{const bk=btoa(unescape(encodeURIC
 $('bkRest').addEventListener('click',()=>{const x=$('bkTxt');if(x.hidden){x.hidden=false;x.value='';x.focus();$('bkMsg').textContent=t('bkPaste');return}
  try{const d=JSON.parse(decodeURIComponent(escape(atob(x.value.trim()))));if(!d||!d.p)throw 0;S=d;save();x.hidden=true;$('bkMsg').textContent=t('bkDone');show()}catch(e){$('bkMsg').textContent=t('bkBad')}});
 // Open the app = zones load by themselves when we already know where you are
-if(S.p){const auto=()=>go();
+if(S.p){const auto=()=>{NOSCROLL=true;go()};
+ // Open like a weather app: show the last forecast instantly (if under 6 hours old), then refresh it in place
+ if(S.lastW&&S.lastW.w&&Date.now()-S.lastW.ts<6*3600e3){try{const w=Object.assign({},S.lastW.w,{cached:true}),d=new Date(),nh=local(d)+'T'+String(d.getHours()).padStart(2,'0');
+  if(w.hr)w.hr=w.hr.filter(x=>x.tm.slice(0,13)>=nh);NOSCROLL=true;compute(w)}catch(e){}}
+ else if(S.place||S.loc){$('sky').hidden=false;$('hiT').hidden=true;$('hello').hidden=true;$('skMain').innerHTML='<span class="skWait">—</span>'}
  if(S.place||S.loc)auto();
  else if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')auto()}).catch(()=>{})}}
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
