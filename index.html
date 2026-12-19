@@ -101,11 +101,13 @@ html[lang=th] .skH{font-size:12px}
 @keyframes skw{to{opacity:.15}}
 </style>
 <style>
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
-.wmGo{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(232,53,42,.88);color:#fff;text-shadow:none;cursor:pointer;font-size:15px}
-.wmGo:hover{background:rgba(232,53,42,1)}
-.wmGo .ic{width:18px;height:18px}
-.wmGo b{font-weight:600}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 12px;padding:4px;border-radius:999px;background:rgba(10,12,20,.28);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.wmGo{display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:6px 10px;border-radius:999px;border:0;background:transparent;color:#fff;text-shadow:none;cursor:pointer;font-size:14px;letter-spacing:.01em;transition:background .2s}
+.wmGo:hover{background:rgba(255,255,255,.12)}
+.wmGo:active{background:rgba(255,255,255,.2)}
+.wmGo .ic{width:16px;height:16px;color:#ff6b5e}
+.rmGo .ic{color:#7ef0ff}
+.wmGo b{font-weight:500}
 .wmGo small{display:block;font-size:13.5px;opacity:.9}
 .wmGo .chv{width:10px;height:10px;border-right:2px solid #fff;border-top:2px solid #fff;transform:rotate(45deg)}
 #wmBar{display:none;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 16px}
@@ -115,8 +117,7 @@ html[lang=th] .skH{font-size:12px}
 body.wm #wmBar{display:flex}
 body.wm #sky,body.wm #settings,body.wm #hiT,body.wm #hello{display:none!important}
 body.data:not(.wm) #today,body:not(.wm) #card,body:not(.wm) #after{display:none!important}
-.rmGo{background:rgba(10,12,20,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.rmGo:hover{background:rgba(10,12,20,.6)}
+
 body:not(.rm) #raceSec{display:none!important}
 body.rm #today,body.rm #card,body.rm #after{display:none!important}
 #raceSec .race{border:0;padding:0;margin:0}
