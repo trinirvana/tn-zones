@@ -38,6 +38,11 @@ Daily training zones adjusted for heat, humidity, sun, wind, air quality and how
 - **Race mode** (`#race`): predicted 5K, 10K, half and marathon paces for today's conditions, with even or negative-split plans.
 - The session you pick and how you feel are remembered, so the front screen shows that session's pace.
 
+## Strava
+
+- **Join the Club** card on the Today screen links to the Tri Nirvana club on Strava.
+- **Connect with Strava** (Settings) and a **Your last run** card on Today: distance, pace, average HR, and whether the run matched the plan. Switched off until `STRAVA_API` in index.html is set; see `strava-worker/README.md` for the 15-minute setup. Preview with `#strava-demo` at the end of the address.
+
 ## Previous version
 
 The version before the weather-app screen is saved as git tag `v-before-weather-screen` and branch `previous-version`. To roll back, copy that `index.html` over the current one.
