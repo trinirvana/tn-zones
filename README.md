@@ -27,6 +27,7 @@ Daily training zones adjusted for heat, humidity, sun, wind, air quality and how
 - Big number: today's pace for your session. Tap it to switch to "+seconds per km vs normal" instead; the app remembers your choice.
 - Under it: conditions and feels-like temperature, the go / ease / rest light, and one tip for the weather.
 - Every zone listed with today's pace and how many seconds it moved.
+- Heart rate: today's HR range sits under the big pace and under every zone. On hot or humid days (dew point 24°C+ or a big heat cost) the HR line is highlighted and the tip says to run by heart rate, not pace.
 - Best time to run: the next 12 hours, with the extra seconds per km each hour costs and the chance of rain. The best hour is marked.
 - Thunderstorms set the light to at least "ease off". Coming back to the app after 30 minutes fetches fresh weather.
 

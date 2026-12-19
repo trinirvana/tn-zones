@@ -65,6 +65,9 @@ html[lang=th] *{letter-spacing:0!important}
 #skMain{display:block;font-family:"Instrument Serif","Noto Serif Thai",Georgia,serif;font-size:clamp(88px,27vw,124px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 #skMain small{font-family:"Inter Tight","Noto Sans Thai",sans-serif;font-size:19px;opacity:.85;margin-left:6px;letter-spacing:0}
 #skMainSub{display:block;font-size:16px;opacity:.95;margin-top:4px}
+#skHR{display:inline-flex;align-items:center;gap:6px;font-size:14px;opacity:.88;margin-top:6px}
+#skHR .ic{width:15px;height:15px;color:#ff8f8f}
+#skHR.lead{opacity:1;font-size:16px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.25)}
 .skCond{font-size:17px;font-weight:500;margin:12px 0 0}
 .skCall{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;margin:10px 0 0;padding:7px 15px;border-radius:999px;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .skCall i{width:9px;height:9px;border-radius:50%;background:var(--sc,#3ccf7e);box-shadow:0 0 10px var(--sc,#3ccf7e)}
@@ -77,8 +80,10 @@ html[lang=th] .skH{font-size:12px}
 #skZ li:first-child{border-top:0}
 #skZ i{width:10px;height:10px;border-radius:50%}
 #skZ span{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#skZ span small{display:block;font-size:12.5px;opacity:.7;font-weight:400;margin-top:1px}
 #skZ li.on span{font-weight:600}
-#skZ li.on span::after{content:"•";color:#fff;margin-left:6px}
+#skZ li.on{background:linear-gradient(90deg,rgba(255,255,255,.08),transparent);margin:0 -14px;padding-left:14px;padding-right:14px}
+
 #skZ b{font:400 22px "Instrument Serif","Noto Serif Thai",serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 #skZ em{font-style:normal;text-align:right;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
 .hrs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -8px;padding:2px 4px}
@@ -95,7 +100,7 @@ html[lang=th] .skH{font-size:12px}
 </style>
 <section id="sky" hidden aria-live="polite">
 <p class="skPlace" id="skPlace"></p>
-<button type="button" class="skBig" id="skBig"><span id="skMain"></span><span id="skMainSub"></span></button>
+<button type="button" class="skBig" id="skBig"><span id="skMain"></span><span id="skMainSub"></span><span id="skHR"></span></button>
 <p class="skCond" id="skCond"></p>
 <p class="skCall" id="skCall"></p>
 <p class="skTip" id="skTip"></p>
@@ -532,10 +537,10 @@ const TX={
   logNoHr:'ใส่ HR เฉลี่ย',logFirst:'กดดูโซนวันนี้ก่อน',logSaved:c=>`บันทึกแล้ว ค่าตอบสนองความร้อนตอนนี้คือ ${c}`,
   bkCopied:'คัดลอกข้อมูลสำรองแล้ว เก็บไว้ในที่ปลอดภัย เช่น LINE Keep',bkManual:'คัดลอกข้อความนี้เก็บไว้ในที่ปลอดภัย',bkPaste:'วางข้อมูลสำรอง แล้วกด กู้คืนข้อมูล อีกครั้ง',bkDone:'กู้คืนแล้ว',bkBad:'ข้อมูลสำรองไม่ถูกต้อง',
   locale:'th-TH'}};
-Object.assign(TX.en,{sk:{s:'s/km',slower:'slower than normal',same:'Same as normal',zonesH:"Today's zones",vsNorm:'vs normal',hoursH:'Best time to run',hoursN:'Extra seconds per km at your session pace. Blue % is chance of rain.',best:'BEST',now:'Now',feels:'feels',tapSwap:'Tap to switch between pace and seconds',
+Object.assign(TX.en,{sk:{s:'s/km',slower:'slower than normal',same:'Same as normal',zonesH:"Today's zones",vsNorm:'vs normal',hoursH:'Best time to run',hoursN:'Extra seconds per km at your session pace. Blue % is chance of rain.',best:'BEST',now:'Now',feels:'feels',tapSwap:'Tap to switch between pace and seconds',hr:'HR',bpm:'bpm',byHR:(a)=>`Run by heart rate today: hold ${a} bpm and let the pace go.`,
  cond:{clear:'Clear',clearN:'Clear night',mostly:'Mostly clear',partly:'Partly cloudy',overcast:'Cloudy',fog:'Fog',drizzle:'Drizzle',rain:'Rain',heavy:'Heavy rain',showers:'Showers',storm:'Thunderstorm',snow:'Snow'},
  tip:{rain:'Rain cools you down. Run by feel and watch your footing.',storm:'Lightning about. Go indoors or wait for it to pass.',hot:'Hot and bright. Slow down, find shade, drink early.',haze:'Dusty air. Keep it short and easy.',sun:'Bright sun: cap, sunglasses, sunscreen.',cloud:'Cloud cover helps. Good day to run.',fog:'Low visibility. Wear something bright.',night:'Dark out. Lights on, be seen.',nightcloud:'Dark out. Lights on, be seen.',cool:'Cool, dry air. A day to see your true pace.'}}});
-Object.assign(TX.th,{sk:{s:'วิ/กม.',slower:'ช้ากว่าปกติ',same:'เท่าปกติ',zonesH:'โซนวันนี้',vsNorm:'เทียบปกติ',hoursH:'ช่วงเวลาที่ดีที่สุดในการวิ่ง',hoursN:'วินาทีที่ช้าลงต่อกม. ที่เพซของเซสชันคุณ ตัวเลขสีฟ้าคือโอกาสฝนตก',best:'ดีสุด',now:'ตอนนี้',feels:'รู้สึกเหมือน',tapSwap:'แตะเพื่อสลับระหว่างเพซกับวินาที',
+Object.assign(TX.th,{sk:{s:'วิ/กม.',slower:'ช้ากว่าปกติ',same:'เท่าปกติ',zonesH:'โซนวันนี้',vsNorm:'เทียบปกติ',hoursH:'ช่วงเวลาที่ดีที่สุดในการวิ่ง',hoursN:'วินาทีที่ช้าลงต่อกม. ที่เพซของเซสชันคุณ ตัวเลขสีฟ้าคือโอกาสฝนตก',best:'ดีสุด',now:'ตอนนี้',feels:'รู้สึกเหมือน',tapSwap:'แตะเพื่อสลับระหว่างเพซกับวินาที',hr:'HR',bpm:'bpm',byHR:(a)=>`วันนี้ให้วิ่งตามชีพจร: คุม ${a} bpm แล้วปล่อยเพซไปตามนั้น`,
  cond:{clear:'ท้องฟ้าแจ่มใส',clearN:'คืนฟ้าใส',mostly:'ค่อนข้างแจ่มใส',partly:'มีเมฆบางส่วน',overcast:'เมฆมาก',fog:'หมอก',drizzle:'ฝนปรอย',rain:'ฝนตก',heavy:'ฝนตกหนัก',showers:'ฝนเป็นช่วงๆ',storm:'พายุฝนฟ้าคะนอง',snow:'หิมะ'},
  tip:{rain:'ฝนช่วยให้ตัวเย็นลง วิ่งตามความรู้สึก ระวังพื้นลื่น',storm:'มีฟ้าผ่า เข้าในร่มหรือรอให้พายุผ่านไป',hot:'ร้อนและแดดจัด ช้าลง หาที่ร่ม ดื่มน้ำตั้งแต่เนิ่นๆ',haze:'ฝุ่นเยอะ วิ่งสั้นและเบา',sun:'แดดจ้า ใส่หมวก แว่นกันแดด ทากันแดด',cloud:'เมฆช่วยบังแดด วันนี้วิ่งดี',fog:'ทัศนวิสัยต่ำ ใส่เสื้อสีสว่าง',night:'ข้างนอกมืด เปิดไฟ ให้คนอื่นเห็นคุณ',nightcloud:'ข้างนอกมืด เปิดไฟ ให้คนอื่นเห็นคุณ',cool:'อากาศเย็นและแห้ง วันนี้จะเห็นเพซจริงของคุณ'}}});
 const t=k=>(TX[LANG]&&TX[LANG][k]!==undefined?TX[LANG][k]:TX.en[k]);
@@ -808,7 +813,7 @@ function compute(w){
 
  $('card').hidden=false;$('cpd').textContent='';
  last={w,cap,heat,zone:z[0],status,pace:$('oP').textContent};showZone(ZV.sel);
- SKY=[w,{zi,status,heat,sun,thr,m,coef,pct,terr:p.terr||0}];drawSky();
+ SKY=[w,{zi,status,heat,sun,thr,m,coef,pct,terr:p.terr||0,lthr,dur,td}];drawSky();
  if(!NOSCROLL)window.scrollTo({top:0,behavior:'smooth'});NOSCROLL=false;
 }
 
@@ -830,13 +835,16 @@ function drawSky(){if(!SKY)return;const [w,o]=SKY,L=t('sk');
  if(S.big==='delta'){$('skMain').innerHTML=`${ds}<small>${L.s}</small>`;$('skMainSub').textContent=`${d>0?L.slower:L.same} · ${q[0]} ${zPace(q,o.thr,o.m)}`}
  else{$('skMain').innerHTML=`${fmt(mid*o.m)}<small>/${t('km')}</small>`;$('skMainSub').textContent=`${q[0]} · ${d>0?`${ds} ${L.s} ${L.slower}`:L.same}`}
  $('skBig').setAttribute('aria-label',$('skMain').textContent+', '+$('skMainSub').textContent+'. '+L.tapSwap);$('skBig').title=L.tapSwap;
+ const hrAdj=z=>{const easyish=z[4]!=null&&z[4]<=.90;return (o.status==='amber'?-3:0)+(o.dur>60&&o.heat>=2.5&&easyish?3:0)};
+ const hrS=zHR(q,o.lthr,hrAdj(q)),byHR=o.td>=24||o.heat>=5;
+ $('skHR').innerHTML=`${I('heart')}${L.hr} ${hrS} ${L.bpm}`;$('skHR').classList.toggle('lead',byHR);
  const ck=condKey(w.code,w.day,w.cc);
  $('skCond').textContent=`${L.cond[ck]} · ${Math.round(w.t)}°${w.feels!=null?` · ${L.feels} ${Math.round(w.feels)}°`:''}`;
  $('skCall').style.setProperty('--sc',SC[o.status]);$('skCall').innerHTML=`<i></i>${esc(t('call')[o.status])}`;
- $('skTip').textContent=(o.heat<=.25&&['sun','cloud','night','nightcloud'].includes(scn))?L.tip.cool:(L.tip[scn]||'');
+ $('skTip').textContent=(byHR&&scn!=='storm'?L.byHR(hrS)+' ':'')+((o.heat<=.25&&['sun','cloud','night','nightcloud'].includes(scn))?L.tip.cool:(L.tip[scn]||''));
  // every zone, today's pace and how many seconds it moved
  $('skZH').textContent=L.zonesH;$('skZV').textContent=L.vsNorm;
- $('skZ').innerHTML=PZ.map((z,i)=>{const md=o.thr*(z[1]==null?z[2]:(z[1]+z[2])/2),dz=Math.round(md*(o.m-1));return `<li class="${ZV&&ZV.hlz.includes(i)?'on':''}"><i style="background:${ZC[i]}"></i><span>${esc(z[0])}</span><b>${zPace(z,o.thr,o.m)}</b><em style="color:${dCol(dz)}">${dz>0?'+'+dz+' s':'±0'}</em></li>`}).join('');
+ $('skZ').innerHTML=PZ.map((z,i)=>{const md=o.thr*(z[1]==null?z[2]:(z[1]+z[2])/2),dz=Math.round(md*(o.m-1));return `<li class="${ZV&&ZV.hlz.includes(i)?'on':''}"><i style="background:${ZC[i]}"></i><span>${esc(z[0])}<small>${L.hr} ${zHR(z,o.lthr,hrAdj(z))}</small></span><b>${zPace(z,o.thr,o.m)}</b><em style="color:${dCol(dz)}">${dz>0?'+'+dz+' s':'±0'}</em></li>`}).join('');
  // hour by hour: what the weather costs at your session pace, best slot marked
  const hr=w.hr||[];$('skHW').hidden=hr.length<3;
  if(hr.length>=3){const other=o.pct-o.heat-o.sun;
