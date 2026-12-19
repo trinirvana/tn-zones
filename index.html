@@ -503,7 +503,7 @@ let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S)S={p:null,log:[],sess:'easy',place:''};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 // Strava: the address of the Cloudflare Worker in strava-worker/. Empty = Strava not switched on yet.
-const STRAVA_API='';
+const STRAVA_API='https://tn-strava.samtrinirvana.workers.dev';
 let STV_MSG='';
 {const h=location.hash;
  if(h.startsWith('#strava=')){try{S.strava=JSON.parse(decodeURIComponent(escape(atob(h.slice(8)))));S.stvRuns=null;save();STV_MSG='ok'}catch(e){STV_MSG='err'}history.replaceState(null,'',location.pathname+location.search)}
