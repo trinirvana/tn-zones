@@ -101,10 +101,11 @@ html[lang=th] .skH{font-size:12px}
 @keyframes skw{to{opacity:.15}}
 </style>
 <style>
-.wmGo{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;gap:14px;align-items:center;width:100%;margin-top:14px;padding:14px 16px;border-radius:22px;border:1px solid rgba(255,255,255,.22);background:rgba(232,53,42,.88);color:#fff;text-align:left;text-shadow:none;cursor:pointer;min-height:72px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.wmGo{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(232,53,42,.88);color:#fff;text-shadow:none;cursor:pointer;font-size:15px}
 .wmGo:hover{background:rgba(232,53,42,1)}
-.wmGo .ic{width:26px;height:26px;justify-self:center}
-.wmGo b{display:block;font-size:18px;font-weight:600}
+.wmGo .ic{width:18px;height:18px}
+.wmGo b{font-weight:600}
 .wmGo small{display:block;font-size:13.5px;opacity:.9}
 .wmGo .chv{width:10px;height:10px;border-right:2px solid #fff;border-top:2px solid #fff;transform:rotate(45deg)}
 #wmBar{display:none;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 16px}
@@ -114,7 +115,7 @@ html[lang=th] .skH{font-size:12px}
 body.wm #wmBar{display:flex}
 body.wm #sky,body.wm #settings,body.wm #hiT,body.wm #hello{display:none!important}
 body.data:not(.wm) #today,body:not(.wm) #card,body:not(.wm) #after{display:none!important}
-.rmGo{margin-top:10px;background:rgba(10,12,20,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.rmGo{background:rgba(10,12,20,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .rmGo:hover{background:rgba(10,12,20,.6)}
 body:not(.rm) #raceSec{display:none!important}
 body.rm #today,body.rm #card,body.rm #after{display:none!important}
@@ -124,14 +125,13 @@ body.rm.nodata #raceSec .race{display:none}
 </style>
 <div id="wmBar"><h1 class="serif" id="wmT">Workout mode</h1><button type="button" id="wmBack">Today</button></div>
 <section id="sky" hidden aria-live="polite">
+<nav class="modes" aria-label="Modes"><button type="button" class="wmGo" id="wmGo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span><b id="wmGoT">Workout mode</b></span></button><button type="button" class="wmGo rmGo" id="rmGo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span><b id="rmGoT">Race mode</b></span></button></nav>
 <p class="skPlace" id="skPlace"></p>
 <button type="button" class="skBig" id="skBig"><span id="skMain"></span><span id="skMainSub"></span><span id="skHR"></span></button>
 <p class="skCond" id="skCond"></p>
 <p class="skCall" id="skCall"></p>
 <p class="skTip" id="skTip"></p>
 <div class="glass"><p class="skH"><span id="skZH"></span><span id="skZV"></span></p><ul id="skZ"></ul></div>
-<button type="button" class="wmGo" id="wmGo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span><b id="wmGoT">Workout mode</b><small id="wmGoS">Session calculator, rep targets, race pacing</small></span><i class="chv" aria-hidden="true"></i></button>
-<button type="button" class="wmGo rmGo" id="rmGo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span><b id="rmGoT">Race mode</b><small id="rmGoS">Race paces and split plans for today</small></span><i class="chv" aria-hidden="true"></i></button>
 <div class="glass" id="skHW"><p class="skH"><span id="skHH"></span></p><div class="hrs" id="skHr"></div><p class="skNote" id="skHN"></p></div>
 </section>
 <h1 class="hi serif" id="hiT">Today's <i>zones</i></h1>
@@ -866,7 +866,7 @@ const dCol=d=>d<=5?'#c8f7d8':d<=15?'#ffe6a6':'#ffbcb0';
 function drawSky(){if(!SKY)return;const [w,o]=SKY,L=t('sk');
  const scn=sceneOf(w,o.heat);BG.set(scn);
  $('sky').hidden=false;$('hiT').hidden=true;$('hello').hidden=true;document.body.classList.add('data');
- $('wmGoT').textContent=L.wm;$('wmGoS').textContent=L.wmSub;$('rmGoT').textContent=L.rm;$('rmGoS').textContent=L.rmSub;$('raceHint').textContent=L.rmHint;$('wmBack').textContent=L.back;view(1);
+ $('wmGoT').textContent=L.wm;$('rmGoT').textContent=L.rm;$('raceHint').textContent=L.rmHint;$('wmBack').textContent=L.back;view(1);
  {const pl=locName(w.where);$('skPlace').innerHTML=I('pin')+esc(pl.charAt(0).toUpperCase()+pl.slice(1))}
  const q=PZ[o.zi],mid=o.thr*(q[1]==null?q[2]:(q[1]+q[2])/2),d=Math.round(mid*(o.m-1)),ds=d>0?'+'+d:'±0';
  if(S.big==='delta'){$('skMain').innerHTML=`${ds}<small>${L.s}</small>`;$('skMainSub').textContent=`${d>0?L.slower:L.same} · ${q[0]} ${zPace(q,o.thr,o.m)}`}
