@@ -21,6 +21,19 @@ Daily training zones adjusted for heat, humidity, sun, wind, air quality and how
 - Thai and English: picks the phone's language automatically; the ไทย / EN button in the header switches. Running terms (Zone 2, Tempo, Threshold, pace, HR) stay in English in both.
 - All data stays on the athlete's phone. Settings has **Copy backup** and **Restore backup** for changing phones.
 
+## Front screen (weather-app style)
+
+- Opens like a weather app: an animated sky behind the numbers changes with the weather (sun, hot sun, cloud, rain, thunderstorm, fog, dusty air, night).
+- Big number: today's pace for your session. Tap it to switch to "+seconds per km vs normal" instead; the app remembers your choice.
+- Under it: conditions and feels-like temperature, the go / ease / rest light, and one tip for the weather.
+- Every zone listed with today's pace and how many seconds it moved.
+- Best time to run: the next 12 hours, with the extra seconds per km each hour costs and the chance of rain. The best hour is marked.
+- Thunderstorms set the light to at least "ease off". Coming back to the app after 30 minutes fetches fresh weather.
+
+## Previous version
+
+The version before the weather-app screen is saved as git tag `v-before-weather-screen` and branch `previous-version`. To roll back, copy that `index.html` over the current one.
+
 ## Files
 
 ```
