@@ -97,6 +97,39 @@ html[lang=th] .skH{font-size:12px}
 .hrs:not(:has(u:not(:empty))) u{display:none}
 .hrs .bl{font-size:10px;letter-spacing:.1em;font-weight:700;color:#fff;opacity:.9;min-height:13px}
 .skNote{font-size:12px;opacity:.7;margin:6px 0 0}
+.zc{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px auto 0;max-width:360px}
+.zc button{min-height:34px;padding:4px 12px;border-radius:999px;font-size:13px;color:#fff;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:inline-flex;align-items:center;gap:6px}
+.zc button i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.zc button[aria-selected=true]{background:#fff;color:#0b0a0c;border-color:#fff;font-weight:600}
+.zc button.ses::after{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.6}
+.skSw{display:inline-flex;align-items:center;gap:8px;font-size:14px;margin:8px 0 0;padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.14)}
+.skSw .ic{width:15px;height:15px;color:#8fd3ff}
+.skSw:empty{display:none}
+#skBig{touch-action:pan-y}
+.rp{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -14px;padding:0 14px;gap:14px}
+.rp::-webkit-scrollbar{display:none}
+.rp>section{flex:0 0 100%;scroll-snap-align:center;min-height:168px}
+.rp h4{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.06em;opacity:.72;text-transform:uppercase}
+html[lang=th] .rp h4{text-transform:none;font-size:13px}
+.rpd{display:flex;justify-content:center;gap:6px;margin:10px 0 8px}
+.rpd button{width:7px;height:7px;min-height:0;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.3)}
+.rpd button[aria-current=true]{width:18px;border-radius:4px;background:#fff}
+.tiz{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:2px 0 12px}
+.tiz i{height:100%}
+.tizL{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px 12px;font-size:13.5px}
+.tizL span{display:flex;align-items:center;gap:8px}
+.tizL i{width:9px;height:9px;border-radius:50%;flex:none}
+.tizL b{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600}
+.spl{display:grid;gap:3px;max-height:150px;overflow:auto;scrollbar-width:thin}
+.spl div{display:grid;grid-template-columns:22px minmax(0,1fr) 44px 32px;gap:8px;align-items:center;font-size:12.5px;font-variant-numeric:tabular-nums}
+.spl u{display:block;height:12px;border-radius:6px;text-decoration:none;min-width:6px}
+.spl em{font-style:normal;text-align:right;opacity:.75}
+.big2{display:flex;align-items:baseline;gap:10px;margin:2px 0 6px}
+.big2 b{font:400 46px/1 "Instrument Serif","Noto Serif Thai",serif;font-variant-numeric:tabular-nums}
+.big2 small{font-size:14px;opacity:.85}
+.p2{font-size:14px;line-height:1.45;margin:6px 0 0;opacity:.92}
+.hrl{display:block;width:100%;height:56px;margin-top:6px}
+.noStr{font-size:13px;opacity:.75;margin-top:8px}
 .skWait{opacity:.5;animation:skw 1.2s ease-in-out infinite alternate}
 @keyframes skw{to{opacity:.15}}
 </style>
@@ -116,7 +149,7 @@ html[lang=th] .skH{font-size:12px}
 #wmBack::before{content:"";width:8px;height:8px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg)}
 body.wm #wmBar{display:flex}
 body.wm #sky,body.wm #settings,body.wm #hiT,body.wm #hello{display:none!important}
-body.data:not(.wm) #today,body:not(.wm) #card,body:not(.wm) #after{display:none!important}
+body.data:not(.wm) #today,body:not(.wm) #card,body:not(.wm) #after,body:not(.wm) #sweatT,body.rm #sweatT,body:not(.wm) #thrT,body.rm #thrT{display:none!important}
 
 body:not(.rm) #raceSec{display:none!important}
 body.rm #today,body.rm #card,body.rm #after{display:none!important}
@@ -129,7 +162,9 @@ body.rm.nodata #raceSec .race{display:none}
 <nav class="modes" aria-label="Modes"><button type="button" class="wmGo" id="wmGo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span><b id="wmGoT">Workout mode</b></span></button><button type="button" class="wmGo rmGo" id="rmGo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span><b id="rmGoT">Race mode</b></span></button></nav>
 <p class="skPlace" id="skPlace"></p>
 <button type="button" class="skBig" id="skBig"><span id="skMain"></span><span id="skMainSub"></span><span id="skHR"></span></button>
+<div class="zc" id="zc" role="tablist"></div>
 <p class="skCond" id="skCond"></p>
+<p class="skSw" id="skSw"></p>
 <p class="skCall" id="skCall"></p>
 <p class="skTip" id="skTip"></p>
 <style>
@@ -149,7 +184,7 @@ body.rm.nodata #raceSec .race{display:none}
 #stvBox{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 #stvBox p{margin:8px 0 0}
 </style>
-<div class="glass" id="skRun" hidden><p class="skH"><span id="runH">Your last run</span><span class="stvPow">Powered by Strava</span></p><div class="runTop"><b id="runName"></b><small id="runWhen"></small></div><div class="runSt" id="runSt"></div><p class="runV" id="runV"></p><a class="stvLink" id="runLink" target="_blank" rel="noopener">View on Strava</a></div>
+<div class="glass" id="skRun" hidden><p class="skH"><span id="runH">Your last run</span><span class="stvPow">Powered by Strava</span></p><div class="runTop"><b id="runName"></b><small id="runWhen"></small></div><div class="rp" id="rp"></div><div class="rpd" id="rpd"></div><a class="stvLink" id="runLink" target="_blank" rel="noopener">View on Strava</a></div>
 <div class="glass"><p class="skH"><span id="skZH"></span><span id="skZV"></span></p><ul id="skZ"></ul></div>
 <div class="glass" id="skHW"><p class="skH"><span id="skHH"></span></p><div class="hrs" id="skHr"></div><p class="skNote" id="skHN"></p></div>
 <style>
@@ -456,6 +491,29 @@ details[open].box summary::after{content:"–"}
 </details>
 </section>
 
+<details class="box" id="thrT">
+<summary id="thSum">Find your threshold</summary>
+<p class="hint" id="thHint">Pick a test, do it, enter the result. The app works out your threshold pace, threshold HR and LT1.</p>
+<div class="chips" id="thM" style="margin:14px 0 6px"></div>
+<p class="hint" id="thHow" style="margin:0 0 6px"></p>
+<div class="row" id="thIn"></div>
+<button id="thGo" type="button" style="width:100%">Work it out</button>
+<div id="thOut" hidden style="margin-top:14px"><p class="hint" id="thRes" style="color:var(--ink);font-size:15px;line-height:1.5"></p><button id="thUse" type="button" class="pri" style="margin-top:10px">Use these numbers</button></div>
+</details>
+
+<details class="box" id="sweatT">
+<summary id="swSum">Sweat test</summary>
+<p class="hint" id="swHint">Weigh yourself before and after a run, in the same clothes or none. Enter what you drank. The app learns your real sweat rate and uses it every day.</p>
+<div class="row">
+<div><label for="swPre" id="swPreL">Weight before (kg)</label><input id="swPre" type="number" step="0.1" inputmode="decimal" placeholder="70.0"></div>
+<div><label for="swPost" id="swPostL">Weight after (kg)</label><input id="swPost" type="number" step="0.1" inputmode="decimal" placeholder="69.1"></div>
+<div><label for="swDrink" id="swDrinkL">Drank during (ml)</label><input id="swDrink" type="number" step="50" inputmode="numeric" placeholder="500"></div>
+<div><label for="swMin" id="swMinL">Run time (min)</label><input id="swMin" type="number" step="1" inputmode="numeric" placeholder="60"></div>
+</div>
+<button id="swSave" type="button" style="width:100%">Work out my sweat rate</button>
+<p class="hint" id="swOut" style="margin-top:10px"></p>
+</details>
+
 <details class="box" id="after" hidden>
 <summary>After your run</summary>
 <p class="hint">Ten seconds. It teaches the app how your body handles heat.</p>
@@ -476,7 +534,10 @@ details[open].box summary::after{content:"–"}
 <div><label for="sLthr">Threshold HR</label><input id="sLthr" type="number"></div>
 <div><label for="sTerr">Usual route</label><select id="sTerr"><option value="0">Flat</option><option value="2">Rolling</option><option value="4">Hilly</option><option value="10">Beach sand</option><option value="5">Trail</option></select></div>
 <div><label for="sHr">HR source</label><select id="sHr"><option value="strap">Chest strap</option><option value="wrist">Wrist</option></select></div>
-<div style="grid-column:1/-1"><label for="sZs">Zone system</label><select id="sZs"><option value="tn">Tri Nirvana · 5 zones</option><option value="8020">80/20 Endurance · 7 zones (1, 2, X, 3, Y, 4, 5)</option></select></div>
+<div style="grid-column:1/-1"><label for="sZs">Zone system</label><select id="sZs"><option value="tn">Tri Nirvana · 5 zones</option><option value="8020">80/20 Endurance · 7 zones (1, 2, X, 3, Y, 4, 5)</option><option value="z5">Classic · 5 zones (Z1 to Z5)</option><option value="lt">LT1 / LT2 · 3 zones</option></select></div>
+<div><label for="sLt1p">LT1 pace /km (optional)</label><input id="sLt1p" placeholder="4:45"></div>
+<div><label for="sLt1h">LT1 HR (optional)</label><input id="sLt1h" type="number" placeholder="150"></div>
+<div><label for="sKg">Body weight (kg)</label><input id="sKg" type="number" step="0.5" inputmode="decimal" placeholder="70"></div>
 <div><label for="sCoef">Heat coefficient</label><input id="sCoef" type="number" step="0.05"></div>
 <div><label for="sPlace">Different place</label><input id="sPlace" placeholder="e.g. Hua Hin"></div>
 </div>
@@ -607,13 +668,39 @@ const TX={
 Object.assign(TX.en,{sk:{s:'s/km',slower:'slower than normal',same:'Same as normal',zonesH:"Today's zones",vsNorm:'vs normal',hoursH:'Best time to run',hoursN:'Extra seconds per km at your session pace. Blue % is chance of rain.',best:'BEST',now:'Now',feels:'feels',tapSwap:'Tap to switch between pace and seconds',stv:{h:'Your last run',view:'View on Strava',connect:'Connect with Strava',soon:'Strava connection coming soon.',as:n=>`Connected to Strava${n?' as '+n:''}.`,off:'Disconnect',why:"See how your runs matched today's zones. Your runs stay on this phone.",err:"Couldn't connect to Strava. Try again.",km:'km',pace:'pace /km',hr:'avg HR',
  ago:h=>h<1?'just now':h<24?`${h} h ago`:'yesterday',
  vIn:z=>`Spot on: heart rate stayed in ${z}, as planned.`,vHi:(hr,z,pz)=>`Harder than planned: avg HR ${hr} is ${z}, the plan was ${pz}.`,vLo:(hr,z,pz)=>`Easier than planned: avg HR ${hr} sat in ${z}, the plan was ${pz}.`,
- pIn:"Pace fits today's range.",pFast:s=>`Pace was ${s} s/km faster than today's range.`,pSlow:s=>`Pace was ${s} s/km slower than today's range.`,heat:' In this heat, ease the pace to keep HR down.',noHr:'No heart rate on this run.'},club:['Make some friends. Get some kudos.','Join the Tri Nirvana club on Strava.','Join the Club'],wm:'Workout mode',wmSub:'Session calculator, rep targets, heart rate',back:'Today',rm:'Race mode',rmSub:'Race paces and split plans for today',rmHint:"Predicted race paces for today's conditions. Tap a race for an even or negative-split plan.",rmNo:"Load today's weather first, then race paces appear here.",callG:d=>d>0?`Do the full session · ${d} s/km slower`:'Do the full session · normal pace',hr:'HR',bpm:'bpm',byHR:(a)=>`Run by heart rate today: hold ${a} bpm and let the pace go.`,
+ pIn:"Pace fits today's range.",pFast:s=>`Pace was ${s} s/km faster than today's range.`,pSlow:s=>`Pace was ${s} s/km slower than today's range.`,heat:' In this heat, ease the pace to keep HR down.',noHr:'No heart rate on this run.'},sw:{rate:(r,lo,hi)=>`Sweat ${r} L/h · drink ${lo}–${hi} L/h`,salt:' · salts',tested:' ✓',sum:'Sweat test',hint:'Weigh yourself before and after a run, in the same clothes or none. Enter what you drank. The app learns your real sweat rate and uses it every day.',pre:'Weight before (kg)',post:'Weight after (kg)',drink:'Drank during (ml)',min:'Run time (min)',go:'Work out my sweat rate',
+ out:(r,pr,lost,pc)=>`Your sweat rate: ${r} L/h (the estimate for today was ${pr} L/h). You lost ${lost} kg, ${pc}% of body weight${pc>=2?': more than 2%, so drink more during runs like this.':'.'} Saved: every estimate is now tuned to you.`,bad:'Enter both weights and the run time.',noW:'Load today\'s weather first, so the test can be matched to the conditions.',kg:'Body weight (kg)'},
+ an:{sum:'Summary',tiz:'Time in zones',spl:'Splits',drift:'Heart-rate drift',cool:'Cool-weather pace',sweat:'Sweat',
+  noStr:'For zones, splits and drift, update the Strava connector in Cloudflare.',min:'min',
+  dLow:d=>`${d}% drift: steady. Your aerobic base held up well.`,dMid:d=>`${d}% drift: heart rate crept up. Normal in heat; build base and drink more.`,dHi:d=>`${d}% drift: a lot. Heat or fatigue took over; ease off and slow early next time.`,dNo:'Needs heart rate and at least 20 minutes.',
+  coolT:(a,b)=>`Your ${a} today was worth about ${b} on a cool, dry day.`,coolS:'Same effort, without the heat and humidity.',
+  swT:(l,ml)=>`About ${l} L of sweat. Over the next few hours, drink about ${ml} ml to replace it.`,swS:'Estimate from the weather, your pace and the run time.'},th:{sum:'Find your threshold',hint:'Pick a test, do it, enter the result. The app works out your threshold pace, threshold HR and LT1.',go:'Work it out',use:'Use these numbers',saved:'Saved. Your zones now use these numbers.',bad:'Fill in the boxes for this test.',
+ m:{ramp:'Ramp test',tt:'30-min time trial',race:'Race result'},
+ how:{ramp:'Treadmill or track. Warm up 10 min. Start at an easy pace and go 0.5 km/h faster every minute until you can\'t hold the speed. Note the last speed you held for a full minute and your highest heart rate.',
+  tt:'Warm up 15 min, then run 30 minutes as hard as you can hold, on your own, on a flat route. Note the distance and your average heart rate for the last 20 minutes.',
+  race:'Use a recent, flat 5K or 10K that you ran flat out.'},
+ f:{rSpd:'Last full stage (km/h)',rHr:'Highest HR',tDist:'Distance in 30 min (km)',tHr:'Avg HR, last 20 min',dist:'Race',time:'Finish time (mm:ss or h:mm:ss)',rcHr:'Avg HR (10K, optional)'},
+ res:(p,h,lp,lh,note)=>`Threshold pace ${p} /km${h?` · threshold HR ${h}`:''}. LT1 about ${lp} /km${lh?`, HR ${lh}`:''}. ${note}`,
+ nRamp:'From a ramp test this is an estimate; a 30-minute time trial is more exact.',nTt:'This is the classic field test, the most reliable of the three.',nRace:'Pace from your race. Do a 30-minute time trial to get your threshold HR too.'},club:['Make some friends. Get some kudos.','Join the Tri Nirvana club on Strava.','Join the Club'],wm:'Workout mode',wmSub:'Session calculator, rep targets, heart rate',back:'Today',rm:'Race mode',rmSub:'Race paces and split plans for today',rmHint:"Predicted race paces for today's conditions. Tap a race for an even or negative-split plan.",rmNo:"Load today's weather first, then race paces appear here.",callG:d=>d>0?`Do the full session · ${d} s/km slower`:'Do the full session · normal pace',hr:'HR',bpm:'bpm',byHR:(a)=>`Run by heart rate today: hold ${a} bpm and let the pace go.`,
  cond:{clear:'Clear',clearN:'Clear night',mostly:'Mostly clear',partly:'Partly cloudy',overcast:'Cloudy',fog:'Fog',drizzle:'Drizzle',rain:'Rain',heavy:'Heavy rain',showers:'Showers',storm:'Thunderstorm',snow:'Snow'},
  tip:{rain:'Rain cools you down. Run by feel and watch your footing.',storm:'Lightning about. Go indoors or wait for it to pass.',hot:'Hot and bright. Slow down, find shade, drink early.',haze:'Dusty air. Keep it short and easy.',sun:'Bright sun: cap, sunglasses, sunscreen.',cloud:'Cloud cover helps. Good day to run.',fog:'Low visibility. Wear something bright.',night:'Dark out. Lights on, be seen.',nightcloud:'Dark out. Lights on, be seen.',cool:'Cool, dry air. A day to see your true pace.'}}});
 Object.assign(TX.th,{sk:{s:'วิ/กม.',slower:'ช้ากว่าปกติ',same:'เท่าปกติ',zonesH:'โซนวันนี้',vsNorm:'เทียบปกติ',hoursH:'ช่วงเวลาที่ดีที่สุดในการวิ่ง',hoursN:'วินาทีที่ช้าลงต่อกม. ที่เพซของเซสชันคุณ ตัวเลขสีฟ้าคือโอกาสฝนตก',best:'ดีสุด',now:'ตอนนี้',feels:'รู้สึกเหมือน',tapSwap:'แตะเพื่อสลับระหว่างเพซกับวินาที',stv:{h:'การวิ่งล่าสุด',view:'ดูบน Strava',connect:'เชื่อมต่อกับ Strava',soon:'การเชื่อมต่อ Strava เร็วๆ นี้',as:n=>`เชื่อมต่อ Strava แล้ว${n?' ('+n+')':''}`,off:'ยกเลิกการเชื่อมต่อ',why:'ดูว่าการวิ่งของคุณตรงกับโซนวันนี้แค่ไหน ข้อมูลอยู่ในโทรศัพท์เครื่องนี้เท่านั้น',err:'เชื่อมต่อ Strava ไม่สำเร็จ ลองอีกครั้ง',km:'กม.',pace:'เพซ /กม.',hr:'HR เฉลี่ย',
  ago:h=>h<1?'เมื่อสักครู่':h<24?`${h} ชม.ที่แล้ว`:'เมื่อวาน',
  vIn:z=>`ตรงเป้า: ชีพจรอยู่ใน ${z} ตามแผน`,vHi:(hr,z,pz)=>`หนักกว่าแผน: HR เฉลี่ย ${hr} อยู่ใน ${z} แผนคือ ${pz}`,vLo:(hr,z,pz)=>`เบากว่าแผน: HR เฉลี่ย ${hr} อยู่ใน ${z} แผนคือ ${pz}`,
- pIn:'เพซอยู่ในช่วงของวันนี้',pFast:s=>`เพซเร็วกว่าช่วงของวันนี้ ${s} วิ/กม.`,pSlow:s=>`เพซช้ากว่าช่วงของวันนี้ ${s} วิ/กม.`,heat:' อากาศร้อนแบบนี้ ลดเพซลงเพื่อคุมชีพจร',noHr:'การวิ่งนี้ไม่มีข้อมูลชีพจร'},club:['หาเพื่อนใหม่ รับคุโดส์','เข้าร่วมคลับ Tri Nirvana บน Strava','เข้าคลับ'],wm:'โหมดเวิร์กเอาต์',wmSub:'คำนวณเซสชัน เป้าแต่ละรอบ และชีพจร',back:'วันนี้',rm:'โหมดแข่ง',rmSub:'เพซแข่งและแผนสปลิทสำหรับวันนี้',rmHint:'เพซแข่งที่คาดการณ์ตามสภาพอากาศวันนี้ แตะการแข่งเพื่อดูแผนเพซคงที่หรือ negative split',rmNo:'โหลดสภาพอากาศวันนี้ก่อน แล้วเพซแข่งจะแสดงที่นี่',callG:d=>d>0?`ซ้อมเต็มเซสชัน · ช้าลง ${d} วิ/กม.`:'ซ้อมเต็มเซสชัน · เพซปกติ',hr:'HR',bpm:'bpm',byHR:(a)=>`วันนี้ให้วิ่งตามชีพจร: คุม ${a} bpm แล้วปล่อยเพซไปตามนั้น`,
+ pIn:'เพซอยู่ในช่วงของวันนี้',pFast:s=>`เพซเร็วกว่าช่วงของวันนี้ ${s} วิ/กม.`,pSlow:s=>`เพซช้ากว่าช่วงของวันนี้ ${s} วิ/กม.`,heat:' อากาศร้อนแบบนี้ ลดเพซลงเพื่อคุมชีพจร',noHr:'การวิ่งนี้ไม่มีข้อมูลชีพจร'},sw:{rate:(r,lo,hi)=>`เหงื่อ ${r} ล./ชม. · ดื่ม ${lo}–${hi} ล./ชม.`,salt:' · เกลือแร่',tested:' ✓',sum:'ทดสอบเหงื่อ',hint:'ชั่งน้ำหนักก่อนและหลังวิ่ง ใส่ชุดเดิมหรือไม่ใส่ ใส่ปริมาณที่ดื่มระหว่างวิ่ง แอปจะเรียนรู้อัตราเหงื่อจริงของคุณและใช้ทุกวัน',pre:'น้ำหนักก่อน (กก.)',post:'น้ำหนักหลัง (กก.)',drink:'ดื่มระหว่างวิ่ง (มล.)',min:'เวลาวิ่ง (นาที)',go:'คำนวณอัตราเหงื่อของฉัน',
+ out:(r,pr,lost,pc)=>`อัตราเหงื่อของคุณ: ${r} ลิตร/ชม. (ค่าประมาณวันนี้ ${pr} ลิตร/ชม.) น้ำหนักลด ${lost} กก. หรือ ${pc}% ของน้ำหนักตัว${pc>=2?' เกิน 2% ควรดื่มมากขึ้นระหว่างวิ่งแบบนี้':''} บันทึกแล้ว: ค่าประมาณทั้งหมดปรับตามคุณแล้ว`,bad:'ใส่น้ำหนักทั้งสองค่าและเวลาวิ่ง',noW:'โหลดสภาพอากาศวันนี้ก่อน เพื่อเทียบกับสภาพอากาศ',kg:'น้ำหนักตัว (กก.)'},
+ an:{sum:'สรุป',tiz:'เวลาในแต่ละโซน',spl:'สปลิท',drift:'ชีพจรไหล',cool:'เพซเทียบอากาศเย็น',sweat:'เหงื่อ',
+  noStr:'อัปเดต Strava connector ใน Cloudflare เพื่อดูโซน สปลิท และชีพจรไหล',min:'นาที',
+  dLow:d=>`ชีพจรไหล ${d}%: นิ่ง ฐานแอโรบิกดีมาก`,dMid:d=>`ชีพจรไหล ${d}%: ชีพจรค่อยๆ ขึ้น ปกติในอากาศร้อน สร้างฐานและดื่มน้ำมากขึ้น`,dHi:d=>`ชีพจรไหล ${d}%: มาก ความร้อนหรือความล้าเข้ามา ครั้งหน้าเริ่มช้าลง`,dNo:'ต้องมีข้อมูลชีพจรและวิ่งอย่างน้อย 20 นาที',
+  coolT:(a,b)=>`เพซ ${a} วันนี้เทียบได้ประมาณ ${b} ในวันที่อากาศเย็นและแห้ง`,coolS:'ความพยายามเท่ากัน ไม่มีความร้อนและความชื้น',
+  swT:(l,ml)=>`เสียเหงื่อประมาณ ${l} ลิตร ในอีกไม่กี่ชั่วโมงข้างหน้า ดื่มประมาณ ${ml} มล. เพื่อชดเชย`,swS:'ประมาณจากสภาพอากาศ เพซ และเวลาวิ่ง'},th:{sum:'หาค่าเทรชโฮลด์ของคุณ',hint:'เลือกแบบทดสอบ ทำการทดสอบ แล้วใส่ผล แอปจะคำนวณเพซเทรชโฮลด์ ชีพจรเทรชโฮลด์ และ LT1 ให้',go:'คำนวณ',use:'ใช้ค่าเหล่านี้',saved:'บันทึกแล้ว โซนของคุณใช้ค่าใหม่นี้',bad:'กรอกช่องของแบบทดสอบนี้ให้ครบ',
+ m:{ramp:'Ramp test',tt:'Time trial 30 นาที',race:'ผลการแข่ง'},
+ how:{ramp:'บนลู่วิ่งหรือสนาม วอร์มอัพ 10 นาที เริ่มที่เพซสบายๆ แล้วเร่งความเร็วขึ้น 0.5 กม./ชม. ทุกนาทีจนรักษาความเร็วไม่ไหว จดความเร็วสุดท้ายที่วิ่งได้ครบหนึ่งนาที และชีพจรสูงสุด',
+  tt:'วอร์มอัพ 15 นาที แล้ววิ่ง 30 นาทีให้หนักที่สุดที่รักษาได้ วิ่งคนเดียวบนเส้นทางราบ จดระยะทางและชีพจรเฉลี่ย 20 นาทีสุดท้าย',
+  race:'ใช้ผล 5K หรือ 10K ล่าสุดบนเส้นทางราบที่วิ่งเต็มที่'},
+ f:{rSpd:'สเตจสุดท้ายที่ครบ (กม./ชม.)',rHr:'ชีพจรสูงสุด',tDist:'ระยะใน 30 นาที (กม.)',tHr:'ชีพจรเฉลี่ย 20 นาทีสุดท้าย',dist:'ระยะแข่ง',time:'เวลาจบ (mm:ss หรือ h:mm:ss)',rcHr:'ชีพจรเฉลี่ย (10K ไม่บังคับ)'},
+ res:(p,h,lp,lh,note)=>`เพซเทรชโฮลด์ ${p} /กม.${h?` · ชีพจรเทรชโฮลด์ ${h}`:''} LT1 ประมาณ ${lp} /กม.${lh?` ชีพจร ${lh}`:''} ${note}`,
+ nRamp:'ค่าจาก ramp test เป็นค่าประมาณ time trial 30 นาทีแม่นกว่า',nTt:'นี่คือการทดสอบภาคสนามแบบคลาสสิก แม่นที่สุดในสามแบบ',nRace:'เพซจากผลการแข่ง ทำ time trial 30 นาทีเพื่อหาชีพจรเทรชโฮลด์ด้วย'},club:['หาเพื่อนใหม่ รับคุโดส์','เข้าร่วมคลับ Tri Nirvana บน Strava','เข้าคลับ'],wm:'โหมดเวิร์กเอาต์',wmSub:'คำนวณเซสชัน เป้าแต่ละรอบ และชีพจร',back:'วันนี้',rm:'โหมดแข่ง',rmSub:'เพซแข่งและแผนสปลิทสำหรับวันนี้',rmHint:'เพซแข่งที่คาดการณ์ตามสภาพอากาศวันนี้ แตะการแข่งเพื่อดูแผนเพซคงที่หรือ negative split',rmNo:'โหลดสภาพอากาศวันนี้ก่อน แล้วเพซแข่งจะแสดงที่นี่',callG:d=>d>0?`ซ้อมเต็มเซสชัน · ช้าลง ${d} วิ/กม.`:'ซ้อมเต็มเซสชัน · เพซปกติ',hr:'HR',bpm:'bpm',byHR:(a)=>`วันนี้ให้วิ่งตามชีพจร: คุม ${a} bpm แล้วปล่อยเพซไปตามนั้น`,
  cond:{clear:'ท้องฟ้าแจ่มใส',clearN:'คืนฟ้าใส',mostly:'ค่อนข้างแจ่มใส',partly:'มีเมฆบางส่วน',overcast:'เมฆมาก',fog:'หมอก',drizzle:'ฝนปรอย',rain:'ฝนตก',heavy:'ฝนตกหนัก',showers:'ฝนเป็นช่วงๆ',storm:'พายุฝนฟ้าคะนอง',snow:'หิมะ'},
  tip:{rain:'ฝนช่วยให้ตัวเย็นลง วิ่งตามความรู้สึก ระวังพื้นลื่น',storm:'มีฟ้าผ่า เข้าในร่มหรือรอให้พายุผ่านไป',hot:'ร้อนและแดดจัด ช้าลง หาที่ร่ม ดื่มน้ำตั้งแต่เนิ่นๆ',haze:'ฝุ่นเยอะ วิ่งสั้นและเบา',sun:'แดดจ้า ใส่หมวก แว่นกันแดด ทากันแดด',cloud:'เมฆช่วยบังแดด วันนี้วิ่งดี',fog:'ทัศนวิสัยต่ำ ใส่เสื้อสีสว่าง',night:'ข้างนอกมืด เปิดไฟ ให้คนอื่นเห็นคุณ',nightcloud:'ข้างนอกมืด เปิดไฟ ให้คนอื่นเห็นคุณ',cool:'อากาศเย็นและแห้ง วันนี้จะเห็นเพซจริงของคุณ'}}});
 const t=k=>(TX[LANG]&&TX[LANG][k]!==undefined?TX[LANG][k]:TX.en[k]);
@@ -669,6 +756,7 @@ T:'<path d="M4 20h16M6 16l4-6 3 3 5-7"/>',
 E:'<path d="M3 19l6-9 4 6 3-4 5 7z"/>',
 H:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
 pin:'<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',
+drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
 rain:'<path d="M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 15z"/><path d="M8.5 18l-1 3M12.5 18l-1 3M16.5 18l-1 3"/>',
 storm:'<path d="M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 15z"/><path d="M12.5 15l-2 4h3l-2 4"/>',
 fog:'<path d="M4 9h16M3 13h18M5 17h14"/>',
@@ -688,9 +776,19 @@ const ZSYS={
   map:{easy:[0],long:[1],steady:[2],thr:[3],int:[4],mix:[2,1]}},
  '8020':{name:'80/20',z:[['Zone 1',1/.76,1/.60,.72,.81],['Zone 2',1/.87,1/.76,.81,.90],['Zone X',1/.93,1/.87,.90,.95],['Zone 3',1,1/.93,.95,1.00],['Zone Y',1/1.02,1,1.00,1.02],['Zone 4',1/1.15,1/1.02,1.02,1.05],['Zone 5',null,1/1.15,1.05,null]],
   short:['Z1','Z2','X','Z3','Y','Z4','Z5'],col:['#7ef0ff','#3ccf7e','#7a7381','#f2b84b','#7a7381','#ff8a3d','#ff4d3d'],rpe:['1–2','3–4','5','6–7','7–8','8–9','9–10'],
-  map:{easy:[1],long:[1],steady:[3],thr:[3],int:[5],mix:[3,1]}}};
+  map:{easy:[1],long:[1],steady:[3],thr:[3],int:[5],mix:[3,1]}},
+ // Classic 5 zones (Friel-style run zones): pace as % of threshold pace (time), HR as % of LTHR.
+ z5:{name:'Classic 5',z:[['Z1 Recovery',1.29,1.45,0,.85],['Z2 Aerobic',1.14,1.29,.85,.89],['Z3 Tempo',1.06,1.13,.90,.94],['Z4 Threshold',.99,1.05,.95,.99],['Z5 VO2',.88,.98,1.00,null]],
+  short:['Z1','Z2','Z3','Z4','Z5'],col:['#7ef0ff','#3ccf7e','#f2b84b','#ff8a3d','#ff4d3d'],rpe:['1–2','3–4','5–6','7–8','9–10'],
+  map:{easy:[0],long:[1],steady:[2],thr:[3],int:[4],mix:[2,1]}},
+ // LT1 / LT2 three-zone (polarised) model. Default LT1 = 1.15 x threshold pace, 0.89 x LTHR; replaced by your own LT1 when set.
+ lt:{name:'LT1 / LT2',z:[['Below LT1',1.15,1.45,0,.89],['LT1 to LT2',1.0,1.15,.89,1.0],['Above LT2',.88,1.0,1.0,null]],
+  short:['<LT1','LT1–2','>LT2'],col:['#3ccf7e','#f2b84b','#ff4d3d'],rpe:['1–4','5–7','8–10'],
+  map:{easy:[0],long:[0],steady:[1],thr:[1],int:[2],mix:[1,0]}}};
 let PZ,ZC,RPE,ZS,ZMAP;
-function applyZS(){const k=(S.p&&S.p.zs)||'tn',d=ZSYS[k]||ZSYS.tn;PZ=d.z;ZC=d.col;RPE=d.rpe;ZS=d.short;ZMAP=d.map}
+function applyZS(){const k=(S.p&&S.p.zs)||'tn',d=ZSYS[k]||ZSYS.tn;PZ=d.z;ZC=d.col;RPE=d.rpe;ZS=d.short;ZMAP=d.map;
+ if(k==='lt'&&S.p){const tp=toSec(S.p.thr),l1p=S.p.lt1p?toSec(S.p.lt1p):0,l1h=+S.p.lt1h||0,pf=tp&&l1p>tp?l1p/tp:1.15,hf=S.p.lthr&&l1h&&l1h<S.p.lthr?l1h/S.p.lthr:.89;
+  PZ=[['Below LT1',pf,Math.max(pf+.25,1.45),0,hf],['LT1 to LT2',1.0,pf,hf,1.0],['Above LT2',.88,1.0,1.0,null]]}}
 applyZS();
 const zPace=(q,thr,m)=>q[1]==null?`< ${fmt(thr*q[2]*m)}`:`${fmt(thr*q[1]*m)}–${fmt(thr*q[2]*m)}`;
 const zHR=(q,lthr,adj)=>q[3]===0?'<'+(Math.round(lthr*q[4])+adj):q[4]==null?'>'+(Math.round(lthr*q[3])+adj):`${Math.round(lthr*q[3])+adj}–${Math.round(lthr*q[4])+adj}`;
@@ -755,7 +853,7 @@ function show(){applyZS();applyLang();
  $('setup').hidden=has;['today','after','settings'].forEach(i=>$(i).hidden=!has);
  if(has){
   $('hello').textContent=t('hello')(S.p.name);
-  $('sNm').value=S.p.name;$('sThr').value=S.p.thr;$('sLthr').value=S.p.lthr;$('sTerr').value=S.p.terr||0;$('sHr').value=S.p.hr||'strap';$('sCoef').value=(+S.p.coef||1).toFixed(2);$('sZs').value=S.p.zs||'tn';$('sPlace').value=S.place||'';
+  $('sNm').value=S.p.name;$('sThr').value=S.p.thr;$('sLthr').value=S.p.lthr;$('sTerr').value=S.p.terr||0;$('sHr').value=S.p.hr||'strap';$('sCoef').value=(+S.p.coef||1).toFixed(2);$('sKg').value=S.p.kg||'';$('sLt1p').value=S.p.lt1p||'';$('sLt1h').value=S.p.lt1h||'';$('sZs').value=S.p.zs||'tn';$('sPlace').value=S.place||'';
   drawChips();hist();
  }
 }
@@ -766,7 +864,7 @@ $('saveSetup').addEventListener('click',()=>{
 });
 $('saveSet').addEventListener('click',()=>{
  if(!toSec($('sThr').value))return;
- Object.assign(S.p,{name:$('sNm').value.trim()||S.p.name,thr:$('sThr').value,lthr:+$('sLthr').value||S.p.lthr,terr:+$('sTerr').value,hr:$('sHr').value,coef:+$('sCoef').value||1,zs:$('sZs').value});applyZS();
+ Object.assign(S.p,{name:$('sNm').value.trim()||S.p.name,thr:$('sThr').value,lthr:+$('sLthr').value||S.p.lthr,terr:+$('sTerr').value,hr:$('sHr').value,coef:+$('sCoef').value||1,zs:$('sZs').value,kg:+$('sKg').value||S.p.kg||null,lt1p:$('sLt1p').value.trim()||null,lt1h:+$('sLt1h').value||null});applyZS();
  S.place=$('sPlace').value.trim();save();show();if(last)compute(last.w);
 });
 
@@ -907,14 +1005,17 @@ function drawSky(){if(!SKY)return;const [w,o]=SKY,L=t('sk');
  $('sky').hidden=false;$('hiT').hidden=true;$('hello').hidden=true;document.body.classList.add('data');
  $('wmGoT').textContent=L.wm;$('rmGoT').textContent=L.rm;$('clubT').textContent=L.club[0];$('clubS').textContent=L.club[1];$('clubB').textContent=L.club[2];$('raceHint').textContent=L.rmHint;$('wmBack').textContent=L.back;view(1);
  {const pl=locName(w.where);$('skPlace').innerHTML=I('pin')+esc(pl.charAt(0).toUpperCase()+pl.slice(1))}
- const q=PZ[o.zi],mid=o.thr*(q[1]==null?q[2]:(q[1]+q[2])/2),d=Math.round(mid*(o.m-1)),ds=d>0?'+'+d:'±0';
+ const qs=PZ[o.zi],hz=(S.heroZ!=null&&S.heroZ<PZ.length&&S.heroZs===S.p.zs)?S.heroZ:o.zi,q=PZ[hz],mid=o.thr*(q[1]==null?q[2]:(q[1]+q[2])/2),d=Math.round(mid*(o.m-1)),ds=d>0?'+'+d:'±0';
+ HZ=hz;$('zc').innerHTML=PZ.map((z,i)=>`<button type="button" role="tab" data-z="${i}" aria-selected="${i===hz}" class="${i===o.zi?'ses':''}" style="--c:${ZC[i]}"><i></i>${esc(z[0])}</button>`).join('');
  if(S.big==='delta'){$('skMain').innerHTML=`${ds}<small>${L.s}</small>`;$('skMainSub').textContent=`${d>0?L.slower:L.same} · ${q[0]} ${zPace(q,o.thr,o.m)}`}
  else{$('skMain').innerHTML=`${fmt(mid*o.m)}<small>/${t('km')}</small>`;$('skMainSub').textContent=`${q[0]} · ${d>0?`${ds} ${L.s} ${L.slower}`:L.same}`}
  $('skBig').setAttribute('aria-label',$('skMain').textContent+', '+$('skMainSub').textContent+'. '+L.tapSwap);$('skBig').title=L.tapSwap;
  const hrAdj=z=>{const easyish=z[4]!=null&&z[4]<=.90;return (o.status==='amber'?-3:0)+(o.dur>60&&o.heat>=2.5&&easyish?3:0)};
  const hrS=zHR(q,o.lthr,hrAdj(q)),byHR=o.td>=24||o.heat>=5;
  $('skHR').innerHTML=`${I('heart')}${L.hr} ${hrS} ${L.bpm}`;$('skHR').classList.toggle('lead',byHR);
- RUNCTX={o,q};drawRun();stravaSync();
+ RUNCTX={o,q:qs};drawRun();stravaSync();
+ {const sr=sweatRate(w.t,w.rh,!!w.day&&w.cc<60,hz),tested=!!S.p.swk,lo=(sr*.6).toFixed(1),hi=(sr*.8).toFixed(1),Lw=L.sw;
+  $('skSw').innerHTML=`${I('drop')}<span>${esc(Lw.rate(sr.toFixed(1),lo,hi)+(sr>=1&&o.dur>=60?Lw.salt:'')+(tested?Lw.tested:''))}</span>`}
  const ck=condKey(w.code,w.day,w.cc);
  $('skCond').textContent=`${L.cond[ck]} · ${Math.round(w.t)}°${w.feels!=null?` · ${L.feels} ${Math.round(w.feels)}°`:''}`;
  $('skCall').style.setProperty('--sc',SC[o.status]);$('skCall').innerHTML=`<i></i>${esc(o.status==='green'?L.callG(d):t('call')[o.status])}`;
@@ -930,7 +1031,19 @@ function drawSky(){if(!SKY)return;const [w,o]=SKY,L=t('sk');
   $('skHH').textContent=L.hoursH;$('skHN').textContent=L.hoursN;
   $('skHr').innerHTML=hr.map((h,i)=>{const k=condKey(h.code,h.day,h.cc);return `<div class="${i===bi?'best':''}">${bi>=0?`<span class="bl">${i===bi?L.best:''}</span>`:''}<small>${hLab(h.tm,i)}</small>${I(condIcon(k,h.day))}<u>${h.pp!=null&&h.pp>=30?h.pp+'%':''}</u><span>${Math.round(h.t)}°</span><b style="color:${dCol(cs[i])}">${cs[i]?'+'+cs[i]+'s':'±0'}</b></div>`}).join('')}
 }
-$('skBig').addEventListener('click',()=>{S.big=S.big==='delta'?'pace':'delta';save();drawSky()});
+let SWIPED=0;
+$('skBig').addEventListener('click',()=>{if(Date.now()-SWIPED<400)return;S.big=S.big==='delta'?'pace':'delta';save();drawSky()});
+function setHZ(i){if(!SKY)return;i=Math.max(0,Math.min(PZ.length-1,i));S.heroZ=i;S.heroZs=S.p.zs;save();drawSky()}
+$('zc').addEventListener('click',e=>{const b=e.target.closest('button[data-z]');if(b)setHZ(+b.dataset.z)});
+{let x0=null,y0=0;const el=$('skBig');
+ el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ el.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){SWIPED=Date.now();setHZ((HZ==null?0:HZ)+(dx<0?1:-1))}},{passive:true});
+ el.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();setHZ((HZ||0)+1)}if(e.key==='ArrowLeft'){e.preventDefault();setHZ((HZ||0)-1)}})}
+// ---- Sweat estimate: heat, humidity, sun, effort and body weight; tuned by the sweat test ----
+let HZ=null;
+function sweatRate(T,RH,sunny,zi){const n=Math.max(1,PZ.length-1),f=zi/n,kg=+S.p.kg||70;
+ let r=(.25+.03*Math.max(0,T-12)+.008*Math.max(0,RH-40)+(sunny?.1:0))*(.75+.55*f)*(kg/70);
+ r*=(+S.p.swk||1);return Math.min(3,Math.max(.3,r))}
 // ---- Strava: last run vs today's plan ----
 let RUNCTX=null,STV_BUSY=false;
 const DEMO_RUN=()=>({id:0,name:'Morning Run',distance:8040,moving_time:2700,average_speed:8040/2700,average_heartrate:158,start_date:new Date(Date.now()-3*3600e3).toISOString()});
@@ -944,6 +1057,11 @@ async function stravaSync(){if(!STRAVA_API||!S.strava||STV_BUSY)return;if(S.stvR
   if(!r.ok)return;const L=await r.json();
   S.stvRuns={ts:Date.now(),list:(Array.isArray(L)?L:[]).filter(a=>/Run/.test(a.sport_type||a.type||'')).map(a=>({id:a.id,name:a.name,distance:a.distance,moving_time:a.moving_time,average_speed:a.average_speed,average_heartrate:a.average_heartrate,start_date:a.start_date}))};save();drawRun()}
  catch(e){}finally{STV_BUSY=false}}
+async function stravaStreams(id){if(!STRAVA_API||!S.strava||!id)return null;if(S.stvStr&&S.stvStr.id===id)return S.stvStr;
+ try{const tk=await stvToken(),r=await fetch(`${STRAVA_API}/streams?id=${encodeURIComponent(id)}`,{headers:{Authorization:'Bearer '+tk}});if(!r.ok)return null;const j=await r.json();
+  if(!j||!j.time||!j.time.data)return null;const T=j.time.data,D=j.distance?j.distance.data:[],H=j.heartrate?j.heartrate.data:[];
+  const o={id,t:[],d:[],h:[]};let last=-99;T.forEach((tt,i)=>{if(tt-last>=5){o.t.push(tt);o.d.push(D[i]==null?null:Math.round(D[i]));o.h.push(H[i]==null?null:H[i]);last=tt}});
+  S.stvStr=o;save();return o}catch(e){return null}}
 function hrZoneOf(hr){const l=+S.p.lthr;for(let i=PZ.length-1;i>=0;i--){if(hr>=l*PZ[i][3])return i}return 0}
 function drawRun(){const box=$('skRun');if(!RUNCTX||!S.p){box.hidden=true;return}const T=t('sk').stv,{o,q}=RUNCTX;
  let run=null;if(location.hash==='#strava-demo'||S.stvDemo)run=DEMO_RUN();else if(S.strava&&S.stvRuns&&S.stvRuns.list.length)run=S.stvRuns.list.slice().sort((a,b)=>String(b.start_date).localeCompare(String(a.start_date)))[0];
@@ -954,16 +1072,66 @@ function drawRun(){const box=$('skRun');if(!RUNCTX||!S.p){box.hidden=true;return
  else msg=T.noHr;
  const pm=pace<lo-3?T.pFast(Math.round(lo-pace)):pace>hi+3?T.pSlow(Math.round(pace-hi)):T.pIn;
  $('runH').textContent=T.h;$('runName').textContent=run.name||'Run';$('runWhen').textContent=T.ago(Math.floor((Date.now()-Date.parse(run.start_date))/3600e3));
- $('runSt').innerHTML=`<div><small>${T.km}</small><b>${(run.distance/1000).toFixed(1)}</b></div><div><small>${T.pace}</small><b>${fmt(pace)}</b></div><div><small>${T.hr}</small><b>${hr||'—'}</b></div>`;
- $('runV').style.setProperty('--rc',col);$('runV').innerHTML=`<i></i><span>${esc(msg+' '+pm)}</span>`;
+ const A=t('sk').an,str=S.stvStr&&S.stvStr.id===run.id?S.stvStr:(run.id===0?demoStr(run):null);
+ const panes=[];
+ panes.push([A.sum,`<div class="runSt"><div><small>${T.km}</small><b>${(run.distance/1000).toFixed(1)}</b></div><div><small>${T.pace}</small><b>${fmt(pace)}</b></div><div><small>${T.hr}</small><b>${hr||'—'}</b></div></div><p class="runV" style="--rc:${col}"><i></i><span>${esc(msg+' '+pm)}</span></p>`+(str||run.id===0?'':`<p class="noStr">${esc(A.noStr)}</p>`)]);
+ if(str&&str.h.some(x=>x)){const l=+S.p.lthr,mins=PZ.map(()=>0);for(let i=1;i<str.t.length;i++){const h=str.h[i];if(h==null)continue;mins[hrZoneOf(h)]+=(str.t[i]-str.t[i-1])/60}
+  const tot=mins.reduce((a,b)=>a+b,0)||1;
+  panes.push([A.tiz,`<div class="tiz">${mins.map((m,i)=>m>0?`<i style="width:${(m/tot*100).toFixed(1)}%;background:${ZC[i]}"></i>`:'').join('')}</div><div class="tizL">${mins.map((m,i)=>m>=.5?`<span><i style="background:${ZC[i]}"></i>${esc(PZ[i][0])}<b>${Math.round(m)} ${A.min}</b></span>`:'').join('')}</div>`])}
+ if(str&&str.d.some(x=>x)){const sp=[];let k=1,t0=0,i0=0;for(let i=0;i<str.t.length;i++){if(str.d[i]!=null&&str.d[i]>=k*1000){const hs=str.h.slice(i0,i+1).filter(x=>x);sp.push({s:str.t[i]-t0,h:hs.length?Math.round(hs.reduce((a,b)=>a+b,0)/hs.length):null});t0=str.t[i];i0=i;k++}}
+  if(sp.length){const mx=Math.max(...sp.map(x=>x.s)),mn=Math.min(...sp.map(x=>x.s));
+   panes.push([A.spl,`<div class="spl">${sp.map((x,i)=>`<div><span>${i+1}</span><u style="width:${(40+60*(mx===mn?1:(mx-x.s)/(mx-mn))).toFixed(0)}%;background:${x.h?ZC[hrZoneOf(x.h)]:'#888'}"></u><b>${fmt(x.s)}</b><em>${x.h||''}</em></div>`).join('')}</div>`])}}
+ {let html=`<p class="p2">${esc(A.dNo)}</p>`;if(str&&str.h.filter(x=>x).length>20&&str.t[str.t.length-1]>=1200){const n=str.t.length,hf=Math.floor(n/2),seg=(a,b)=>{const dd=(str.d[b]||0)-(str.d[a]||0),tt=str.t[b]-str.t[a],hs=str.h.slice(a,b).filter(x=>x);return dd>0&&hs.length?(hs.reduce((p,c)=>p+c,0)/hs.length)/(dd/tt):null};
+   const r1=seg(Math.floor(n*.1),hf),r2=seg(hf,n-1);if(r1&&r2){const dr=Math.round((r2/r1-1)*100*10)/10,c=dr<5?'#3ccf7e':dr<10?'#f2b84b':'#ff6b5e';
+    const hs=str.h.map(x=>x||null),hv=hs.filter(x=>x),lo=Math.min(...hv),hi=Math.max(...hv),pts=hs.map((h,i)=>h?`${(i/(n-1)*300).toFixed(1)},${(52-(h-lo)/(hi-lo||1)*48).toFixed(1)}`:null).filter(Boolean).join(' ');
+    html=`<div class="big2"><b style="color:${c}">${dr>0?'+':''}${dr}%</b><small>Pa:HR</small></div><svg class="hrl" viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><p class="p2">${esc(dr<5?A.dLow(dr):dr<10?A.dMid(dr):A.dHi(dr))}</p>`}}
+  panes.push([A.drift,html])}
+ {const env=1+(o.heat+o.sun)/100,cp=pace/env;panes.push([A.cool,`<div class="big2"><b>${fmt(cp)}</b><small>/${t('km')}</small></div><p class="p2">${esc(A.coolT(fmt(pace),fmt(cp)))}</p><p class="p2" style="opacity:.7">${esc(A.coolS)}</p>`])}
+ {const w=SKY?SKY[0]:null,zr=hr?hrZoneOf(hr):pz,sr=w?sweatRate(w.t,w.rh,!!w.day&&w.cc<60,zr):1,lit=sr*run.moving_time/3600,ml=Math.round(lit*1.25*1000/50)*50;
+  panes.push([A.sweat,`<div class="big2"><b>${lit.toFixed(1)}</b><small>L</small></div><p class="p2">${esc(A.swT(lit.toFixed(1),ml))}</p><p class="p2" style="opacity:.7">${esc(A.swS)}</p>`])}
+ const rp=$('rp'),keep=rp.dataset.run===String(run.id)?rp.scrollLeft:0;rp.dataset.run=String(run.id);
+ rp.innerHTML=panes.map(([h,b])=>`<section><h4>${esc(h)}</h4>${b}</section>`).join('');rp.scrollLeft=keep;
+ $('rpd').innerHTML=panes.map((p,i)=>`<button type="button" aria-label="${esc(p[0])}" data-i="${i}"></button>`).join('');rpDots();
+ if(run.id&&!str&&S.strava&&!run._tried){run._tried=1;stravaStreams(run.id).then(x=>{if(x)drawRun()})}
  const a=$('runLink');a.textContent=T.view;a.hidden=!run.id;if(run.id)a.href='https://www.strava.com/activities/'+encodeURIComponent(run.id);
  box.hidden=false}
+function demoStr(run){const o={id:0,t:[],d:[],h:[]};const n=540;for(let i=0;i<=n;i++){const t=i*5,f=t/run.moving_time;o.t.push(t);o.d.push(Math.round(run.distance*f));o.h.push(Math.round(138+16*Math.min(1,f*3)+9*f+3*Math.sin(i/9)))}return o}
+function rpDots(){const rp=$('rp'),i=Math.round(rp.scrollLeft/(rp.clientWidth||1));[...$('rpd').children].forEach((b,k)=>b.setAttribute('aria-current',k===i))}
+$('rp').addEventListener('scroll',()=>{clearTimeout(rpDots.t);rpDots.t=setTimeout(rpDots,60)},{passive:true});
+$('rpd').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){const rp=$('rp');rp.scrollTo({left:+b.dataset.i*rp.clientWidth,behavior:'smooth'})}});
 function drawStv(){const b=$('stvBox');if(!b)return;const T=t('sk').stv;
  if(!STRAVA_API){b.innerHTML=`<span class="stvBtn" aria-disabled="true">${esc(T.connect)}</span><p class="hint">${esc(T.soon)}</p>`;return}
  if(S.strava){b.innerHTML=`<p class="hint" style="margin:0 0 8px;color:var(--ink)">${esc(T.as(S.strava.name||''))}</p><button type="button" id="stvOff" style="width:100%">${esc(T.off)}</button>`;$('stvOff').onclick=()=>{S.strava=null;S.stvRuns=null;save();drawStv();drawRun()};return}
  b.innerHTML=`<a class="stvBtn" href="${STRAVA_API}/login">${esc(T.connect)}</a><p class="hint">${esc(STV_MSG==='err'?T.err:T.why)}</p>`}
 drawStv();
-{const _al2=applyLang;applyLang=function(){_al2();drawStv();drawRun()}}
+function drawSwT(){const Lw=t('sk').sw;$('swSum').textContent=Lw.sum;$('swHint').textContent=Lw.hint;$('swPreL').textContent=Lw.pre;$('swPostL').textContent=Lw.post;$('swDrinkL').textContent=Lw.drink;$('swMinL').textContent=Lw.min;$('swSave').textContent=Lw.go;const k=document.querySelector('label[for=sKg]');if(k)k.textContent=Lw.kg}
+$('swSave').addEventListener('click',()=>{const Lw=t('sk').sw,pre=+$('swPre').value,post=+$('swPost').value,dr=(+$('swDrink').value||0)/1000,mn=+$('swMin').value;
+ if(!pre||!post||!mn||pre<post-5){$('swOut').textContent=Lw.bad;return}
+ if(!SKY){$('swOut').textContent=Lw.noW;return}
+ const meas=(pre-post+dr)/(mn/60),w=SKY[0];const old=+S.p.swk||1;S.p.swk=1;const pred=sweatRate(w.t,w.rh,!!w.day&&w.cc<60,SKY[1].zi);
+ S.p.swk=Math.min(2.5,Math.max(.4,meas/pred));if(!S.p.kg)S.p.kg=pre;save();
+ $('swOut').textContent=Lw.out(meas.toFixed(2),pred.toFixed(2),(pre-post).toFixed(1),Math.round((pre-post)/pre*1000)/10);drawSky()});
+// ---- Threshold calculator ----
+let THM='tt',THR=null;
+const tSec=v=>{const p=String(v||'').trim().split(':').map(Number);if(p.some(isNaN)||!p.length)return 0;return p.length===3?p[0]*3600+p[1]*60+p[2]:p.length===2?p[0]*60+p[1]:p[0]*60};
+function drawThr(){const L=t('sk').th;$('thSum').textContent=L.sum;$('thHint').textContent=L.hint;$('thGo').textContent=L.go;$('thUse').textContent=L.use;
+ $('thM').innerHTML=['ramp','tt','race'].map(k=>`<button type="button" data-m="${k}" aria-pressed="${k===THM}">${esc(L.m[k])}</button>`).join('');
+ $('thHow').textContent=L.how[THM];const F=L.f,inp=(id,l,ty,ph,st)=>`<div><label for="${id}">${esc(l)}</label><input id="${id}" type="${ty}" ${st?`step="${st}"`:''} inputmode="${ty==='number'?'decimal':'numeric'}" placeholder="${ph}"></div>`;
+ $('thIn').innerHTML=THM==='ramp'?inp('thA',F.rSpd,'number','16.5','0.5')+inp('thB',F.rHr,'number','188','1')
+  :THM==='tt'?inp('thA',F.tDist,'number','7.2','0.01')+inp('thB',F.tHr,'number','170','1')
+  :`<div><label for="thD">${esc(F.dist)}</label><select id="thD"><option value="5">5K</option><option value="10">10K</option></select></div>`+inp('thA',F.time,'text','22:30')+inp('thB',F.rcHr,'number','172','1');$('thOut').hidden=true}
+$('thM').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b){THM=b.dataset.m;drawThr()}});
+$('thGo').addEventListener('click',()=>{const L=t('sk').th,a=$('thA').value,b=+$('thB').value;let tp=0,th=0,note='';
+ if(THM==='ramp'){const v=+a;if(!v||!b){$('thRes').textContent=L.bad;$('thOut').hidden=false;$('thUse').hidden=true;return}tp=3600/(v*.85);th=Math.round(b*.90);note=L.nRamp}
+ else if(THM==='tt'){const km=+a;if(!km){$('thRes').textContent=L.bad;$('thOut').hidden=false;$('thUse').hidden=true;return}tp=1800/km;th=b?Math.round(b):0;note=L.nTt}
+ else{const sec=tSec(a),k=+$('thD').value;if(!sec){$('thRes').textContent=L.bad;$('thOut').hidden=false;$('thUse').hidden=true;return}tp=sec/k*(k===5?1.07:1.035);th=k===10&&b?Math.round(b*.99):0;note=L.nRace}
+ const lp=tp*1.15,lh=th?Math.round(th*.89):0;THR={thr:fmt(tp),lthr:th||null,lt1p:fmt(lp),lt1h:lh||null};
+ $('thRes').textContent=L.res(fmt(tp),th,fmt(lp),lh,note);$('thUse').hidden=false;$('thOut').hidden=false});
+$('thUse').addEventListener('click',()=>{if(!THR||!S.p)return;S.p.thr=THR.thr;if(THR.lthr)S.p.lthr=THR.lthr;S.p.lt1p=THR.lt1p;if(THR.lt1h)S.p.lt1h=THR.lt1h;save();applyZS();
+ $('thRes').textContent=t('sk').th.saved;$('thUse').hidden=true;if(last){NOSCROLL=true;compute(last.w)}});
+drawThr();
+drawSwT();
+{const _al2=applyLang;applyLang=function(){_al2();drawStv();drawRun();drawSwT();drawThr()}}
 function view(keep){const h=location.hash,rm=h==='#race',wm=rm||h==='#workout',L=t('sk'),B=document.body;
  B.classList.toggle('wm',wm);B.classList.toggle('rm',rm);B.classList.toggle('nodata',!last);
  $('wmT').textContent=rm?L.rm:L.wm;if(rm&&!last)$('raceHint').textContent=L.rmNo;else $('raceHint').textContent=L.rmHint;
