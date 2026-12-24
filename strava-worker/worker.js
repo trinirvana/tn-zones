@@ -12,6 +12,7 @@
 //   GET  /callback              → Strava sends them back here; we swap the code for tokens and return them to the app
 //   POST /refresh               → { refresh_token } → fresh tokens
 //   GET  /activities?after=UNIX → the runner's recent activities (Authorization: Bearer <access token>)
+//   GET  /streams?id=ACTIVITY   → one run's time / distance / heart-rate / speed streams
 
 const STRAVA = 'https://www.strava.com';
 
@@ -105,6 +106,19 @@ export default {
       return new Response(text, { status: r.status, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
-    return json({ ok: true, service: 'Tri Nirvana Zones · Strava connector' });
+    // 5. One run's second-by-second data: time, distance, heart rate, speed
+    if (url.pathname === '/streams') {
+      const auth = req.headers.get('Authorization') || '';
+      if (!auth.startsWith('Bearer ')) return json({ error: 'no token' }, 401);
+      const id = (url.searchParams.get('id') || '').replace(/[^0-9]/g, '');
+      if (!id) return json({ error: 'missing id' }, 400);
+      const r = await fetch(`${STRAVA}/api/v3/activities/${id}/streams?keys=time,distance,heartrate,velocity_smooth&key_by_type=true`, {
+        headers: { Authorization: auth },
+      });
+      const text = await r.text();
+      return new Response(text, { status: r.status, headers: { ...cors, 'Content-Type': 'application/json' } });
+    }
+
+    return json({ ok: true, service: 'Tri Nirvana Zones · Strava connector', version: 2 });
   },
 };
