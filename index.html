@@ -671,7 +671,7 @@ Object.assign(TX.en,{sk:{s:'s/km',slower:'slower than normal',same:'Same as norm
  pIn:"Pace fits today's range.",pFast:s=>`Pace was ${s} s/km faster than today's range.`,pSlow:s=>`Pace was ${s} s/km slower than today's range.`,heat:' In this heat, ease the pace to keep HR down.',noHr:'No heart rate on this run.'},sw:{rate:(r,lo,hi)=>`Sweat ${r} L/h · drink ${lo}–${hi} L/h`,salt:' · salts',tested:' ✓',sum:'Sweat test',hint:'Weigh yourself before and after a run, in the same clothes or none. Enter what you drank. The app learns your real sweat rate and uses it every day.',pre:'Weight before (kg)',post:'Weight after (kg)',drink:'Drank during (ml)',min:'Run time (min)',go:'Work out my sweat rate',
  out:(r,pr,lost,pc)=>`Your sweat rate: ${r} L/h (the estimate for today was ${pr} L/h). You lost ${lost} kg, ${pc}% of body weight${pc>=2?': more than 2%, so drink more during runs like this.':'.'} Saved: every estimate is now tuned to you.`,bad:'Enter both weights and the run time.',noW:'Load today\'s weather first, so the test can be matched to the conditions.',kg:'Body weight (kg)'},
  an:{sum:'Summary',tiz:'Time in zones',spl:'Splits',drift:'Heart-rate drift',cool:'Cool-weather pace',sweat:'Sweat',
-  noStr:'For zones, splits and drift, update the Strava connector in Cloudflare.',min:'min',
+  noStr:'For zones, splits and drift, update the Strava connector in Cloudflare.',noAuth:'Strava refused the detailed data. Disconnect and connect Strava again in Settings.',noData:'Strava has no second-by-second data for this run.',loading:'Loading zones, splits and drift…',min:'min',
   dLow:d=>`${d}% drift: steady. Your aerobic base held up well.`,dMid:d=>`${d}% drift: heart rate crept up. Normal in heat; build base and drink more.`,dHi:d=>`${d}% drift: a lot. Heat or fatigue took over; ease off and slow early next time.`,dNo:'Needs heart rate and at least 20 minutes.',
   coolT:(a,b)=>`Your ${a} today was worth about ${b} on a cool, dry day.`,coolS:'Same effort, without the heat and humidity.',
   swT:(l,ml)=>`About ${l} L of sweat. Over the next few hours, drink about ${ml} ml to replace it.`,swS:'Estimate from the weather, your pace and the run time.'},th:{sum:'Find your threshold',hint:'Pick a test, do it, enter the result. The app works out your threshold pace, threshold HR and LT1.',go:'Work it out',use:'Use these numbers',saved:'Saved. Your zones now use these numbers.',bad:'Fill in the boxes for this test.',
@@ -690,7 +690,7 @@ Object.assign(TX.th,{sk:{s:'วิ/กม.',slower:'ช้ากว่าปก�
  pIn:'เพซอยู่ในช่วงของวันนี้',pFast:s=>`เพซเร็วกว่าช่วงของวันนี้ ${s} วิ/กม.`,pSlow:s=>`เพซช้ากว่าช่วงของวันนี้ ${s} วิ/กม.`,heat:' อากาศร้อนแบบนี้ ลดเพซลงเพื่อคุมชีพจร',noHr:'การวิ่งนี้ไม่มีข้อมูลชีพจร'},sw:{rate:(r,lo,hi)=>`เหงื่อ ${r} ล./ชม. · ดื่ม ${lo}–${hi} ล./ชม.`,salt:' · เกลือแร่',tested:' ✓',sum:'ทดสอบเหงื่อ',hint:'ชั่งน้ำหนักก่อนและหลังวิ่ง ใส่ชุดเดิมหรือไม่ใส่ ใส่ปริมาณที่ดื่มระหว่างวิ่ง แอปจะเรียนรู้อัตราเหงื่อจริงของคุณและใช้ทุกวัน',pre:'น้ำหนักก่อน (กก.)',post:'น้ำหนักหลัง (กก.)',drink:'ดื่มระหว่างวิ่ง (มล.)',min:'เวลาวิ่ง (นาที)',go:'คำนวณอัตราเหงื่อของฉัน',
  out:(r,pr,lost,pc)=>`อัตราเหงื่อของคุณ: ${r} ลิตร/ชม. (ค่าประมาณวันนี้ ${pr} ลิตร/ชม.) น้ำหนักลด ${lost} กก. หรือ ${pc}% ของน้ำหนักตัว${pc>=2?' เกิน 2% ควรดื่มมากขึ้นระหว่างวิ่งแบบนี้':''} บันทึกแล้ว: ค่าประมาณทั้งหมดปรับตามคุณแล้ว`,bad:'ใส่น้ำหนักทั้งสองค่าและเวลาวิ่ง',noW:'โหลดสภาพอากาศวันนี้ก่อน เพื่อเทียบกับสภาพอากาศ',kg:'น้ำหนักตัว (กก.)'},
  an:{sum:'สรุป',tiz:'เวลาในแต่ละโซน',spl:'สปลิท',drift:'ชีพจรไหล',cool:'เพซเทียบอากาศเย็น',sweat:'เหงื่อ',
-  noStr:'อัปเดต Strava connector ใน Cloudflare เพื่อดูโซน สปลิท และชีพจรไหล',min:'นาที',
+  noStr:'อัปเดต Strava connector ใน Cloudflare เพื่อดูโซน สปลิท และชีพจรไหล',noAuth:'Strava ไม่อนุญาตข้อมูลละเอียด ยกเลิกแล้วเชื่อมต่อ Strava ใหม่ในการตั้งค่า',noData:'Strava ไม่มีข้อมูลรายวินาทีของการวิ่งนี้',loading:'กำลังโหลดโซน สปลิท และชีพจรไหล…',min:'นาที',
   dLow:d=>`ชีพจรไหล ${d}%: นิ่ง ฐานแอโรบิกดีมาก`,dMid:d=>`ชีพจรไหล ${d}%: ชีพจรค่อยๆ ขึ้น ปกติในอากาศร้อน สร้างฐานและดื่มน้ำมากขึ้น`,dHi:d=>`ชีพจรไหล ${d}%: มาก ความร้อนหรือความล้าเข้ามา ครั้งหน้าเริ่มช้าลง`,dNo:'ต้องมีข้อมูลชีพจรและวิ่งอย่างน้อย 20 นาที',
   coolT:(a,b)=>`เพซ ${a} วันนี้เทียบได้ประมาณ ${b} ในวันที่อากาศเย็นและแห้ง`,coolS:'ความพยายามเท่ากัน ไม่มีความร้อนและความชื้น',
   swT:(l,ml)=>`เสียเหงื่อประมาณ ${l} ลิตร ในอีกไม่กี่ชั่วโมงข้างหน้า ดื่มประมาณ ${ml} มล. เพื่อชดเชย`,swS:'ประมาณจากสภาพอากาศ เพซ และเวลาวิ่ง'},th:{sum:'หาค่าเทรชโฮลด์ของคุณ',hint:'เลือกแบบทดสอบ ทำการทดสอบ แล้วใส่ผล แอปจะคำนวณเพซเทรชโฮลด์ ชีพจรเทรชโฮลด์ และ LT1 ให้',go:'คำนวณ',use:'ใช้ค่าเหล่านี้',saved:'บันทึกแล้ว โซนของคุณใช้ค่าใหม่นี้',bad:'กรอกช่องของแบบทดสอบนี้ให้ครบ',
@@ -1057,9 +1057,12 @@ async function stravaSync(){if(!STRAVA_API||!S.strava||STV_BUSY)return;if(S.stvR
   if(!r.ok)return;const L=await r.json();
   S.stvRuns={ts:Date.now(),list:(Array.isArray(L)?L:[]).filter(a=>/Run/.test(a.sport_type||a.type||'')).map(a=>({id:a.id,name:a.name,distance:a.distance,moving_time:a.moving_time,average_speed:a.average_speed,average_heartrate:a.average_heartrate,start_date:a.start_date}))};save();drawRun()}
  catch(e){}finally{STV_BUSY=false}}
+if(S.stvRuns&&S.stvRuns.list){S.stvRuns.list.forEach(a=>delete a._tried)}
+const STR_TRY={};let STR_ERR='';
 async function stravaStreams(id){if(!STRAVA_API||!S.strava||!id)return null;if(S.stvStr&&S.stvStr.id===id)return S.stvStr;
- try{const tk=await stvToken(),r=await fetch(`${STRAVA_API}/streams?id=${encodeURIComponent(id)}`,{headers:{Authorization:'Bearer '+tk}});if(!r.ok)return null;const j=await r.json();
-  if(!j||!j.time||!j.time.data)return null;const T=j.time.data,D=j.distance?j.distance.data:[],H=j.heartrate?j.heartrate.data:[];
+ try{const tk=await stvToken(),r=await fetch(`${STRAVA_API}/streams?id=${encodeURIComponent(id)}`,{headers:{Authorization:'Bearer '+tk}});if(!r.ok){STR_ERR=r.status===401||r.status===403?'auth':'http';return null}const j=await r.json();
+  if(j&&j.ok&&j.service){STR_ERR='old';return null}
+  if(!j||!j.time||!j.time.data){STR_ERR='none';return null}STR_ERR='';const T=j.time.data,D=j.distance?j.distance.data:[],H=j.heartrate?j.heartrate.data:[];
   const o={id,t:[],d:[],h:[]};let last=-99;T.forEach((tt,i)=>{if(tt-last>=5){o.t.push(tt);o.d.push(D[i]==null?null:Math.round(D[i]));o.h.push(H[i]==null?null:H[i]);last=tt}});
   S.stvStr=o;save();return o}catch(e){return null}}
 function hrZoneOf(hr){const l=+S.p.lthr;for(let i=PZ.length-1;i>=0;i--){if(hr>=l*PZ[i][3])return i}return 0}
@@ -1074,7 +1077,7 @@ function drawRun(){const box=$('skRun');if(!RUNCTX||!S.p){box.hidden=true;return
  $('runH').textContent=T.h;$('runName').textContent=run.name||'Run';$('runWhen').textContent=T.ago(Math.floor((Date.now()-Date.parse(run.start_date))/3600e3));
  const A=t('sk').an,str=S.stvStr&&S.stvStr.id===run.id?S.stvStr:(run.id===0?demoStr(run):null);
  const panes=[];
- panes.push([A.sum,`<div class="runSt"><div><small>${T.km}</small><b>${(run.distance/1000).toFixed(1)}</b></div><div><small>${T.pace}</small><b>${fmt(pace)}</b></div><div><small>${T.hr}</small><b>${hr||'—'}</b></div></div><p class="runV" style="--rc:${col}"><i></i><span>${esc(msg+' '+pm)}</span></p>`+(str||run.id===0?'':`<p class="noStr">${esc(A.noStr)}</p>`)]);
+ panes.push([A.sum,`<div class="runSt"><div><small>${T.km}</small><b>${(run.distance/1000).toFixed(1)}</b></div><div><small>${T.pace}</small><b>${fmt(pace)}</b></div><div><small>${T.hr}</small><b>${hr||'—'}</b></div></div><p class="runV" style="--rc:${col}"><i></i><span>${esc(msg+' '+pm)}</span></p>`+(str||run.id===0?'':`<p class="noStr">${esc(STR_ERR==='old'?A.noStr:STR_ERR==='auth'?A.noAuth:STR_ERR==='none'?A.noData:A.loading)}</p>`)]);
  if(str&&str.h.some(x=>x)){const l=+S.p.lthr,mins=PZ.map(()=>0);for(let i=1;i<str.t.length;i++){const h=str.h[i];if(h==null)continue;mins[hrZoneOf(h)]+=(str.t[i]-str.t[i-1])/60}
   const tot=mins.reduce((a,b)=>a+b,0)||1;
   panes.push([A.tiz,`<div class="tiz">${mins.map((m,i)=>m>0?`<i style="width:${(m/tot*100).toFixed(1)}%;background:${ZC[i]}"></i>`:'').join('')}</div><div class="tizL">${mins.map((m,i)=>m>=.5?`<span><i style="background:${ZC[i]}"></i>${esc(PZ[i][0])}<b>${Math.round(m)} ${A.min}</b></span>`:'').join('')}</div>`])}
@@ -1092,7 +1095,7 @@ function drawRun(){const box=$('skRun');if(!RUNCTX||!S.p){box.hidden=true;return
  const rp=$('rp'),keep=rp.dataset.run===String(run.id)?rp.scrollLeft:0;rp.dataset.run=String(run.id);
  rp.innerHTML=panes.map(([h,b])=>`<section><h4>${esc(h)}</h4>${b}</section>`).join('');rp.scrollLeft=keep;
  $('rpd').innerHTML=panes.map((p,i)=>`<button type="button" aria-label="${esc(p[0])}" data-i="${i}"></button>`).join('');rpDots();
- if(run.id&&!str&&S.strava&&!run._tried){run._tried=1;stravaStreams(run.id).then(x=>{if(x)drawRun()})}
+ if(run.id&&!str&&S.strava&&!(STR_TRY[run.id]>Date.now()-60e3)){STR_TRY[run.id]=Date.now();stravaStreams(run.id).then(()=>drawRun())}
  const a=$('runLink');a.textContent=T.view;a.hidden=!run.id;if(run.id)a.href='https://www.strava.com/activities/'+encodeURIComponent(run.id);
  box.hidden=false}
 function demoStr(run){const o={id:0,t:[],d:[],h:[]};const n=540;for(let i=0;i<=n;i++){const t=i*5,f=t/run.moving_time;o.t.push(t);o.d.push(Math.round(run.distance*f));o.h.push(Math.round(138+16*Math.min(1,f*3)+9*f+3*Math.sin(i/9)))}return o}
