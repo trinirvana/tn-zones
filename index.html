@@ -130,6 +130,39 @@ html[lang=th] .rp h4{text-transform:none;font-size:13px}
 .p2{font-size:14px;line-height:1.45;margin:6px 0 0;opacity:.92}
 .hrl{display:block;width:100%;height:56px;margin-top:6px}
 .noStr{font-size:13px;opacity:.75;margin-top:8px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 8px}
+.kpis div{display:grid}.kpis b{font:400 24px/1.05 "Instrument Serif","Noto Serif Thai",serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpis small{font-size:11px;opacity:.65}
+.ch{display:block;overflow:visible}
+.chL{display:flex;gap:14px;font-size:11.5px;opacity:.75;margin:4px 0 6px}
+.chL span{display:inline-flex;align-items:center;gap:6px}.chL i{width:16px;height:3px;border-radius:2px;display:inline-block}
+.chL i.dash{background:repeating-linear-gradient(90deg,rgba(255,255,255,.7) 0 3px,transparent 3px 6px)}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:drawL 1.1s ease-out forwards}
+@keyframes drawL{to{stroke-dashoffset:0}}
+.tz{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center}
+.tzN{font:400 30px "Instrument Serif",serif;fill:#fff}.tzU{font-size:11px;fill:rgba(255,255,255,.65)}
+.seg{animation:segIn .9s ease-out both}@keyframes segIn{from{opacity:0}}
+.tzB{display:grid;gap:5px}
+.tzB div{display:grid;grid-template-columns:54px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:12px}
+.tzB div.z0{opacity:.35}
+.tzB span{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}.tzB span i{width:7px;height:7px;border-radius:50%;flex:none}
+.tzB u{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;text-decoration:none}
+.tzB s{display:block;height:100%;border-radius:3px;animation:grow .9s ease-out both;transform-origin:left}
+.tzB b{text-align:right;font-variant-numeric:tabular-nums}
+@keyframes grow{from{transform:scaleX(0)}}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:rise .6s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes rise{from{transform:scaleY(0)}}
+.bt{font-size:10px;fill:rgba(255,255,255,.8);font-variant-numeric:tabular-nums}.bt.bf{fill:#fff;font-weight:700}
+.bk{font-size:10px;fill:rgba(255,255,255,.55)}
+.lanes{display:grid;gap:10px;margin:8px 0 4px}
+.lanes div{display:grid;grid-template-columns:70px minmax(0,1fr) 42px;gap:10px;align-items:center;font-size:13px}
+.lanes u{height:12px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden;text-decoration:none}
+.lanes s{display:block;height:100%;border-radius:6px;animation:grow 1s ease-out both;transform-origin:left}
+.lanes b{font-variant-numeric:tabular-nums;text-align:right}
+.sw{display:grid;grid-template-columns:62px minmax(0,1fr);gap:16px;align-items:center}
+.fill{animation:fillUp 1.2s ease-out both;transform-box:fill-box;transform-origin:bottom}@keyframes fillUp{from{transform:scaleY(0)}}
+.wave{animation:wave 2.4s linear infinite}@keyframes wave{to{transform:translateX(30px)}}
+.rp>section{min-height:200px}
 .skWait{opacity:.5;animation:skw 1.2s ease-in-out infinite alternate}
 @keyframes skw{to{opacity:.15}}
 </style>
@@ -671,7 +704,7 @@ Object.assign(TX.en,{sk:{s:'s/km',slower:'slower than normal',same:'Same as norm
  pIn:"Pace fits today's range.",pFast:s=>`Pace was ${s} s/km faster than today's range.`,pSlow:s=>`Pace was ${s} s/km slower than today's range.`,heat:' In this heat, ease the pace to keep HR down.',noHr:'No heart rate on this run.'},sw:{rate:(r,lo,hi)=>`Sweat ${r} L/h · drink ${lo}–${hi} L/h`,salt:' · salts',tested:' ✓',sum:'Sweat test',hint:'Weigh yourself before and after a run, in the same clothes or none. Enter what you drank. The app learns your real sweat rate and uses it every day.',pre:'Weight before (kg)',post:'Weight after (kg)',drink:'Drank during (ml)',min:'Run time (min)',go:'Work out my sweat rate',
  out:(r,pr,lost,pc)=>`Your sweat rate: ${r} L/h (the estimate for today was ${pr} L/h). You lost ${lost} kg, ${pc}% of body weight${pc>=2?': more than 2%, so drink more during runs like this.':'.'} Saved: every estimate is now tuned to you.`,bad:'Enter both weights and the run time.',noW:'Load today\'s weather first, so the test can be matched to the conditions.',kg:'Body weight (kg)'},
  an:{sum:'Summary',tiz:'Time in zones',spl:'Splits',drift:'Heart-rate drift',cool:'Cool-weather pace',sweat:'Sweat',
-  noStr:'For zones, splits and drift, update the Strava connector in Cloudflare.',noAuth:'Strava refused the detailed data. Disconnect and connect Strava again in Settings.',noData:'Strava has no second-by-second data for this run.',loading:'Loading zones, splits and drift…',min:'min',
+  noStr:'For zones, splits and drift, update the Strava connector in Cloudflare.',time:'time',mostly:(z,p)=>`Mostly ${z}: ${p}% of the run.`,fastest:(k,p)=>`Fastest: km ${k} in ${p}.`,drL:'HR vs pace, 2nd half',h1:'1st half',h2:'2nd half',today:'Today',coolD:'Cool day',bw:'of body weight',swTuned:'Tuned to your sweat test.',noAuth:'Strava refused the detailed data. Disconnect and connect Strava again in Settings.',noData:'Strava has no second-by-second data for this run.',loading:'Loading zones, splits and drift…',min:'min',
   dLow:d=>`${d}% drift: steady. Your aerobic base held up well.`,dMid:d=>`${d}% drift: heart rate crept up. Normal in heat; build base and drink more.`,dHi:d=>`${d}% drift: a lot. Heat or fatigue took over; ease off and slow early next time.`,dNo:'Needs heart rate and at least 20 minutes.',
   coolT:(a,b)=>`Your ${a} today was worth about ${b} on a cool, dry day.`,coolS:'Same effort, without the heat and humidity.',
   swT:(l,ml)=>`About ${l} L of sweat. Over the next few hours, drink about ${ml} ml to replace it.`,swS:'Estimate from the weather, your pace and the run time.'},th:{sum:'Find your threshold',hint:'Pick a test, do it, enter the result. The app works out your threshold pace, threshold HR and LT1.',go:'Work it out',use:'Use these numbers',saved:'Saved. Your zones now use these numbers.',bad:'Fill in the boxes for this test.',
@@ -690,7 +723,7 @@ Object.assign(TX.th,{sk:{s:'วิ/กม.',slower:'ช้ากว่าปก�
  pIn:'เพซอยู่ในช่วงของวันนี้',pFast:s=>`เพซเร็วกว่าช่วงของวันนี้ ${s} วิ/กม.`,pSlow:s=>`เพซช้ากว่าช่วงของวันนี้ ${s} วิ/กม.`,heat:' อากาศร้อนแบบนี้ ลดเพซลงเพื่อคุมชีพจร',noHr:'การวิ่งนี้ไม่มีข้อมูลชีพจร'},sw:{rate:(r,lo,hi)=>`เหงื่อ ${r} ล./ชม. · ดื่ม ${lo}–${hi} ล./ชม.`,salt:' · เกลือแร่',tested:' ✓',sum:'ทดสอบเหงื่อ',hint:'ชั่งน้ำหนักก่อนและหลังวิ่ง ใส่ชุดเดิมหรือไม่ใส่ ใส่ปริมาณที่ดื่มระหว่างวิ่ง แอปจะเรียนรู้อัตราเหงื่อจริงของคุณและใช้ทุกวัน',pre:'น้ำหนักก่อน (กก.)',post:'น้ำหนักหลัง (กก.)',drink:'ดื่มระหว่างวิ่ง (มล.)',min:'เวลาวิ่ง (นาที)',go:'คำนวณอัตราเหงื่อของฉัน',
  out:(r,pr,lost,pc)=>`อัตราเหงื่อของคุณ: ${r} ลิตร/ชม. (ค่าประมาณวันนี้ ${pr} ลิตร/ชม.) น้ำหนักลด ${lost} กก. หรือ ${pc}% ของน้ำหนักตัว${pc>=2?' เกิน 2% ควรดื่มมากขึ้นระหว่างวิ่งแบบนี้':''} บันทึกแล้ว: ค่าประมาณทั้งหมดปรับตามคุณแล้ว`,bad:'ใส่น้ำหนักทั้งสองค่าและเวลาวิ่ง',noW:'โหลดสภาพอากาศวันนี้ก่อน เพื่อเทียบกับสภาพอากาศ',kg:'น้ำหนักตัว (กก.)'},
  an:{sum:'สรุป',tiz:'เวลาในแต่ละโซน',spl:'สปลิท',drift:'ชีพจรไหล',cool:'เพซเทียบอากาศเย็น',sweat:'เหงื่อ',
-  noStr:'อัปเดต Strava connector ใน Cloudflare เพื่อดูโซน สปลิท และชีพจรไหล',noAuth:'Strava ไม่อนุญาตข้อมูลละเอียด ยกเลิกแล้วเชื่อมต่อ Strava ใหม่ในการตั้งค่า',noData:'Strava ไม่มีข้อมูลรายวินาทีของการวิ่งนี้',loading:'กำลังโหลดโซน สปลิท และชีพจรไหล…',min:'นาที',
+  noStr:'อัปเดต Strava connector ใน Cloudflare เพื่อดูโซน สปลิท และชีพจรไหล',time:'เวลา',mostly:(z,p)=>`ส่วนใหญ่อยู่ใน ${z}: ${p}% ของการวิ่ง`,fastest:(k,p)=>`เร็วที่สุด: กม.ที่ ${k} ใน ${p}`,drL:'ชีพจรเทียบเพซ ครึ่งหลัง',h1:'ครึ่งแรก',h2:'ครึ่งหลัง',today:'วันนี้',coolD:'วันอากาศเย็น',bw:'ของน้ำหนักตัว',swTuned:'ปรับตามผลทดสอบเหงื่อของคุณ',noAuth:'Strava ไม่อนุญาตข้อมูลละเอียด ยกเลิกแล้วเชื่อมต่อ Strava ใหม่ในการตั้งค่า',noData:'Strava ไม่มีข้อมูลรายวินาทีของการวิ่งนี้',loading:'กำลังโหลดโซน สปลิท และชีพจรไหล…',min:'นาที',
   dLow:d=>`ชีพจรไหล ${d}%: นิ่ง ฐานแอโรบิกดีมาก`,dMid:d=>`ชีพจรไหล ${d}%: ชีพจรค่อยๆ ขึ้น ปกติในอากาศร้อน สร้างฐานและดื่มน้ำมากขึ้น`,dHi:d=>`ชีพจรไหล ${d}%: มาก ความร้อนหรือความล้าเข้ามา ครั้งหน้าเริ่มช้าลง`,dNo:'ต้องมีข้อมูลชีพจรและวิ่งอย่างน้อย 20 นาที',
   coolT:(a,b)=>`เพซ ${a} วันนี้เทียบได้ประมาณ ${b} ในวันที่อากาศเย็นและแห้ง`,coolS:'ความพยายามเท่ากัน ไม่มีความร้อนและความชื้น',
   swT:(l,ml)=>`เสียเหงื่อประมาณ ${l} ลิตร ในอีกไม่กี่ชั่วโมงข้างหน้า ดื่มประมาณ ${ml} มล. เพื่อชดเชย`,swS:'ประมาณจากสภาพอากาศ เพซ และเวลาวิ่ง'},th:{sum:'หาค่าเทรชโฮลด์ของคุณ',hint:'เลือกแบบทดสอบ ทำการทดสอบ แล้วใส่ผล แอปจะคำนวณเพซเทรชโฮลด์ ชีพจรเทรชโฮลด์ และ LT1 ให้',go:'คำนวณ',use:'ใช้ค่าเหล่านี้',saved:'บันทึกแล้ว โซนของคุณใช้ค่าใหม่นี้',bad:'กรอกช่องของแบบทดสอบนี้ให้ครบ',
@@ -1076,22 +1109,50 @@ function drawRun(){const box=$('skRun');if(!RUNCTX||!S.p){box.hidden=true;return
  const pm=pace<lo-3?T.pFast(Math.round(lo-pace)):pace>hi+3?T.pSlow(Math.round(pace-hi)):T.pIn;
  $('runH').textContent=T.h;$('runName').textContent=run.name||'Run';$('runWhen').textContent=T.ago(Math.floor((Date.now()-Date.parse(run.start_date))/3600e3));
  const A=t('sk').an,str=S.stvStr&&S.stvStr.id===run.id?S.stvStr:(run.id===0?demoStr(run):null);
- const panes=[];
- panes.push([A.sum,`<div class="runSt"><div><small>${T.km}</small><b>${(run.distance/1000).toFixed(1)}</b></div><div><small>${T.pace}</small><b>${fmt(pace)}</b></div><div><small>${T.hr}</small><b>${hr||'—'}</b></div></div><p class="runV" style="--rc:${col}"><i></i><span>${esc(msg+' '+pm)}</span></p>`+(str||run.id===0?'':`<p class="noStr">${esc(STR_ERR==='old'?A.noStr:STR_ERR==='auth'?A.noAuth:STR_ERR==='none'?A.noData:A.loading)}</p>`)]);
- if(str&&str.h.some(x=>x)){const l=+S.p.lthr,mins=PZ.map(()=>0);for(let i=1;i<str.t.length;i++){const h=str.h[i];if(h==null)continue;mins[hrZoneOf(h)]+=(str.t[i]-str.t[i-1])/60}
-  const tot=mins.reduce((a,b)=>a+b,0)||1;
-  panes.push([A.tiz,`<div class="tiz">${mins.map((m,i)=>m>0?`<i style="width:${(m/tot*100).toFixed(1)}%;background:${ZC[i]}"></i>`:'').join('')}</div><div class="tizL">${mins.map((m,i)=>m>=.5?`<span><i style="background:${ZC[i]}"></i>${esc(PZ[i][0])}<b>${Math.round(m)} ${A.min}</b></span>`:'').join('')}</div>`])}
- if(str&&str.d.some(x=>x)){const sp=[];let k=1,t0=0,i0=0;for(let i=0;i<str.t.length;i++){if(str.d[i]!=null&&str.d[i]>=k*1000){const hs=str.h.slice(i0,i+1).filter(x=>x);sp.push({s:str.t[i]-t0,h:hs.length?Math.round(hs.reduce((a,b)=>a+b,0)/hs.length):null});t0=str.t[i];i0=i;k++}}
-  if(sp.length){const mx=Math.max(...sp.map(x=>x.s)),mn=Math.min(...sp.map(x=>x.s));
-   panes.push([A.spl,`<div class="spl">${sp.map((x,i)=>`<div><span>${i+1}</span><u style="width:${(40+60*(mx===mn?1:(mx-x.s)/(mx-mn))).toFixed(0)}%;background:${x.h?ZC[hrZoneOf(x.h)]:'#888'}"></u><b>${fmt(x.s)}</b><em>${x.h||''}</em></div>`).join('')}</div>`])}}
- {let html=`<p class="p2">${esc(A.dNo)}</p>`;if(str&&str.h.filter(x=>x).length>20&&str.t[str.t.length-1]>=1200){const n=str.t.length,hf=Math.floor(n/2),seg=(a,b)=>{const dd=(str.d[b]||0)-(str.d[a]||0),tt=str.t[b]-str.t[a],hs=str.h.slice(a,b).filter(x=>x);return dd>0&&hs.length?(hs.reduce((p,c)=>p+c,0)/hs.length)/(dd/tt):null};
-   const r1=seg(Math.floor(n*.1),hf),r2=seg(hf,n-1);if(r1&&r2){const dr=Math.round((r2/r1-1)*100*10)/10,c=dr<5?'#3ccf7e':dr<10?'#f2b84b':'#ff6b5e';
-    const hs=str.h.map(x=>x||null),hv=hs.filter(x=>x),lo=Math.min(...hv),hi=Math.max(...hv),pts=hs.map((h,i)=>h?`${(i/(n-1)*300).toFixed(1)},${(52-(h-lo)/(hi-lo||1)*48).toFixed(1)}`:null).filter(Boolean).join(' ');
-    html=`<div class="big2"><b style="color:${c}">${dr>0?'+':''}${dr}%</b><small>Pa:HR</small></div><svg class="hrl" viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><p class="p2">${esc(dr<5?A.dLow(dr):dr<10?A.dMid(dr):A.dHi(dr))}</p>`}}
+ const panes=[],W=Math.max(240,(($('rp').clientWidth||348)-28)),lt=+S.p.lthr,sm=(a,k)=>a.map((_,i)=>{let s=0,n=0;for(let j=Math.max(0,i-k);j<=Math.min(a.length-1,i+k);j++)if(a[j]!=null){s+=a[j];n++}return n?s/n:null});
+ const hasH=str&&str.h.some(x=>x),hasD=str&&str.d.some(x=>x);
+ // speed per sample (m/s), smoothed
+ let spd=null;if(hasD){spd=str.t.map((t,i)=>i&&str.d[i]!=null&&str.d[i-1]!=null&&t>str.t[i-1]?(str.d[i]-str.d[i-1])/(t-str.t[i-1]):null);spd=sm(spd,14)}
+ const hS=hasH?sm(str.h,4):null;
+ // zone-coloured vertical gradient for a heart-rate chart of height Hc, HR range lo..hi
+ const zGrad=(id,lo,hi,Hc,op)=>{const st=[];PZ.forEach((z,k)=>{const a=z[3]*lt,b=z[4]==null?999:z[4]*lt;[a,b].forEach(v=>{const y=Math.min(1,Math.max(0,(hi-v)/(hi-lo||1)));st.push([y,ZC[k]])})});st.sort((x,y)=>x[0]-y[0]);
+  return `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${Hc}">${st.map(([y,c])=>`<stop offset="${y.toFixed(3)}" stop-color="${c}" stop-opacity="${op}"/>`).join('')}</linearGradient>`};
+ const path=(ys,Hc,lo,hi,pad)=>{let d='',n=ys.length;ys.forEach((v,i)=>{if(v==null)return;const x=(i/(n-1)*W).toFixed(1),y=(pad+(hi-v)/(hi-lo||1)*(Hc-2*pad)).toFixed(1);d+=(d?'L':'M')+x+' '+y});return d};
+ const dur=run.moving_time,durS=dur>=3600?`${Math.floor(dur/3600)}:${String(Math.floor(dur%3600/60)).padStart(2,'0')}:${String(dur%60).padStart(2,'0')}`:fmt(dur);
+ // 1. Summary: zone-coloured heart-rate trace with pace on top
+ {const chips=`<div class="kpis"><div><b>${(run.distance/1000).toFixed(2)}</b><small>${T.km}</small></div><div><b>${fmt(pace)}</b><small>${T.pace}</small></div><div><b>${hr||'—'}</b><small>${T.hr}</small></div><div><b>${durS}</b><small>${t('sk').an.time}</small></div></div>`;
+  let ch='';if(hasH){const Hc=92,hv=hS.filter(x=>x),lo=Math.min(...hv)-4,hi=Math.max(...hv)+4,d=path(hS,Hc,lo,hi,6);
+   let pd='';if(spd){const sv=spd.filter(x=>x&&x>.5),a=Math.min(...sv),b=Math.max(...sv);const r=Math.max(.5,b-a),mdl=(a+b)/2;pd=path(spd.map(v=>v&&v>.5?v:null),Hc,mdl-r*.9,mdl+r*.6,6)}
+   ch=`<svg class="ch" viewBox="0 0 ${W} ${Hc}" width="100%" height="${Hc}" aria-hidden="true"><defs>${zGrad('gL',lo,hi,Hc,1)}${zGrad('gF',lo,hi,Hc,.28)}<linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mF"><rect width="${W}" height="${Hc}" fill="url(#gM)"/></mask></defs>
+    <path d="${d}L${W} ${Hc}L0 ${Hc}Z" fill="url(#gF)" mask="url(#mF)"/>${pd?`<path d="${pd}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.3" stroke-dasharray="3 3"/>`:''}<path class="draw" d="${d}" fill="none" stroke="url(#gL)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/></svg>
+    <div class="chL"><span><i style="background:linear-gradient(90deg,${ZC.join(',')})"></i>${T.hr}</span>${pd?`<span><i class="dash"></i>${T.pace}</span>`:''}</div>`}
+  panes.push([A.sum,chips+ch+`<p class="runV" style="--rc:${col}"><i></i><span>${esc(msg+' '+pm)}</span></p>`+(str||run.id===0?'':`<p class="noStr">${esc(STR_ERR==='old'?A.noStr:STR_ERR==='auth'?A.noAuth:STR_ERR==='none'?A.noData:A.loading)}</p>`)])}
+ // 2. Time in zones: donut + bars
+ if(hasH){const mins=PZ.map(()=>0);for(let i=1;i<str.t.length;i++){const h=str.h[i];if(h==null)continue;mins[hrZoneOf(h)]+=(str.t[i]-str.t[i-1])/60}
+  const tot=mins.reduce((a,b)=>a+b,0)||1,R=46,C=2*Math.PI*R;let off=0;const top=mins.indexOf(Math.max(...mins));
+  const ring=mins.map((m,k)=>{if(m<=0)return '';const len=m/tot*C,seg=`<circle class="seg" r="${R}" cx="60" cy="60" fill="none" stroke="${ZC[k]}" stroke-width="14" stroke-dasharray="${Math.max(0,len-1.5).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 60 60)"/>`;off+=len;return seg}).join('');
+  panes.push([A.tiz,`<div class="tz"><svg viewBox="0 0 120 120" width="128" height="128" aria-hidden="true"><circle r="${R}" cx="60" cy="60" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"/>${ring}<text x="60" y="58" text-anchor="middle" class="tzN">${Math.round(tot)}</text><text x="60" y="76" text-anchor="middle" class="tzU">${A.min}</text></svg>
+   <div class="tzB">${mins.map((m,k)=>`<div class="${m<.5?'z0':''}"><span><i style="background:${ZC[k]}"></i>${esc(ZS[k]||PZ[k][0])}</span><u><s style="width:${(m/tot*100).toFixed(1)}%;background:${ZC[k]}"></s></u><b>${Math.round(m)}′</b></div>`).join('')}</div></div><p class="p2">${esc(A.mostly(PZ[top][0],Math.round(mins[top]/tot*100)))}</p>`])}
+ // 3. Splits: bar per km, height = speed, colour = HR zone
+ if(hasD){const sp=[];let k=1,t0=0,i0=0;for(let i=0;i<str.t.length;i++){if(str.d[i]!=null&&str.d[i]>=k*1000){const hs=str.h.slice(i0,i+1).filter(x=>x);sp.push({s:str.t[i]-t0,h:hs.length?Math.round(hs.reduce((a,b)=>a+b,0)/hs.length):null});t0=str.t[i];i0=i;k++}}
+  if(sp.length){const Hc=118,n=sp.length,bw=Math.min(36,W/n-4),gap=(W-bw*n)/(n+1),v=sp.map(x=>1000/x.s),a=Math.min(...v),b=Math.max(...v),fast=v.indexOf(b);
+   const bars=sp.map((x,i)=>{const h=18+(b===a?60:(v[i]-a)/(b-a)*70),xx=gap+i*(bw+gap),y=Hc-18-h,c=x.h?ZC[hrZoneOf(x.h)]:'#888',lab=n<=10||i%2===0;
+    return `<rect class="bar" x="${xx.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="5" fill="${c}" style="animation-delay:${i*40}ms"/>${lab?`<text x="${(xx+bw/2).toFixed(1)}" y="${(y-5).toFixed(1)}" text-anchor="middle" class="bt${i===fast?' bf':''}">${fmt(x.s)}</text>`:''}<text x="${(xx+bw/2).toFixed(1)}" y="${Hc-4}" text-anchor="middle" class="bk">${i+1}</text>`}).join('');
+   panes.push([A.spl,`<svg class="ch" viewBox="0 0 ${W} ${Hc}" width="100%" height="${Hc}" aria-hidden="true">${bars}</svg><p class="p2">${esc(A.fastest(fast+1,fmt(sp[fast].s)))}</p>`])}}
+ // 4. Heart-rate drift: HR vs pace, first and second half
+ {let html=`<p class="p2">${esc(A.dNo)}</p>`;if(hasH&&spd&&str.t[str.t.length-1]>=1200){const n=str.t.length,hf=Math.floor(n/2),seg=(a,b)=>{const dd=(str.d[b]||0)-(str.d[a]||0),tt=str.t[b]-str.t[a],hs=str.h.slice(a,b).filter(x=>x);return dd>0&&hs.length?(hs.reduce((p,c)=>p+c,0)/hs.length)/(dd/tt):null};
+   const r1=seg(Math.floor(n*.1),hf),r2=seg(hf,n-1);if(r1&&r2){const dr=Math.round((r2/r1-1)*1000)/10,c=dr<5?'#3ccf7e':dr<10?'#f2b84b':'#ff6b5e',Hc=84;
+    const hv=hS.filter(x=>x),sv=spd.filter(x=>x&&x>.5),hp=path(hS,Hc,Math.min(...hv)-3,Math.max(...hv)+3,6),sr0=Math.max(.5,Math.max(...sv)-Math.min(...sv)),sm0=(Math.max(...sv)+Math.min(...sv))/2,pp=path(spd.map(x=>x&&x>.5?x:null),Hc,sm0-sr0*.8,sm0+sr0*.8,6);
+    html=`<div class="big2"><b style="color:${c}">${dr>0?'+':''}${dr}%</b><small>${A.drL}</small></div><svg class="ch" viewBox="0 0 ${W} ${Hc}" width="100%" height="${Hc}" aria-hidden="true"><rect x="${W/2}" y="0" width="${W/2}" height="${Hc}" fill="rgba(255,255,255,.05)"/><line x1="${W/2}" y1="0" x2="${W/2}" y2="${Hc}" stroke="rgba(255,255,255,.25)" stroke-dasharray="2 3"/><path d="${pp}" fill="none" stroke="#7ef0ff" stroke-width="1.6" opacity=".85"/><path class="draw" d="${hp}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" pathLength="1"/><text x="6" y="12" class="bk">${A.h1}</text><text x="${W/2+6}" y="12" class="bk">${A.h2}</text></svg>
+     <div class="chL"><span><i style="background:${c}"></i>${T.hr}</span><span><i style="background:#7ef0ff"></i>${T.pace}</span></div><p class="p2">${esc(dr<5?A.dLow(dr):dr<10?A.dMid(dr):A.dHi(dr))}</p>`}}
   panes.push([A.drift,html])}
- {const env=1+(o.heat+o.sun)/100,cp=pace/env;panes.push([A.cool,`<div class="big2"><b>${fmt(cp)}</b><small>/${t('km')}</small></div><p class="p2">${esc(A.coolT(fmt(pace),fmt(cp)))}</p><p class="p2" style="opacity:.7">${esc(A.coolS)}</p>`])}
- {const w=SKY?SKY[0]:null,zr=hr?hrZoneOf(hr):pz,sr=w?sweatRate(w.t,w.rh,!!w.day&&w.cc<60,zr):1,lit=sr*run.moving_time/3600,ml=Math.round(lit*1.25*1000/50)*50;
-  panes.push([A.sweat,`<div class="big2"><b>${lit.toFixed(1)}</b><small>L</small></div><p class="p2">${esc(A.swT(lit.toFixed(1),ml))}</p><p class="p2" style="opacity:.7">${esc(A.swS)}</p>`])}
+ // 5. Cool-weather pace: today vs cool, as two lanes
+ {const env=1+(o.heat+o.sun)/100,cp=pace/env,gain=Math.round(pace-cp);
+  panes.push([A.cool,`<div class="big2"><b>${fmt(cp)}</b><small>/${t('km')} · −${gain}s</small></div><div class="lanes"><div><span>${esc(A.today)}</span><u><s class="lane" style="width:${(cp/pace*100).toFixed(1)}%;background:linear-gradient(90deg,#ff8a3d,#ff4d3d)"></s></u><b>${fmt(pace)}</b></div><div><span>${esc(A.coolD)}</span><u><s class="lane" style="width:100%;background:linear-gradient(90deg,#7ef0ff,#3ccf7e)"></s></u><b>${fmt(cp)}</b></div></div><p class="p2">${esc(A.coolT(fmt(pace),fmt(cp)))}</p>`])}
+ // 6. Sweat: bottle fill
+ {const w=SKY?SKY[0]:null,zr=hr?hrZoneOf(hr):pz,sr=w?sweatRate(w.t,w.rh,!!w.day&&w.cc<60,zr):1,lit=sr*run.moving_time/3600,ml=Math.round(lit*1.25*1000/50)*50,lv=Math.min(1,lit/2.5),kg=+S.p.kg||70,pc=Math.round(lit/kg*1000)/10;
+  panes.push([A.sweat,`<div class="sw"><svg viewBox="0 0 60 110" width="62" height="114" aria-hidden="true"><defs><clipPath id="btl"><path d="M22 4h16v12c0 4 12 8 12 20v62a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V36c0-12 12-16 12-20z"/></clipPath></defs><path d="M22 4h16v12c0 4 12 8 12 20v62a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V36c0-12 12-16 12-20z" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><g clip-path="url(#btl)"><rect class="fill" x="0" y="${(106-lv*80).toFixed(1)}" width="60" height="${(lv*80+4).toFixed(1)}" fill="#3aa8ff"/><path class="wave" d="M-30 ${(106-lv*80).toFixed(1)} q7.5 -4 15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 v6 h-105z" fill="#8fd3ff"/></g></svg>
+   <div><div class="big2"><b>${lit.toFixed(1)}</b><small>L · ${pc}% ${A.bw}</small></div><p class="p2">${esc(A.swT(lit.toFixed(1),ml))}</p><p class="p2" style="opacity:.7">${esc(S.p.swk?A.swTuned:A.swS)}</p></div></div>`])}
  const rp=$('rp'),keep=rp.dataset.run===String(run.id)?rp.scrollLeft:0;rp.dataset.run=String(run.id);
  rp.innerHTML=panes.map(([h,b])=>`<section><h4>${esc(h)}</h4>${b}</section>`).join('');rp.scrollLeft=keep;
  $('rpd').innerHTML=panes.map((p,i)=>`<button type="button" aria-label="${esc(p[0])}" data-i="${i}"></button>`).join('');rpDots();
