@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tri Nirvana Zones</title>
-<meta name="claude:search" content="A weather-forecast style training app with a Premium or Anime skin, for runners and triathletes. It shows today's training paces and heart-rate zones adjusted for heat, humidity, rain and air quality, over an animated sky that changes with the weather. Includes an hour-by-hour best time to run and race pace targets.">
+<meta name="claude:search" content="A weather-forecast style training app for runners and triathletes. It shows today's training paces and heart-rate zones adjusted for heat, humidity, rain and air quality, over an animated sky that changes with the weather. Includes an hour-by-hour best time to run and race pace targets.">
 <meta name="description" content="Daily training zones adjusted for heat, humidity, air quality and readiness. By Tri Nirvana.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -13,8 +13,6 @@
 <meta name="apple-mobile-web-app-title" content="TN Zones">
 <meta name="theme-color" content="#08070a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@500;700;900&family=Press+Start+2P&family=Pixelify+Sans:wght@400;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#08070a;--card:#121014;--ink:#f4efe8;--mut:#8f8893;--line:rgba(244,239,232,.09);--red:#e8352a;--lav:#c9b8f2;--st:#3ccf7e}
@@ -34,7 +32,6 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--lav);outline-
 </style>
 </head>
 <body>
-<script>try{var _s=JSON.parse(localStorage.getItem('tn-az-v2')||'{}');var _k=_s.skin||document.documentElement.dataset.skin||'premium';if(_k!=='premium')document.body.classList.add('sk-'+_k)}catch(e){}</script>
 <canvas id="bg" aria-hidden="true"></canvas><div id="bgfade" aria-hidden="true"></div>
 <style>
 html{background:#08070a}
@@ -197,7 +194,6 @@ body.rm.nodata #raceSec .race{display:none}
 <section id="sky" hidden aria-live="polite">
 <nav class="modes" aria-label="Modes"><button type="button" class="wmGo" id="wmGo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span><b id="wmGoT">Workout mode</b></span></button><button type="button" class="wmGo rmGo" id="rmGo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span><b id="rmGoT">Race mode</b></span></button></nav>
 <p class="skPlace" id="skPlace"></p>
-<div class="track" id="track" aria-hidden="true"><div class="spd"></div><div id="heroRun"></div><span class="sfx" id="sfx">GO!</span><div class="grnd"></div></div>
 <button type="button" class="skBig" id="skBig"><span id="skMain"></span><span id="skMainSub"></span><span id="skHR"></span></button>
 <div class="zc" id="zc" role="tablist"></div>
 <p class="skCond" id="skCond"></p>
@@ -574,8 +570,6 @@ details[open].box summary::after{content:"–"}
 <div style="grid-column:1/-1"><label for="sZs">Zone system</label><select id="sZs"><option value="tn">Tri Nirvana · 5 zones</option><option value="8020">80/20 Endurance · 7 zones (1, 2, X, 3, Y, 4, 5)</option><option value="z5">Classic · 5 zones (Z1 to Z5)</option><option value="lt">LT1 / LT2 · 3 zones</option></select></div>
 <div><label for="sLt1p">LT1 pace /km (optional)</label><input id="sLt1p" placeholder="4:45"></div>
 <div><label for="sLt1h">LT1 HR (optional)</label><input id="sLt1h" type="number" placeholder="150"></div>
-<div><label for="sSkin">Skin</label><select id="sSkin"><option value="premium">Premium</option><option value="anime">Anime</option><option value="racer">Tri Nirvana Race Day</option><option value="cyber">Neon City</option><option value="retro">Retro Arcade</option><option value="minimal">Minimal Pro</option><option value="trail">Nature Trail</option></select></div>
-<div><label for="sAv">Runner character (anime)</label><select id="sAv"><option value="m">Male</option><option value="f">Female</option></select></div>
 <div><label for="sKg">Body weight (kg)</label><input id="sKg" type="number" step="0.5" inputmode="decimal" placeholder="70"></div>
 <div><label for="sCoef">Heat coefficient</label><input id="sCoef" type="number" step="0.05"></div>
 <div><label for="sPlace">Different place</label><input id="sPlace" placeholder="e.g. Hua Hin"></div>
@@ -591,209 +585,11 @@ details[open].box summary::after{content:"–"}
 </div>
 
 <style>
-.track{display:none}
-/* ===== ANIME STYLE LAYER ===== */
-body.sk-anime{--ink2:#1b1530;--pink:#ff3d7f;--cyan:#2ee6ff;--sun:#ffd23f}
-body.sk-anime{font-family:"M PLUS Rounded 1c","Noto Sans Thai",system-ui,sans-serif;font-weight:500}
-body.sk-anime .serif,body.sk-anime #skMain,body.sk-anime .why h3{font-family:"Dela Gothic One","Noto Sans Thai",sans-serif!important}
-body.sk-anime #bgfade{background:linear-gradient(to bottom,rgba(20,10,50,0) 0,rgba(20,10,50,0) 45%,rgba(20,10,50,.35) 80%,rgba(20,10,50,.6) 100%)}
-body.sk-anime .top .mark{font-family:"Dela Gothic One",sans-serif;letter-spacing:.08em;color:#fff;text-shadow:2px 2px 0 var(--ink2)}
-body.sk-anime .top .mark b{color:var(--sun)}
-body.sk-anime .top .date{color:#fff;font-weight:700;text-shadow:1.5px 1.5px 0 var(--ink2)}
-body.sk-anime .top .lng{background:#fff;color:var(--ink2);border:2.5px solid var(--ink2);box-shadow:3px 3px 0 var(--ink2);font-weight:800}
-body.sk-anime #sky{text-shadow:none}
-body.sk-anime .skPlace{font-weight:800;color:#fff;text-shadow:2px 2px 0 var(--ink2),-1px -1px 0 var(--ink2),1px -1px 0 var(--ink2),-1px 1px 0 var(--ink2)}
-body.sk-anime .skPlace .ic{filter:drop-shadow(1.5px 1.5px 0 var(--ink2))}
-/* hero track: the runner, speed lines and a scrolling ground */
-body.sk-anime .track{position:relative;height:150px;margin:4px -20px 0;overflow:hidden;--dur:.5s;--gs:1s}
-body.sk-anime #heroRun{position:absolute;left:50%;bottom:6px;width:96px;height:139px;margin-left:-48px;z-index:2}
-body.sk-anime #heroRun svg{width:100%;height:100%;filter:drop-shadow(4px 4px 0 rgba(27,21,48,.35)) drop-shadow(-9px 0 0 rgba(255,255,255,.18))}
-body.sk-anime .grnd{position:absolute;left:0;right:0;bottom:6px;height:12px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.95) 0 34px,transparent 34px 60px);border-top:3px solid var(--ink2);animation:ground var(--gs) linear infinite;opacity:.9}
-@keyframes ground{to{background-position:-60px 0}}
-body.sk-anime .spd{position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 9px,rgba(255,255,255,.55) 9px 11px,transparent 11px 23px);-webkit-mask:linear-gradient(90deg,#000 0,#000 30%,transparent 46%,transparent 54%,#000 70%,#000);mask:linear-gradient(90deg,#000,#000 30%,transparent 46%,transparent 54%,#000 70%,#000);opacity:.25;animation:spd calc(var(--gs)*.6) linear infinite}
-body.sk-anime .track.fast .spd{opacity:.6}
-@keyframes spd{to{background-position:0 23px}}
-body.sk-anime .sfx{position:absolute;right:6%;top:10px;z-index:3;font:400 32px "Dela Gothic One",sans-serif;color:var(--sun);transform:rotate(-12deg);-webkit-text-stroke:2.5px var(--ink2);paint-order:stroke fill;text-shadow:4px 4px 0 var(--pink);animation:pop 1.6s cubic-bezier(.2,1.6,.4,1) both,wob 2.4s ease-in-out 1.6s infinite alternate}
-body.sk-anime .sfx[data-s=amber]{color:#ffb020}body.sk-anime .sfx[data-s=red]{color:#b9c6ff;text-shadow:4px 4px 0 #5a3fd0}
-@keyframes pop{from{transform:scale(0) rotate(-40deg)}to{transform:scale(1) rotate(-12deg)}}
-@keyframes wob{to{transform:scale(1.08) rotate(-6deg)}}
-/* runner rig: one --dur = one full stride (two steps) */
-body.sk-anime .runner{display:block;overflow:visible}
-body.sk-anime .runner .rb{animation:bob calc(var(--dur,.7s)/2) ease-in-out infinite}
-body.sk-anime .runner .th,body.sk-anime .runner .sh,body.sk-anime .runner .ua{transform-origin:0 0}
-body.sk-anime .runner .th{animation:thigh var(--dur,.7s) ease-in-out infinite}
-body.sk-anime .runner .sh{animation:shin var(--dur,.7s) linear infinite}
-body.sk-anime .runner .ua{animation:arm var(--dur,.7s) ease-in-out infinite}
-body.sk-anime .runner .bk.th,body.sk-anime .runner .bk.sh,body.sk-anime .runner .fr.ua{animation-delay:calc(var(--dur,.7s)*-.5)}
-body.sk-anime .runner .ribbon{transform-box:fill-box;transform-origin:100% 50%;animation:flap calc(var(--dur,.7s)*.5) ease-in-out infinite alternate}
-body.sk-anime .runner .r2{animation-delay:calc(var(--dur,.7s)*-.25)}
-body.sk-anime .runner .hd{transform-box:fill-box;transform-origin:50% 100%;animation:nod calc(var(--dur,.7s)/2) ease-in-out infinite}
-body.sk-anime .runner .sweat,body.sk-anime .runner .lamp{display:none}
-body.sk-anime .track.hot .runner .sweat{display:block;animation:sweat 1.1s ease-in infinite}
-body.sk-anime .track.dark .runner .lamp{display:block;filter:drop-shadow(0 0 6px #fff6a8)}
-@keyframes thigh{0%,100%{transform:rotate(-40deg)}50%{transform:rotate(30deg)}}
-@keyframes shin{0%,100%{transform:rotate(8deg)}20%{transform:rotate(18deg)}50%{transform:rotate(62deg)}66%{transform:rotate(108deg)}85%{transform:rotate(58deg)}}
-@keyframes arm{0%,100%{transform:rotate(-42deg)}50%{transform:rotate(36deg)}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes nod{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
-@keyframes flap{from{transform:rotate(-9deg) scaleX(.94)}to{transform:rotate(9deg) scaleX(1.06)}}
-@keyframes sweat{0%{transform:translate(0,0);opacity:1}100%{transform:translate(5px,12px);opacity:0}}
-/* manga focus lines behind the runner */
-body.sk-anime .track::before{content:"";position:absolute;inset:-40% -10%;background:repeating-conic-gradient(from 0deg at 50% 62%,rgba(255,255,255,0) 0deg 5deg,rgba(255,255,255,.32) 5deg 5.6deg,rgba(255,255,255,0) 5.6deg 9deg);-webkit-mask:radial-gradient(circle at 50% 62%,transparent 0 22%,#000 46%);mask:radial-gradient(circle at 50% 62%,transparent 0 22%,#000 46%);opacity:.5;animation:focus 3s linear infinite;pointer-events:none}
-body.sk-anime .track.fast::before{opacity:.85;animation-duration:1.4s}
-@keyframes focus{to{transform:rotate(9deg)}}
-/* Japanese subtitles */
-body.sk-anime #skZH::after{content:" 今日のゾーン";color:var(--cyan);margin-left:6px;font-family:"M PLUS Rounded 1c",sans-serif;letter-spacing:0}
-body.sk-anime #skHH::after{content:" ベストタイム";color:var(--cyan);margin-left:6px;font-family:"M PLUS Rounded 1c",sans-serif;letter-spacing:0}
-body.sk-anime #runH::after{content:" ラストラン";color:var(--cyan);margin-left:6px;font-family:"M PLUS Rounded 1c",sans-serif;letter-spacing:0}
-
-
-body.sk-anime .rp h4{color:var(--sun);font-family:"Dela Gothic One",sans-serif;font-weight:400}
-/* big number: anime title type */
-body.sk-anime #skMain{display:inline-block;color:#fff;transform:skewX(-8deg);-webkit-text-stroke:4px var(--ink2);paint-order:stroke fill;text-shadow:7px 7px 0 var(--pink);letter-spacing:.01em;font-size:clamp(78px,23vw,108px)!important}
-body.sk-anime #skMain small{-webkit-text-stroke:0;text-shadow:2px 2px 0 var(--ink2);font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800}
-body.sk-anime #skMainSub,body.sk-anime .skCond,body.sk-anime .skTip{color:#fff;font-weight:700;text-shadow:2px 2px 0 var(--ink2),-1px -1px 0 var(--ink2),1px -1px 0 var(--ink2),-1px 1px 0 var(--ink2)}
-body.sk-anime #skHR{background:#fff;color:var(--ink2);opacity:1;font-weight:800;border:2.5px solid var(--ink2);border-radius:999px;padding:3px 12px;box-shadow:3px 3px 0 var(--ink2)}
-body.sk-anime #skHR.lead{background:var(--sun);color:var(--ink2);font-size:16px;animation:pulse 1.2s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.06)}}
-/* the light as a manga speech bubble */
-body.sk-anime .skCall{position:relative;background:#fff!important;color:var(--ink2);font-weight:800;border:3px solid var(--ink2)!important;box-shadow:4px 4px 0 var(--ink2);border-radius:20px;backdrop-filter:none}
-body.sk-anime .skCall::after{content:"";position:absolute;left:26px;top:-11px;width:16px;height:16px;background:#fff;border-left:3px solid var(--ink2);border-top:3px solid var(--ink2);transform:rotate(45deg)}
-body.sk-anime .skCall i{box-shadow:0 0 0 2px var(--ink2)}
-/* panels: dark cel panels, thick outline, hard offset shadow, halftone corner */
-body.sk-anime .glass,body.sk-anime .box,body.sk-anime .card{position:relative;background:rgba(27,21,60,.9)!important;border:3px solid #fff!important;border-radius:20px!important;box-shadow:6px 6px 0 var(--ink2),6px 6px 0 3px var(--cyan)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-body.sk-anime .glass::before,body.sk-anime .box::before{content:"";position:absolute;right:0;top:0;width:110px;height:80px;border-radius:0 17px 0 0;background:radial-gradient(circle,rgba(255,255,255,.16) 1.3px,transparent 1.6px) 0 0/8px 8px;-webkit-mask:linear-gradient(225deg,#000,transparent 70%);mask:linear-gradient(225deg,#000,transparent 70%);pointer-events:none}
-body.sk-anime .skH{font-family:"Dela Gothic One",sans-serif;font-weight:400;letter-spacing:.06em;opacity:1;color:var(--sun)}
-body.sk-anime .skH span+span{color:var(--cyan)}
-body.sk-anime #skZ li{grid-template-columns:38px minmax(0,1fr) auto 62px}
-body.sk-anime #skZ i.mini{width:38px;height:48px;border-radius:0;background:none!important;display:block}
-body.sk-anime #skZ i.mini svg{width:34px;height:48px}
-body.sk-anime #skZ li.on{background:linear-gradient(90deg,rgba(46,230,255,.18),transparent)}
-body.sk-anime #skZ li.on span{color:var(--sun)}
-body.sk-anime #skZ b{font-family:"Dela Gothic One",sans-serif!important;font-size:18px!important}
-body.sk-anime .hrs div.best{background:var(--sun);color:var(--ink2);box-shadow:3px 3px 0 var(--pink)}
-body.sk-anime .hrs div.best b{color:var(--ink2)!important}body.sk-anime .hrs div.best u{color:#1f5bd6}
-/* buttons: skewed, game-UI */
-body.sk-anime .modes{gap:12px}
-body.sk-anime .wmGo{border-radius:12px!important;transform:skewX(-10deg);border:3px solid var(--ink2)!important;box-shadow:4px 4px 0 var(--ink2);font-weight:800}
-body.sk-anime .wmGo>*{transform:skewX(10deg)}
-body.sk-anime .wmGo{background:var(--pink)!important}body.sk-anime .rmGo{background:var(--cyan)!important;color:var(--ink2)!important}
-body.sk-anime .rmGo .ic{stroke:var(--ink2)}
-body.sk-anime .wmGo:active{transform:skewX(-10deg) translate(3px,3px);box-shadow:1px 1px 0 var(--ink2)}
-body.sk-anime .clubBtn,body.sk-anime .stvBtn{border:3px solid var(--ink2);box-shadow:3px 3px 0 var(--ink2)}
-body.sk-anime .pri{background:var(--sun)!important;color:var(--ink2)!important;border:3px solid var(--ink2)!important;box-shadow:5px 5px 0 var(--pink);font-weight:800}
-body.sk-anime .chips button[aria-pressed=true]{background:var(--sun)!important;color:var(--ink2)!important;border-color:var(--ink2)!important;box-shadow:3px 3px 0 var(--pink)}
-body.sk-anime #wmBar h1{color:#fff;-webkit-text-stroke:2px var(--ink2);paint-order:stroke fill;text-shadow:5px 5px 0 var(--pink);transform:skewX(-6deg)}
-body.sk-anime #wmBack{background:#fff!important;color:var(--ink2)!important;border:3px solid var(--ink2)!important;box-shadow:3px 3px 0 var(--ink2);font-weight:800}
-body.sk-anime #wmBack::before{border-color:var(--ink2)!important}
-body.sk-anime .card::before{opacity:.12}
-@media (prefers-reduced-motion:reduce){body.sk-anime .runner *,body.sk-anime .grnd,body.sk-anime .spd,body.sk-anime .sfx{animation:none!important}}
-
-body.sk-anime .track{display:block}
-</style>
-<style>
 .box{background:rgba(10,9,14,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:18px;margin:0 0 14px}
 .card{background:linear-gradient(rgba(14,12,18,.66),rgba(14,12,18,.66)) padding-box,linear-gradient(135deg,rgba(201,184,242,.5),rgba(126,240,255,.25),rgba(255,143,209,.4),rgba(201,184,242,.15)) border-box;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 #hiT,#hello{text-shadow:0 1px 12px rgba(0,0,0,.3)}
 </style>
 
-<style>
-/* ===== Skin: Tri Nirvana Race Day ===== */
-body.sk-racer .skBig{background:#fff;color:#111;border-radius:14px;padding:30px 18px 14px;position:relative;box-shadow:0 14px 30px rgba(0,0,0,.4);width:min(330px,88%);text-shadow:none;transform:rotate(-1.5deg);margin-top:8px}
-body.sk-racer .skBig::before{content:"TRI NIRVANA · RACE DAY";position:absolute;left:0;right:0;top:0;height:22px;border-radius:14px 14px 0 0;background:#e8352a;color:#fff;font:600 11px/22px "Inter Tight",sans-serif;letter-spacing:.2em}
-body.sk-racer .skBig::after{content:"";position:absolute;left:10px;right:10px;top:30px;height:8px;background:radial-gradient(circle,#c9c9c9 3px,transparent 3.5px) left/12px 8px no-repeat,radial-gradient(circle,#c9c9c9 3px,transparent 3.5px) right/12px 8px no-repeat}
-body.sk-racer #skMain{font-family:"Bebas Neue","Inter Tight",sans-serif;color:#111;font-size:clamp(88px,26vw,120px);letter-spacing:.02em}
-body.sk-racer #skMain small{color:#555;font-family:"Inter Tight",sans-serif}
-body.sk-racer #skMainSub{color:#333}
-body.sk-racer #skHR{background:#111;color:#fff;border-radius:999px;padding:3px 12px;opacity:1}
-body.sk-racer #skHR.lead{background:#e8352a}
-body.sk-racer .skCond::before{content:"";display:block;height:10px;margin:2px auto 12px;width:min(330px,88%);background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/10px 10px;border-radius:2px}
-body.sk-racer .glass,body.sk-racer .box,body.sk-racer .card{background:rgba(12,10,18,.84)!important;border:0!important;border-top:3px solid #e8352a!important;border-radius:14px!important;backdrop-filter:blur(8px)}
-body.sk-racer .skH,body.sk-racer .rp h4{color:#ff7a6e}
-body.sk-racer .skH span+span{color:#b9a6ff}
-body.sk-racer .modes{background:rgba(0,0,0,.45);border-color:rgba(255,255,255,.18)}
-body.sk-racer .wmGo .ic{color:#e8352a}body.sk-racer .rmGo .ic{color:#b9a6ff}
-body.sk-racer .top .mark{color:#fff}body.sk-racer .top .mark b{color:#e8352a}
-body.sk-racer .zc button[aria-selected=true]{background:#e8352a;border-color:#e8352a;color:#fff}
-body.sk-racer .pri{background:#e8352a!important;border-color:#e8352a!important;color:#fff!important}
-/* ===== Skin: Neon City ===== */
-body.sk-cyber{font-family:"Orbitron","Inter Tight","Noto Sans Thai",sans-serif}
-body.sk-cyber #skMain{font-family:"Orbitron",sans-serif!important;font-weight:900;color:#fff;font-size:clamp(62px,18vw,92px);text-shadow:0 0 6px #ff2a6d,0 0 20px #ff2a6d,0 0 44px #b000ff;animation:flick 7s steps(1) infinite}
-@keyframes flick{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}97%{opacity:1}}
-body.sk-cyber #skMain small{text-shadow:0 0 6px #2ee6ff;color:#bff9ff}
-body.sk-cyber #skMainSub,body.sk-cyber .skCond,body.sk-cyber .skPlace{color:#bff9ff;text-shadow:0 0 8px rgba(46,230,255,.8)}
-body.sk-cyber .skTip{color:#ffd1e2}
-body.sk-cyber .glass,body.sk-cyber .box,body.sk-cyber .card{background:rgba(10,4,24,.74)!important;border:1px solid rgba(46,230,255,.65)!important;box-shadow:0 0 14px rgba(46,230,255,.35),inset 0 0 20px rgba(255,42,109,.14)!important;border-radius:4px!important;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));backdrop-filter:blur(6px)}
-body.sk-cyber .skH,body.sk-cyber .rp h4{color:#ff2a6d;text-shadow:0 0 6px #ff2a6d;letter-spacing:.18em}
-body.sk-cyber .skH span+span{color:#2ee6ff;text-shadow:0 0 6px #2ee6ff}
-body.sk-cyber .modes{border-radius:4px;border-color:#2ee6ff;box-shadow:0 0 12px rgba(46,230,255,.5);background:rgba(5,0,20,.6)}
-body.sk-cyber .wmGo{border-radius:2px;font-family:"Orbitron",sans-serif;font-size:12px;letter-spacing:.08em}
-body.sk-cyber .wmGo .ic{color:#ff2a6d;filter:drop-shadow(0 0 4px #ff2a6d)}body.sk-cyber .rmGo .ic{color:#2ee6ff;filter:drop-shadow(0 0 4px #2ee6ff)}
-body.sk-cyber .skCall,body.sk-cyber .skSw,body.sk-cyber #skHR{border-radius:3px;background:rgba(20,0,34,.7);border:1px solid #ff2a6d;box-shadow:0 0 12px rgba(255,42,109,.55)}
-body.sk-cyber .zc button{border-radius:3px;border-color:rgba(46,230,255,.5);font-family:"Orbitron",sans-serif;font-size:11px}
-body.sk-cyber .zc button[aria-selected=true]{background:#2ee6ff;color:#05010f;box-shadow:0 0 12px #2ee6ff}
-body.sk-cyber #bgfade{background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px)}
-body.sk-cyber .top .mark b{color:#ff2a6d;text-shadow:0 0 8px #ff2a6d}
-body.sk-cyber .pri{background:#ff2a6d!important;border-color:#ff2a6d!important;color:#fff!important;box-shadow:0 0 16px rgba(255,42,109,.7)}
-/* ===== Skin: Retro Arcade ===== */
-body.sk-retro{font-family:"Pixelify Sans","Noto Sans Thai",monospace}
-body.sk-retro #skMain{font-family:"Press Start 2P",monospace!important;font-size:clamp(38px,12.5vw,58px);color:#ffe14d;text-shadow:4px 4px 0 #e8352a,8px 8px 0 #10102a;line-height:1.2}
-body.sk-retro #skMain small{font-family:"Pixelify Sans",monospace;font-size:16px}
-body.sk-retro #skMainSub::before{content:"▶ ";color:#ffe14d}
-body.sk-retro #skMainSub,body.sk-retro .skCond,body.sk-retro .skTip,body.sk-retro .skPlace{text-shadow:2px 2px 0 #10102a}
-body.sk-retro .glass,body.sk-retro .box,body.sk-retro .card{background:#10102e!important;border:0!important;border-radius:0!important;box-shadow:0 0 0 3px #fff,0 0 0 6px #10102e,10px 10px 0 4px rgba(0,0,0,.35)!important;backdrop-filter:none!important;margin-left:6px;margin-right:6px}
-body.sk-retro .skH,body.sk-retro .rp h4{font-family:"Press Start 2P",monospace;font-size:9px;letter-spacing:.06em;color:#5cff5c;opacity:1;line-height:1.6}
-body.sk-retro .skH span+span{color:#ffe14d}
-body.sk-retro .modes{border-radius:0;background:#10102e;border:0;box-shadow:0 0 0 3px #fff;margin:6px 4px 16px}
-body.sk-retro .wmGo{border-radius:0;font-family:"Press Start 2P",monospace;font-size:9px}
-body.sk-retro .wmGo .ic{color:#ff5c5c}body.sk-retro .rmGo .ic{color:#5cff5c}
-body.sk-retro .zc button,body.sk-retro .skCall,body.sk-retro .skSw,body.sk-retro #skHR,body.sk-retro button{border-radius:0!important}
-body.sk-retro .skCall{background:#000;border:3px solid #fff;backdrop-filter:none}
-body.sk-retro .zc button[aria-selected=true]{background:#ffe14d;color:#10102a;border-color:#ffe14d}
-body.sk-retro .pri{background:#5cff5c!important;color:#10102a!important;border-color:#5cff5c!important;box-shadow:4px 4px 0 #10102a}
-body.sk-retro #bgfade{background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 2px,transparent 2px 4px)}
-body.sk-retro .top .mark{font-family:"Press Start 2P",monospace;font-size:10px;color:#fff}body.sk-retro .top .mark b{color:#ffe14d}
-/* ===== Skin: Minimal Pro (light) ===== */
-body.sk-minimal{--ink:#111;--mut:#6b6b6b;--line:rgba(0,0,0,.1);--card:#fff;color:#111;color-scheme:light}
-html:has(body.sk-minimal){background:#f6f5f2}
-body.sk-minimal #bgfade{display:none}
-body.sk-minimal #sky,body.sk-minimal .skPlace,body.sk-minimal #skMainSub,body.sk-minimal .skCond,body.sk-minimal .skTip,body.sk-minimal .skBig{color:#111;text-shadow:none}
-body.sk-minimal #skMain{font-family:"Inter Tight",sans-serif!important;font-weight:200;letter-spacing:-.04em;color:#111}
-body.sk-minimal #skMain small{color:#888}
-body.sk-minimal #skHR,body.sk-minimal .skSw,body.sk-minimal .skCall{background:#fff;border:1px solid #e3e1dc;color:#111;backdrop-filter:none;box-shadow:none}
-body.sk-minimal #skHR.lead{background:#111;color:#fff}
-body.sk-minimal .glass,body.sk-minimal .box,body.sk-minimal .card{background:#fff!important;border:1px solid #e6e4df!important;color:#111;box-shadow:0 1px 2px rgba(0,0,0,.04)!important;backdrop-filter:none!important}
-body.sk-minimal .skH,body.sk-minimal .rp h4,body.sk-minimal .hint,body.sk-minimal label{color:#777}
-body.sk-minimal .modes{background:#fff;border-color:#e3e1dc;backdrop-filter:none}
-body.sk-minimal .wmGo{color:#111}body.sk-minimal .wmGo:hover{background:#f1f0ec}
-body.sk-minimal .top .mark,body.sk-minimal .top .date{color:#777}body.sk-minimal .top .lng{background:#fff;color:#111;border-color:#ddd}
-body.sk-minimal .zc button{color:#111;background:#fff;border-color:#e3e1dc;backdrop-filter:none}
-body.sk-minimal .zc button[aria-selected=true]{background:#111;color:#fff;border-color:#111}
-body.sk-minimal #skZ li{border-top-color:#eee}body.sk-minimal #skZ li.on{background:linear-gradient(90deg,#f4f3ef,transparent)}
-body.sk-minimal #skZ em,body.sk-minimal .hrs b{filter:brightness(.5) saturate(1.8)}
-body.sk-minimal .hrs div.best{background:#f1f0ec;box-shadow:inset 0 0 0 1px #111}body.sk-minimal .hrs u{color:#1f6fd6}
-body.sk-minimal .bt,body.sk-minimal .bk,body.sk-minimal .tzU{fill:#666}body.sk-minimal .bt.bf,body.sk-minimal .tzN{fill:#111}
-body.sk-minimal .rpd button{background:#d6d4ce}body.sk-minimal .rpd button[aria-current=true]{background:#111}
-body.sk-minimal .runSt div,body.sk-minimal .tzB u,body.sk-minimal .lanes u{background:#f1f0ec}
-body.sk-minimal .pri,body.sk-minimal .chips button[aria-pressed=true]{background:#111!important;border-color:#111!important;color:#fff!important}
-body.sk-minimal input,body.sk-minimal select{color:#111}body.sk-minimal select option{background:#fff}
-body.sk-minimal #wmBar h1{color:#111;text-shadow:none}body.sk-minimal #wmBack{background:#fff;color:#111;border-color:#ddd}body.sk-minimal #wmBack::before{border-color:#111}
-body.sk-minimal .card::before{display:none}
-/* ===== Skin: Nature Trail ===== */
-body.sk-trail{font-family:"Fraunces","Noto Serif Thai",Georgia,serif}
-body.sk-trail #skMain{font-family:"Fraunces",serif!important;font-weight:600;color:#fffaf0;letter-spacing:-.02em}
-body.sk-trail #skMain small{font-family:"Fraunces",serif}
-body.sk-trail #sky{text-shadow:0 1px 10px rgba(20,40,30,.35)}
-body.sk-trail .glass,body.sk-trail .box,body.sk-trail .card{background:rgba(22,36,28,.74)!important;border:1px solid rgba(255,250,235,.18)!important;border-radius:28px!important;backdrop-filter:blur(10px)}
-body.sk-trail .skH,body.sk-trail .rp h4{color:#c7e3a6;font-family:"Fraunces",serif;text-transform:none;letter-spacing:.02em;font-size:13px}
-body.sk-trail .skH span+span{color:#f3d9a4}
-body.sk-trail .wmGo .ic{color:#c7e3a6}body.sk-trail .rmGo .ic{color:#f3d9a4}
-body.sk-trail .modes{background:rgba(22,36,28,.45)}
-body.sk-trail .zc button[aria-selected=true]{background:#f3e6c4;color:#1d2b26;border-color:#f3e6c4}
-body.sk-trail .pri{background:#c7e3a6!important;color:#1d2b26!important;border-color:#c7e3a6!important}
-body.sk-trail .top .mark b{color:#f3a26a}
-body.sk-trail #bgfade{background:linear-gradient(to bottom,transparent 50%,rgba(12,22,16,.55))}
-</style>
 
 <script>
 {
@@ -1092,7 +888,7 @@ function show(){applyZS();applyLang();
  $('setup').hidden=has;['today','after','settings'].forEach(i=>$(i).hidden=!has);
  if(has){
   $('hello').textContent=t('hello')(S.p.name);
-  $('sNm').value=S.p.name;$('sThr').value=S.p.thr;$('sLthr').value=S.p.lthr;$('sTerr').value=S.p.terr||0;$('sHr').value=S.p.hr||'strap';$('sCoef').value=(+S.p.coef||1).toFixed(2);$('sKg').value=S.p.kg||'';$('sAv').value=S.p.av||'m';$('sSkin').value=SKIN();$('sLt1p').value=S.p.lt1p||'';$('sLt1h').value=S.p.lt1h||'';$('sZs').value=S.p.zs||'tn';$('sPlace').value=S.place||'';
+  $('sNm').value=S.p.name;$('sThr').value=S.p.thr;$('sLthr').value=S.p.lthr;$('sTerr').value=S.p.terr||0;$('sHr').value=S.p.hr||'strap';$('sCoef').value=(+S.p.coef||1).toFixed(2);$('sKg').value=S.p.kg||'';$('sLt1p').value=S.p.lt1p||'';$('sLt1h').value=S.p.lt1h||'';$('sZs').value=S.p.zs||'tn';$('sPlace').value=S.place||'';
   drawChips();hist();
  }
 }
@@ -1101,9 +897,8 @@ $('saveSetup').addEventListener('click',()=>{
  if(!toSec(thr)||!lthr){$('setupErr').textContent=t('setupErr');return}
  S.p={name:$('nm').value.trim()||t('athlete'),thr,lthr,terr:0,hr:'strap',coef:1};save();show();
 });
-$('saveSet').addEventListener('click',()=>{S.skin=$('sSkin').value;save();applySkin();setTimeout(()=>{const h=$('heroRun');if(h){h.innerHTML='';if(SKY)drawSky()}},0);
- if(!toSec($('sThr').value))return;
- Object.assign(S.p,{name:$('sNm').value.trim()||S.p.name,thr:$('sThr').value,lthr:+$('sLthr').value||S.p.lthr,terr:+$('sTerr').value,hr:$('sHr').value,coef:+$('sCoef').value||1,zs:$('sZs').value,kg:+$('sKg').value||S.p.kg||null,av:$('sAv').value,lt1p:$('sLt1p').value.trim()||null,lt1h:+$('sLt1h').value||null});applyZS();
+$('saveSet').addEventListener('click',()=>{if(!toSec($('sThr').value))return;
+ Object.assign(S.p,{name:$('sNm').value.trim()||S.p.name,thr:$('sThr').value,lthr:+$('sLthr').value||S.p.lthr,terr:+$('sTerr').value,hr:$('sHr').value,coef:+$('sCoef').value||1,zs:$('sZs').value,kg:+$('sKg').value||S.p.kg||null,lt1p:$('sLt1p').value.trim()||null,lt1h:+$('sLt1h').value||null});applyZS();
  S.place=$('sPlace').value.trim();save();show();if(last)compute(last.w);
 });
 
@@ -1229,88 +1024,7 @@ function compute(w){
  if(!NOSCROLL)window.scrollTo({top:0,behavior:'smooth'});NOSCROLL=false;
 }
 
-// ---- Anime runner (original character): red headband, spiky hair, singlet in the zone colour ----
-// ---- Original anime runner: smooth one-piece limbs driven by a running-gait loop (no puppet joints) ----
-const KAI={skin:'#e8b68e',skinSh:'#c48a63',hair:'#2a1a12',hairHi:'#8a5a3a',shorts:'#1c1c24'};
-let KAI_N=0;
-// Coach Sam, shonen-manga style: short spiky dark-brown hair, stubble, mirrored wraparound shades, black tri-suit
-function RUNSVG(c,dur){const F=S.p&&S.p.av==='f',id='kai'+(KAI_N++),K=KAI,OL='#120e1e',W='stroke="'+OL+'" stroke-width="2" stroke-linejoin="round"';
- const limb=(cls)=>`<g class="${cls}"><path class="o1" stroke="${OL}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="o2" stroke="${OL}" fill="none" stroke-linecap="round"/><path class="f1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="f2" fill="none" stroke-linecap="round"/><path class="mus" fill="none" stroke-linecap="round"/><path class="cloth" fill="none" stroke-linecap="butt"/><path class="sock" fill="none" stroke="#fff" stroke-linecap="butt"/><path class="wt" fill="none" stroke="#111" stroke-linecap="butt"/><g class="end"></g></g>`;
- return `<svg class="runner kai" data-dur="${dur||.75}" viewBox="-4 2 108 162" aria-hidden="true"><defs>
-<linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb13b"/><stop offset=".45" stop-color="#ff3d5f"/><stop offset="1" stop-color="#3a8dff"/></linearGradient>
-<linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2f20"/><stop offset="1" stop-color="${K.hair}"/></linearGradient>
-<linearGradient id="${id}t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#101016"/><stop offset=".62" stop-color="#2a2a36"/><stop offset=".8" stop-color="#4a4a5c"/><stop offset="1" stop-color="#1c1c24"/></linearGradient></defs>
-<g class="kb">
-<g class="legB">${limb('lg bk')}</g><g class="armB">${limb('am bk')}</g>
-<g class="torsoG">
-<path class="torso" d="${F?'M42.6 95 Q41 78 43.6 66 Q47 57.8 53 57.2 Q59.8 57.6 61.8 64.6 Q63.2 72.6 60.2 79 Q61.4 86 60.4 95Z':'M41.5 95 Q40 77 42.5 65 Q46 57 53 56.5 Q60.5 57 62.6 64.5 Q64.4 79 61 95Z'}" fill="url(#${id}t)" ${W}/>
-<path d="M41.5 95 Q40 77 42.5 65 Q44 61.4 46.8 59 Q44.6 73 47.2 95Z" fill="rgba(0,0,0,.35)"/>
-<path class="zs" d="M60.6 59.4 Q57 70 53.2 82" stroke="${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-<circle cx="56.4" cy="65.6" r="3.2" fill="#fff" stroke="${OL}" stroke-width="1"/><path d="M56.4 63.4 L58.4 67 L54.4 67Z" fill="#7b5cff"/><circle cx="56.4" cy="65.9" r=".7" fill="#e8352a"/>
-<path d="M44 92 Q52 94.6 60.8 92" stroke="rgba(255,255,255,.12)" stroke-width="1.2" fill="none"/>
-<path d="M51.4 48.5 Q55 51 59 49 L59.6 58 Q55 60.4 50.8 58Z" fill="${K.skinSh}" ${W}/>
-<path d="M53.6 51.4 L56.4 57.6" stroke="${OL}" stroke-width=".9" opacity=".55"/>
-<g class="hd"><g transform="translate(58 40) scale(1.12) translate(-58 -40)">
-${F?`<path class="pony" d="M47.6 22.4 Q36 15 25.4 21.4 Q17 27.4 12.6 41 Q21 33.8 27.6 33.6 Q21.4 40.6 21.6 49.6 Q29.6 38.6 38.4 33.2 Q44.4 29.6 47.6 27.4Z" fill="url(#${id}h)" ${W}/>
-<path d="M30 25 Q22 31 18.6 37.6 M35 27.6 Q28 33.4 26 41" stroke="${K.hairHi}" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-<path d="M46 35 Q45.5 22 58 21 Q72 21 72.6 33.5 Q73 42 70.6 47 L65.4 53.4 Q61.6 55.6 57.8 54.4 L52.4 50.8 Q47 45.6 46 35Z" fill="${K.skin}" ${W}/>
-<path d="M46 35 Q47 45.6 52.4 50.8 L57.8 54.4 Q54.4 49.6 52.8 43.8 Q50.6 39.4 50.2 33.4Z" fill="${K.skinSh}"/>
-<path d="M50.6 37.4 Q48.4 39.8 50.8 43.6 Q52.8 42.8 52.6 40" fill="${K.skinSh}" stroke="${OL}" stroke-width="1.3" stroke-linejoin="round"/>
-<path d="M44.6 36.4 Q41.6 18 58 15.4 Q75 14.8 75.6 31.4 Q71.6 25.4 64 24.6 L66.2 30.6 L60.2 25.6 L58.6 31.8 L55 25.8 Q51 27.6 50.4 33.6 L49.4 40.6 Q46 39.6 44.6 36.4Z" fill="url(#${id}h)" ${W}/>
-<path d="M51.6 19.6 Q58.6 16.4 66.4 18.6 M68 20 Q71.4 22 72.8 25.4" stroke="${K.hairHi}" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-<circle cx="47.2" cy="24.6" r="2.4" fill="#e8352a" stroke="${OL}" stroke-width="1.2"/>
-`:`<path d="M46 35 Q45.5 22 58 21 Q72 21 73 33 Q73.6 41 71.5 46 L66.5 54.6 Q62.5 57.2 58.4 55.8 L52.4 51.6 Q47 46 46 35Z" fill="${K.skin}" ${W}/>
-<path d="M46 35 Q47 46 52.4 51.6 L58.4 55.8 Q54.8 50.4 53 44.2 Q50.6 39.6 50.2 33.4Z" fill="${K.skinSh}"/>
-<path d="M53.4 47.6 Q58 55.4 64 55.6 L70.6 47.4 Q68 51.2 64 52.8 Q58 52.8 54.6 46.6Z" fill="rgba(80,50,32,.32)"/>
-<g fill="rgba(60,38,24,.55)"><circle cx="60" cy="53.6" r=".35"/><circle cx="62.4" cy="54.2" r=".35"/><circle cx="64.6" cy="53.6" r=".35"/><circle cx="66.6" cy="52.2" r=".35"/><circle cx="68.4" cy="50.4" r=".35"/><circle cx="58.2" cy="52.4" r=".35"/><circle cx="61.4" cy="52" r=".3"/><circle cx="65.4" cy="51" r=".3"/></g>
-<path d="M50.6 37.4 Q48.4 39.8 50.8 43.6 Q52.8 42.8 52.6 40" fill="${K.skinSh}" stroke="${OL}" stroke-width="1.3" stroke-linejoin="round"/>
-<path d="M45 34.5 Q42.6 26.6 46 21.4 L41.4 16.4 L49.6 17.2 L48.4 9.6 L55.6 14.6 L57.8 6.4 L61.8 13.8 L67.2 8.6 L67.6 15.6 L74.6 13.4 L72.4 20.6 Q75.6 25.2 74.8 31.2 L71.2 27 Q66.2 23.2 59.2 24.2 Q52.4 25.2 49.8 31 L49.4 37.4 Q46.6 37 45 34.5Z" fill="url(#${id}h)" ${W}/>
-<path d="M52 18 L56.4 15.8 M59.4 15.4 L62.6 13.8 M64.8 16.6 L68.6 15.6" stroke="${K.hairHi}" stroke-width="1.4" stroke-linecap="round"/>
-<path d="M49.4 31.6 L50.8 39.6 L52.4 32.8Z" fill="${K.hair}"/>
-`}<path d="M61.2 29.6 L72 30.8 L71.4 32.6 L61.6 31.8Z" fill="${OL}"/>
-<path d="M57.8 33.4 Q66 31.4 75.4 33.4 L74.6 38.8 Q69.8 42 64.4 40.8 Q60.2 39.8 58.4 36.8Z" fill="url(#${id}s)" stroke="${OL}" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M66.2 33.4 L69.6 33.2 L64.6 39.2 L62.2 39.2Z" fill="#fff" opacity=".7"/><path d="M71 33.6 L72.4 33.6 L69.4 37.6 L68.4 37.6Z" fill="#fff" opacity=".55"/>
-<path d="M58.4 34.6 L50.6 36.8" stroke="${OL}" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M73.2 41.2 L74.8 44.6 L72.4 45" stroke="#9a6446" stroke-width="1.1" fill="none" stroke-linejoin="round"/>
-<path d="M68.2 43.8 L70.6 43" stroke="#9a6446" stroke-width=".9" stroke-linecap="round"/>
-${F?`<path class="mouth" d="M66.4 48.4 Q68.8 49.6 70.8 47.6 Q69.8 51 66.4 48.4Z" fill="#b0344a" stroke="${OL}" stroke-width=".9"/><path d="M74.8 38.4 L77.4 39.4 M74.2 39.4 L76.4 41" stroke="${OL}" stroke-width="1.1" stroke-linecap="round"/><path d="M63.6 44.8 l1.3 -1.3 M65.8 45 l1.3 -1.3" stroke="#ff8fa3" stroke-width="1" stroke-linecap="round"/><circle cx="51.6" cy="44.6" r="1" fill="#ffd23f" stroke="${OL}" stroke-width=".6"/>`:`<path class="mouth" d="M66.2 49.2 L71.2 48 Q70.4 51.6 67 50.8Z" fill="#6e1f2a" stroke="${OL}" stroke-width="1"/><path d="M66.8 49.2 L70.8 48.2" stroke="#fff" stroke-width=".8"/>`}
-<path class="sweat" d="M77.6 22 q4 6.5 0 9.4 q-4 -2.9 0 -9.4z" fill="#a8dcff" stroke="${OL}" stroke-width="1.3"/>
-<circle class="lamp" cx="73.6" cy="27" r="2.4" fill="#fff6a8" stroke="${OL}" stroke-width="1"/>
-</g></g></g>
-<g class="legF">${limb('lg fr')}</g><g class="armF">${limb('am fr')}</g>
-</g></svg>`}
-// gait: one cycle = one stride; angles in degrees from straight down, + = backwards
-const KAIS=new Set();
-function kaiScan(){document.querySelectorAll('svg.kai:not([data-r])').forEach(sv=>{sv.dataset.r=1;const g=k=>sv.querySelector(k),L=c=>{const e=sv.querySelector(c);return{o1:e.querySelector('.o1'),o2:e.querySelector('.o2'),f1:e.querySelector('.f1'),f2:e.querySelector('.f2'),cl:e.querySelector('.cloth'),sk:e.querySelector('.sock'),end:e.querySelector('.end')}};
- const legs=[L('.lg.bk'),L('.lg.fr')],arms=[L('.am.bk'),L('.am.fr')];
- legs.forEach((l,k)=>{const sk=k?KAI.skin:KAI.skinSh;l.o1.setAttribute('stroke-width',12.6);l.o2.setAttribute('stroke-width',9.8);l.f1.setAttribute('stroke',sk);l.f1.setAttribute('stroke-width',9.2);l.f2.setAttribute('stroke',sk);l.f2.setAttribute('stroke-width',6.4);l.cl.setAttribute('stroke',k?KAI.shorts:'#0e0e14');l.cl.setAttribute('stroke-width',13);l.sk.setAttribute('stroke-width',6.8);l.mus=sv.querySelector((k?'.lg.fr':'.lg.bk')+' .mus');l.mus.setAttribute('stroke',k?'rgba(140,80,50,.55)':'rgba(110,62,40,.5)');l.mus.setAttribute('stroke-width',1.1);l.wt=sv.querySelector((k?'.lg.fr':'.lg.bk')+' .wt');l.wt.remove();
-  l.end.innerHTML=`<path d="M-4.6 -1.8 L5.4 -2.2 Q14.6 -0.8 16 4.6 L16 6.8 L-5.4 6.8 Q-6.2 2.2 -4.6 -1.8Z" fill="#fff" stroke="#1b1530" stroke-width="1.6" stroke-linejoin="round"/><path d="M-5.2 5.2 L16 5.2" stroke="#1b1530" stroke-width="2.2"/><path d="M1 0.6 L9.4 2.8" stroke="#e8352a" stroke-width="1.8" stroke-linecap="round"/>`});
- arms.forEach((a,k)=>{const sk=k?KAI.skin:KAI.skinSh,root=sv.querySelector(k?'.am.fr':'.am.bk');a.o1.setAttribute('stroke-width',9.6);a.o2.setAttribute('stroke-width',8);a.f1.setAttribute('stroke',sk);a.f1.setAttribute('stroke-width',6.8);a.f2.setAttribute('stroke',sk);a.f2.setAttribute('stroke-width',5.4);a.cl.remove();a.sk.remove();a.mus=root.querySelector('.mus');a.mus.setAttribute('stroke','rgba(120,70,45,.55)');a.mus.setAttribute('stroke-width',1);a.wt=root.querySelector('.wt');a.wt.setAttribute('stroke-width',k?6.6:0);
-  a.end.innerHTML=`<circle r="3.9" fill="${sk}" stroke="#1b1530" stroke-width="1.6"/><path d="M-1.6 -2.4 Q1.6 -3 2.6 -0.4" stroke="#1b1530" stroke-width=".9" fill="none"/>`});
- KAIS.add({sv,legs,arms,kb:g('.kb'),tg:g('.torsoG'),hd:g('.hd'),rb:[...sv.querySelectorAll('.ribbon')],py:sv.querySelector('.pony'),ph:Math.random()})})}
-const RAD=Math.PI/180,pt=(x,y,a,l)=>[x-Math.sin(a*RAD)*l,y+Math.cos(a*RAD)*l];
-function kaiPose(k,th){const lean=12,H=[50,92];
- const bob=-3.6*(.5-.5*Math.cos(2*th));k.kb.setAttribute('transform',`translate(0 ${bob.toFixed(2)}) rotate(${lean} 50 92)`);
- k.hd.setAttribute('transform',`rotate(${(-1.6*Math.sin(2*th)).toFixed(2)} 57 52)`);
- k.rb.forEach((r,i)=>r.setAttribute('transform',`rotate(${(9*Math.sin(2*th+i)).toFixed(2)} 44 31)`));
- if(k.py)k.py.setAttribute('transform',`rotate(${(10*Math.sin(2*th+.8)).toFixed(2)} 47 24)`);
- k.legs.forEach((l,i)=>{const q=th+(i?0:Math.PI),hip=-5-35*Math.cos(q),knee=55+50*Math.cos(q-4.1),shin=hip+knee,K=pt(H[0],H[1],hip,27),A=pt(K[0],K[1],shin,25.5),S=pt(H[0],H[1],hip,12.5),C=pt(K[0],K[1],shin,19.5);
-  const d1=`M${H[0]} ${H[1]} L${K[0].toFixed(2)} ${K[1].toFixed(2)}`,d2=`M${K[0].toFixed(2)} ${K[1].toFixed(2)} L${A[0].toFixed(2)} ${A[1].toFixed(2)}`;
-  l.o1.setAttribute('d',d1);l.f1.setAttribute('d',d1);l.o2.setAttribute('d',d2);l.f2.setAttribute('d',d2);
-  l.cl.setAttribute('d',`M${(H[0]+Math.sin(hip*RAD)*2).toFixed(2)} ${(H[1]-4).toFixed(2)} L${S[0].toFixed(2)} ${S[1].toFixed(2)}`);
-  l.sk.setAttribute('d',`M${C[0].toFixed(2)} ${C[1].toFixed(2)} L${A[0].toFixed(2)} ${A[1].toFixed(2)}`);
-  {const S2=pt(H[0],H[1],hip,15.5);l.cl.setAttribute('d',`M${(H[0]+Math.sin(hip*RAD)*2).toFixed(2)} ${(H[1]-4).toFixed(2)} L${S2[0].toFixed(2)} ${S2[1].toFixed(2)}`);
-   const m1=pt(K[0],K[1],shin,4),m2=pt(K[0],K[1],shin,14),ox=Math.cos(shin*RAD)*2.2,oy=Math.sin(shin*RAD)*2.2;l.mus.setAttribute('d',`M${(m1[0]+ox).toFixed(2)} ${(m1[1]+oy).toFixed(2)} Q${(m2[0]+ox*1.6).toFixed(2)} ${(m2[1]+oy*1.6).toFixed(2)} ${(pt(K[0],K[1],shin,20)[0]+ox*.4).toFixed(2)} ${(pt(K[0],K[1],shin,20)[1]+oy*.4).toFixed(2)}`)}
-  l.end.setAttribute('transform',`translate(${A[0].toFixed(2)} ${A[1].toFixed(2)}) rotate(${(shin*.55-8).toFixed(2)})`)});
- k.arms.forEach((a,i)=>{const q=th+(i?Math.PI:0),sh=i?[56,63.5]:[49.5,63],up=-6-38*Math.cos(q+Math.PI),fore=up-92+10*Math.sin(q),E=pt(sh[0],sh[1],up,18.5),W=pt(E[0],E[1],fore,15.5);
-  const d1=`M${sh[0]} ${sh[1]} L${E[0].toFixed(2)} ${E[1].toFixed(2)}`,d2=`M${E[0].toFixed(2)} ${E[1].toFixed(2)} L${W[0].toFixed(2)} ${W[1].toFixed(2)}`;
-  a.o1.setAttribute('d',d1);a.f1.setAttribute('d',d1);a.o2.setAttribute('d',d2);a.f2.setAttribute('d',d2);a.end.setAttribute('transform',`translate(${W[0].toFixed(2)} ${W[1].toFixed(2)})`);
-  const w1=pt(E[0],E[1],fore,10.6),w2=pt(E[0],E[1],fore,13.4);a.wt.setAttribute('d',`M${w1[0].toFixed(2)} ${w1[1].toFixed(2)} L${w2[0].toFixed(2)} ${w2[1].toFixed(2)}`);
-  const u1=pt(sh[0],sh[1],up,3),u2=pt(sh[0],sh[1],up,13),ox=Math.cos(up*RAD)*-1.8,oy=Math.sin(up*RAD)*-1.8;a.mus.setAttribute('d',`M${(u1[0]+ox).toFixed(2)} ${(u1[1]+oy).toFixed(2)} Q${(pt(sh[0],sh[1],up,8)[0]+ox*1.8).toFixed(2)} ${(pt(sh[0],sh[1],up,8)[1]+oy*1.8).toFixed(2)} ${(u2[0]+ox).toFixed(2)} ${(u2[1]+oy).toFixed(2)}`)})}
-{const RMk=matchMedia('(prefers-reduced-motion: reduce)').matches;let t0=performance.now();
- const tick=now=>{kaiScan();for(const k of KAIS){if(!k.sv.isConnected){KAIS.delete(k);continue}const d=+k.sv.dataset.dur||.75;kaiPose(k,RMk?.6:((now-t0)/1000/d+k.ph)*2*Math.PI)}if(!RMk)requestAnimationFrame(tick)};
- requestAnimationFrame(tick);if(RMk)new MutationObserver(()=>requestAnimationFrame(tick)).observe(document.body,{childList:true,subtree:true})}
-const DEFAULT_SKIN='premium',SKIN=()=>(S&&S.skin)||DEFAULT_SKIN;
+// Skins removed: Premium is the only look. A skin saved earlier (S.skin) is ignored, and the rest of the saved data is kept.
 // ---- Weather-app front screen: animated sky + today's numbers at a glance ----
 let SKY=null;
 const condKey=(code,day,cc)=>{if(code==null)return !day?(cc<60?'clearN':'overcast'):cc<30?'clear':cc<70?'partly':'overcast';
@@ -1335,11 +1049,6 @@ function drawSky(){if(!SKY)return;const [w,o]=SKY,L=t('sk');
  const hrS=zHR(q,o.lthr,hrAdj(q)),byHR=o.td>=24||o.heat>=5;
  $('skHR').innerHTML=`${I('heart')}${L.hr} ${hrS} ${L.bpm}`;$('skHR').classList.toggle('lead',byHR);
  RUNCTX={o,q:qs};drawRun();stravaSync();
- if(SKIN()==='anime'){const zi=PZ.indexOf(q),n=Math.max(1,PZ.length-1),f=zi/n,tr=$('track'),red=o.status==='red';
-  if(!$('heroRun').firstChild)$('heroRun').innerHTML=RUNSVG(ZC[zi]);else $('heroRun').querySelector('.zs').setAttribute('stroke',ZC[zi]);$('heroRun').firstChild.dataset.dur=(red?1.15:.84-.3*f).toFixed(2);
-  tr.style.setProperty('--dur',(red?1.15:.84-.3*f).toFixed(2)+'s');tr.style.setProperty('--gs',(red?2.4:1.6-1*f).toFixed(2)+'s');
-  tr.classList.toggle('hot',o.heat>=2.5||o.td>=22);tr.classList.toggle('dark',!w.day);tr.classList.toggle('fast',f>=.6&&!red);
-  const sx=$('sfx');sx.textContent=red?'すやすや…':o.status==='amber'?'ゆっくり…':f>=.6?'ビュン!!':'ダッ!';sx.dataset.s=o.status;sx.style.animation='none';void sx.offsetWidth;sx.style.animation='';}
  {const sr=sweatRate(w.t,w.rh,!!w.day&&w.cc<60,hz),tested=!!S.p.swk,lo=(sr*.6).toFixed(1),hi=(sr*.8).toFixed(1),Lw=L.sw;
   $('skSw').innerHTML=`${I('drop')}<span>${esc(Lw.rate(sr.toFixed(1),lo,hi)+(sr>=1&&o.dur>=60?Lw.salt:'')+(tested?Lw.tested:''))}</span>`}
  const ck=condKey(w.code,w.day,w.cc);
@@ -1348,7 +1057,7 @@ function drawSky(){if(!SKY)return;const [w,o]=SKY,L=t('sk');
  $('skTip').textContent=(byHR&&scn!=='storm'?L.byHR(hrS)+' ':'')+((o.heat<=.25&&['sun','cloud','night','nightcloud'].includes(scn))?L.tip.cool:(L.tip[scn]||''));
  // every zone, today's pace and how many seconds it moved
  $('skZH').textContent=L.zonesH;$('skZV').textContent=L.vsNorm;
- $('skZ').innerHTML=PZ.map((z,i)=>{const md=o.thr*(z[1]==null?z[2]:(z[1]+z[2])/2),dz=Math.round(md*(o.m-1));return `<li class="${ZV&&ZV.hlz.includes(i)?'on':''}">${SKIN()==='anime'?`<i class="mini">${RUNSVG(ZC[i],(.84-.3*i/Math.max(1,PZ.length-1)).toFixed(2))}</i>`:`<i style="background:${ZC[i]}"></i>`}<span>${esc(z[0])}<small>${L.hr} ${zHR(z,o.lthr,hrAdj(z))}</small></span><b>${zPace(z,o.thr,o.m)}</b><em style="color:${dCol(dz)}">${dz>0?'+'+dz+' s':'±0'}</em></li>`}).join('');
+ $('skZ').innerHTML=PZ.map((z,i)=>{const md=o.thr*(z[1]==null?z[2]:(z[1]+z[2])/2),dz=Math.round(md*(o.m-1));return `<li class="${ZV&&ZV.hlz.includes(i)?'on':''}"><i style="background:${ZC[i]}"></i><span>${esc(z[0])}<small>${L.hr} ${zHR(z,o.lthr,hrAdj(z))}</small></span><b>${zPace(z,o.thr,o.m)}</b><em style="color:${dCol(dz)}">${dz>0?'+'+dz+' s':'±0'}</em></li>`}).join('');
  // hour by hour: what the weather costs at your session pace, best slot marked
  const hr=w.hr||[];$('skHW').hidden=hr.length<3;
  if(hr.length>=3){const other=o.pct-o.heat-o.sun;
@@ -1461,8 +1170,7 @@ function drawStv(){const b=$('stvBox');if(!b)return;const T=t('sk').stv;
  if(S.strava){b.innerHTML=`<p class="hint" style="margin:0 0 8px;color:var(--ink)">${esc(T.as(S.strava.name||''))}</p><button type="button" id="stvOff" style="width:100%">${esc(T.off)}</button>`;$('stvOff').onclick=()=>{S.strava=null;S.stvRuns=null;save();drawStv();drawRun()};return}
  b.innerHTML=`<a class="stvBtn" href="${STRAVA_API}/login">${esc(T.connect)}</a><p class="hint">${esc(STV_MSG==='err'?T.err:T.why)}</p>`}
 drawStv();
-function applySkin(){const B=document.body;[...B.classList].filter(c=>c.startsWith('sk-')).forEach(c=>B.classList.remove(c));if(SKIN()!=='premium')B.classList.add('sk-'+SKIN());BG.rebuild();const h=$('heroRun');if(h)h.innerHTML='';if(SKY)drawSky()}
-function drawSwT(){const Lw=t('sk').sw,th=LANG==='th';{const a=document.querySelector('label[for=sAv]');if(a)a.textContent=th?'ตัวละครนักวิ่ง (อนิเมะ)':'Runner character (anime)';{const b=document.querySelector('label[for=sSkin]');if(b)b.textContent=th?'สกิน':'Skin';const q=$('sSkin');if(q){const N=th?['พรีเมียม','อนิเมะ','Tri Nirvana วันแข่ง','เมืองนีออน','เกมตู้ย้อนยุค','มินิมอลโปร','เส้นทางธรรมชาติ']:['Premium','Anime','Tri Nirvana Race Day','Neon City','Retro Arcade','Minimal Pro','Nature Trail'];[...q.options].forEach((o,i)=>o.text=N[i])}}const o=$('sAv');if(o){o.options[0].text=th?'ชาย':'Male';o.options[1].text=th?'หญิง':'Female'}}$('swSum').textContent=Lw.sum;$('swHint').textContent=Lw.hint;$('swPreL').textContent=Lw.pre;$('swPostL').textContent=Lw.post;$('swDrinkL').textContent=Lw.drink;$('swMinL').textContent=Lw.min;$('swSave').textContent=Lw.go;const k=document.querySelector('label[for=sKg]');if(k)k.textContent=Lw.kg}
+function drawSwT(){const Lw=t('sk').sw,th=LANG==='th';$('swSum').textContent=Lw.sum;$('swHint').textContent=Lw.hint;$('swPreL').textContent=Lw.pre;$('swPostL').textContent=Lw.post;$('swDrinkL').textContent=Lw.drink;$('swMinL').textContent=Lw.min;$('swSave').textContent=Lw.go;const k=document.querySelector('label[for=sKg]');if(k)k.textContent=Lw.kg}
 $('swSave').addEventListener('click',()=>{const Lw=t('sk').sw,pre=+$('swPre').value,post=+$('swPost').value,dr=(+$('swDrink').value||0)/1000,mn=+$('swMin').value;
  if(!pre||!post||!mn||pre<post-5){$('swOut').textContent=Lw.bad;return}
  if(!SKY){$('swOut').textContent=Lw.noW;return}
@@ -1502,47 +1210,22 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 const BG=(()=>{
  const cv=$('bg'),cx=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const GA={idle:['#1a1040','#3a2370','#7a3f9e'],sun:['#1f6dff','#4aa8ff','#9fe0ff','#ffe9f3'],hot:['#ff3d6e','#ff7a3c','#ffc15a','#fff0b8'],cloud:['#4d5f9e','#7d8fd0','#b9c6f2'],rain:['#17205a','#2c4a9a','#5b86d6'],storm:['#0e0a2e','#2a1a64','#4b3a8f'],fog:['#6d74a8','#9aa1d2','#cfd4f2'],haze:['#8e5a7a','#c98a7a','#f0c69a'],night:['#070328','#251063','#5a2591','#b0408f'],nightcloud:['#0c0a2a','#241c58','#433a86']};
  const GP={idle:['#08070a','#151020','#221830'],sun:['#0d4a9e','#2a7bd4','#72b6ec'],hot:['#9a3412','#e0702a','#f7b366'],cloud:['#3c4756','#5f6e80','#8796a8'],rain:['#16202c','#283849','#3d5064'],storm:['#07090f','#141b28','#232c3c'],fog:['#3f444c','#5d636b','#7c8289'],haze:['#3d3222','#6b583b','#937b55'],night:['#03040c','#0a1433','#1b2a58'],nightcloud:['#07090f','#131a28','#232b3b']};
- const CAA={idle:.25,sun:.95,hot:.6,cloud:.92,rain:.55,storm:.45,fog:.6,haze:.5,night:0,nightcloud:.35};
  const CAP={idle:.05,sun:.5,hot:0,cloud:.45,rain:.26,storm:.2,fog:.32,haze:.22,night:0,nightcloud:.13};
- const CNA={idle:4,sun:5,hot:2,cloud:9,rain:7,storm:8,fog:9,haze:6,night:0,nightcloud:5};
  const CNP={idle:3,sun:3,hot:0,cloud:8,rain:7,storm:8,fog:9,haze:7,night:0,nightcloud:6};
  let W=0,H=0,sc='idle',sky,P=[],ST=[],CL=[],flash=0,bolt=null,nextBolt=3,raf=0,lt=0;
- const sprA=(()=>{const c=document.createElement('canvas');c.width=320;c.height=200;const g=c.getContext('2d');
-  const B=[[160,118,58],[100,132,44],[220,130,48],[130,92,42],[190,88,40],[62,150,30],[262,150,32]];
-  // cel-shaded cloud: crisp white body, flat lilac shadow underneath, dark ink rim
-  g.fillStyle='#2a2150';for(const [x,y,r] of B){g.beginPath();g.arc(x,y,r+4,0,7);g.fill()}
-  g.fillStyle='#fff';for(const [x,y,r] of B){g.beginPath();g.arc(x,y,r,0,7);g.fill()}
-  g.save();g.globalCompositeOperation='source-atop';g.fillStyle='#c9c3f5';for(const [x,y,r] of B){g.beginPath();g.arc(x+6,y+16,r,0,7);g.fill()}
-  g.fillStyle='#fff';for(const [x,y,r] of B){g.beginPath();g.arc(x-4,y-6,r*.86,0,7);g.fill()}g.restore();
-  g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.ellipse(120,80,14,6,-.5,0,7);g.fill();return c})();
  const sprP=(()=>{const c=document.createElement('canvas');c.width=320;c.height=200;const g=c.getContext('2d');
   for(const [x,y,r] of [[160,120,70],[100,130,52],[222,130,56],[132,92,50],[190,90,46],[60,145,34],[262,145,36]]){const rg=g.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,'rgba(255,255,255,.95)');rg.addColorStop(.55,'rgba(255,255,255,.55)');rg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rg;g.beginPath();g.arc(x,y,r,0,7);g.fill()}return c})();
- let AN=false,G=GP,CA=CAP,CN=CNP,spr=sprP,SK='premium',BLD=[],RID=[],FF=[];
- const mk=(o,d)=>Object.assign({idle:d,sun:d,hot:d,cloud:d,rain:d,storm:d,fog:d,haze:d,night:d,nightcloud:d},o);
- const GS={
-  racer:mk({sun:['#24124e','#6b4bd8','#ff7a59','#ffd49a'],hot:['#3a0f2e','#c2264a','#ff7a3c','#ffd08a'],cloud:['#2b2440','#5b4f78','#a08fb8'],rain:['#121226','#26284a','#4a4e7c'],storm:['#09060f','#1c1430','#2e2346'],fog:['#3a3448','#6a6378','#9a94a6'],haze:['#3a2a26','#7a5a4a','#b08a6a'],night:['#05030c','#140c2e','#2e1a52'],nightcloud:['#08060e','#181428','#2a2440']},['#120a1e','#3a1a46','#a0285a']),
-  cyber:mk({sun:['#0d0221','#4a0b5e','#ff2a6d','#ffb86b'],hot:['#120216','#5e0a3a','#ff2a6d','#ff9e3d'],cloud:['#08061a','#241b4a','#4a3a7a'],rain:['#030412','#0b1a3a','#1a3a6a'],storm:['#020208','#0a0a24','#1a1440'],fog:['#100a1e','#2a2040','#4a4060'],haze:['#140a10','#3a1a24','#6a3a3a'],night:['#020108','#0d0425','#2b0a4a'],nightcloud:['#03020a','#0e0a24','#20183e']},['#07020f','#1a0630','#3a0a4a']),
-  retro:mk({sun:['#1a3aa8','#3a7aff','#7ad0ff'],hot:['#a8281a','#ff6a2a','#ffd02a'],cloud:['#3a4a7a','#6a7aaa','#9aaad0'],rain:['#0a1a3a','#1a3a6a','#2a5a9a'],storm:['#05051a','#151540','#252560'],fog:['#4a4a6a','#7a7a9a','#aaaaca'],haze:['#5a4a2a','#8a7a4a','#baaa6a'],night:['#05051a','#0b0b3a','#1b1b6a'],nightcloud:['#06061a','#10102e','#1c1c44']},['#0b0b2a','#1b1b5a','#3b2b8a']),
-  minimal:mk({night:['#e9e8e4','#e2e1dc','#dcdad4'],nightcloud:['#e6e5e1','#dfded9','#d8d6d0'],rain:['#eceef0','#e4e7ea','#dde1e5'],storm:['#e2e4e8','#d8dbe0','#ced2d8']},['#f6f5f2','#f1f0ec','#ebe9e4']),
-  trail:mk({sun:['#6fa8cc','#b8dce6','#f3e6c4'],hot:['#e08a4a','#f4c27a','#fbe6b0'],cloud:['#7d8f9a','#a8b6be','#d0d8da'],rain:['#3e4e56','#5e6e74','#808e92'],storm:['#1a2226','#2e3a42','#44525a'],fog:['#94a09e','#bcc4c0','#dce2dc'],haze:['#9a845e','#c2ac84','#e0d0ae'],night:['#081020','#16263a','#2a4458'],nightcloud:['#0c121a','#1a2430','#2a3642']},['#1d2b26','#3f5a4c','#9bb59a'])};
- const curSkin=()=>((document.body.className.match(/\bsk-(\w+)/)||[])[1]||'premium');
- const SPK=[];for(let i=0;i<26;i++)SPK.push({x:Math.random(),y:Math.random()*.7,s:4+Math.random()*9,p:Math.random()*6.3,v:.6+Math.random()*1.4});
- let shoot=null,nextShoot=2;const PET=[];for(let i=0;i<22;i++)PET.push({x:Math.random(),y:Math.random(),r:3+Math.random()*3.5,v:.25+Math.random()*.5,w:Math.random()*6.3,s:.6+Math.random()});
+ let G=GP,CA=CAP,CN=CNP,spr=sprP;
  const R=Math.random;
- function build(){SK=curSkin();AN=SK==='anime';G=AN?GA:GS[SK]||GP;CA=AN?CAA:CAP;CN=AN?CNA:SK==='minimal'||SK==='cyber'?{}:CNP;spr=AN?sprA:sprP;
-  BLD=[];RID=[];FF=[];
-  if(SK==='cyber'){let x=-10;while(x<W+10){const w=16+Math.random()*34,h=H*(.1+Math.random()*.26),win=[];for(let yy=8;yy<h-6;yy+=9)for(let xx=4;xx<w-4;xx+=7)if(Math.random()<.42)win.push([xx,yy,Math.random()<.5?'#ffd36b':'#2ee6ff',Math.random()*6.3]);BLD.push({x,w,h,win,c:Math.random()<.5?'#ff2a6d':'#2ee6ff'});x+=w+2+Math.random()*6}}
-  if(SK==='trail'){for(let r=0;r<3;r++){const pts=[],a=Math.random()*6,b=Math.random()*6,base=H*(.62+r*.1),amp=H*(.09-r*.018);for(let x=0;x<=W+20;x+=8)pts.push([x,base-amp*(.6*Math.sin(x/(W*.22)+a)+.4*Math.sin(x/(W*.09)+b))]);const pines=[];if(r===2)for(let x=8;x<W;x+=14+Math.random()*16)pines.push([x,10+Math.random()*16]);RID.push({pts,pines})}
-   for(let i=0;i<26;i++)FF.push({x:Math.random(),y:.55+Math.random()*.4,p:Math.random()*6.3,s:.6+Math.random()})}const g=cx.createLinearGradient(0,0,0,H);G[sc].forEach((c,i,a)=>g.addColorStop(i/(a.length-1),c));sky=g;
+ function build(){const g=cx.createLinearGradient(0,0,0,H);G[sc].forEach((c,i,a)=>g.addColorStop(i/(a.length-1),c));sky=g;
   const A=Math.max(.6,W*H/(390*844));P=[];ST=[];CL=[];bolt=null;flash=0;
   if(sc==='rain'||sc==='storm')for(let i=0,n=Math.round((sc==='storm'?280:180)*A);i<n;i++){const z=R();P.push({x:R()*W*1.3,y:R()*H,l:8+z*20,v:8+z*12,w:z>.75?1.4:.8,a:.18+z*.32})}
   if(sc==='haze'||sc==='fog')for(let i=0,n=Math.round(80*A);i<n;i++)P.push({x:R()*W,y:R()*H,r:.6+R()*2,vx:.1+R()*.35,vy:-.04-R()*.12,a:.12+R()*.3});
   if(sc==='night'||sc==='nightcloud')for(let i=0,n=Math.round((sc==='night'?150:45)*A);i<n;i++)ST.push({x:R()*W,y:R()*H*.75,r:.3+R()*1.2,p:R()*6.3,s:.6+R()*1.8});
   const low=sc==='fog'||sc==='haze';
   for(let i=0;i<CN[sc];i++)CL.push({x:R()*W*1.5-W*.3,y:low?R()*H*.9:R()*H*.42-50,s:(.8+R()*1.3)*Math.max(1,W/390),v:.06+R()*.22,a:CA[sc]*(.6+R()*.5)})}
- function size(){const D=curSkin()==='retro'?.22:Math.min(2,devicePixelRatio||1);cv.style.imageRendering=curSkin()==='retro'?'pixelated':'';W=innerWidth;H=innerHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);cx.setTransform(D,0,0,D,0,0);build();if(RM)draw(0,0)}
+ function size(){const D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);cx.setTransform(D,0,0,D,0,0);build();if(RM)draw(0,0)}
  function draw(ts,dt){const t=ts/1000;cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.fillStyle=sky;cx.fillRect(0,0,W,H);
   if(sc==='sun'||sc==='hot'){const x=W*.8,y=H*.09,hot=sc==='hot',Rr=Math.min(W,H)*(hot?.95:.6)*(1+Math.sin(t*.8)*.035);
    const rg=cx.createRadialGradient(x,y,0,x,y,Rr);rg.addColorStop(0,hot?'rgba(255,244,214,1)':'rgba(255,255,240,.95)');rg.addColorStop(.07,hot?'rgba(255,214,140,.8)':'rgba(255,250,215,.6)');rg.addColorStop(.3,hot?'rgba(255,170,90,.28)':'rgba(255,235,170,.16)');rg.addColorStop(1,'rgba(255,220,150,0)');cx.fillStyle=rg;cx.fillRect(0,0,W,H);
@@ -1551,28 +1234,8 @@ const BG=(()=>{
   if(sc==='night'||sc==='nightcloud'){const x=W*.78,y=H*.12,mr=Math.min(W,H)*.055,rg=cx.createRadialGradient(x,y,mr*.6,x,y,mr*7);rg.addColorStop(0,'rgba(200,215,255,.28)');rg.addColorStop(1,'rgba(200,215,255,0)');cx.fillStyle=rg;cx.fillRect(0,0,W,H*.6);
    const mg=cx.createRadialGradient(x-mr*.3,y-mr*.3,mr*.1,x,y,mr);mg.addColorStop(0,'#fbfcff');mg.addColorStop(1,'#c9d2e8');cx.fillStyle=mg;cx.beginPath();cx.arc(x,y,mr,0,7);cx.fill();cx.fillStyle='rgba(120,130,160,.18)';for(const [a,b,r] of [[-.3,.2,.22],[.25,-.15,.15],[.1,.4,.12]]){cx.beginPath();cx.arc(x+a*mr,y+b*mr,r*mr,0,7);cx.fill()}
    for(const s of ST){cx.globalAlpha=.35+.65*Math.abs(Math.sin(t*s.s+s.p));cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()}cx.globalAlpha=1}
-  if(SK==='cyber'){const hz=H*.66,gl=cx.createLinearGradient(0,hz-H*.3,0,H);gl.addColorStop(0,'rgba(255,42,109,0)');gl.addColorStop(.55,'rgba(255,42,109,.35)');gl.addColorStop(1,'rgba(40,0,60,.9)');cx.fillStyle=gl;cx.fillRect(0,hz-H*.3,W,H);
-   for(const b of BLD){const y=H-b.h;cx.fillStyle='#07040f';cx.fillRect(b.x,y,b.w,b.h);cx.fillStyle=b.c;cx.globalAlpha=.85;cx.fillRect(b.x,y,b.w,1.5);cx.globalAlpha=1;for(const [wx,wy,c,ph] of b.win){cx.globalAlpha=.35+.55*Math.max(0,Math.sin(t*.7+ph));cx.fillStyle=c;cx.fillRect(b.x+wx,y+wy,3,4)}cx.globalAlpha=1}}
-  if(SK==='racer'){const hz=H*.72,sea=cx.createLinearGradient(0,hz,0,H);sea.addColorStop(0,'#3a2a7a');sea.addColorStop(1,'#0b0820');
-   if(sc==='sun'||sc==='hot'||sc==='idle'||sc==='cloud'){const r=Math.min(W,H)*.2,sg=cx.createRadialGradient(W*.5,hz,0,W*.5,hz,r*2.4);sg.addColorStop(0,'rgba(255,190,110,.95)');sg.addColorStop(.4,'rgba(255,120,90,.5)');sg.addColorStop(1,'rgba(255,90,90,0)');cx.fillStyle=sg;cx.fillRect(0,hz-r*2.4,W,r*2.4);cx.fillStyle='#ffb35a';cx.beginPath();cx.arc(W*.5,hz,r,Math.PI,0);cx.fill()}
-   cx.fillStyle=sea;cx.fillRect(0,hz,W,H-hz);cx.strokeStyle='rgba(255,200,150,.35)';cx.lineWidth=1.4;for(let i=0;i<14;i++){const yy=hz+6+i*i*1.6,ww=W*(.08+.02*i),xo=Math.sin(t*.8+i)*12;cx.beginPath();cx.moveTo(W*.5-ww+xo,yy);cx.lineTo(W*.5+ww+xo,yy);cx.stroke()}}
-  if(SK==='trail'){const day=!(sc==='night'||sc==='nightcloud'),cols=day?['#8fae9a','#5f8a72','#2f5a46']:['#2a3e52','#1c2e40','#0f1c2a'];
-   RID.forEach((r,k)=>{cx.fillStyle=cols[k];cx.beginPath();cx.moveTo(0,H);r.pts.forEach(([x,y])=>cx.lineTo(x,y));cx.lineTo(W,H);cx.fill();
-    if(r.pines.length){for(const [px,ph] of r.pines){const i=Math.min(r.pts.length-1,Math.round(px/8)),y=r.pts[i][1]+4;cx.beginPath();cx.moveTo(px,y-ph*1.6);cx.lineTo(px+ph*.45,y+2);cx.lineTo(px-ph*.45,y+2);cx.fill()}}
-    if(k<2){cx.fillStyle=day?'rgba(255,255,255,.14)':'rgba(180,200,230,.06)';cx.fillRect(0,r.pts[0][1]+H*.04,W,H*.03)}});
-   if(!day){for(const f of FF){const a=Math.max(0,Math.sin(t*f.s+f.p));cx.fillStyle=`rgba(255,240,140,${(a*.9).toFixed(2)})`;cx.beginPath();cx.arc(f.x*W+Math.sin(t*.4+f.p)*10,f.y*H,1.6,0,7);cx.fill()}}}
-  if(SK==='retro'){const gy=H*.84;cx.fillStyle='#1b7a3a';cx.fillRect(0,gy,W,H-gy);cx.fillStyle='#2bb34f';for(let x=0;x<W;x+=12)cx.fillRect(x,gy,6,3);cx.fillStyle='#7a4a2a';cx.fillRect(0,gy+H*.05,W,H);
-   cx.fillStyle='#fff';for(let i=0;i<30;i++){const x=(i*97%W),y=(i*53%(gy*.7));if(Math.sin(t*2+i)>.2)cx.fillRect(x,y,2,2)}}
   for(const c of CL){c.x+=c.v*dt;const w=spr.width*c.s;if(c.x>W+20)c.x=-w-20;cx.globalAlpha=c.a;cx.drawImage(spr,c.x,c.y,w,spr.height*c.s)}cx.globalAlpha=1;
-  // anime sparkles (four-point stars)
-  if(AN&&sc!=='rain'&&sc!=='storm'){cx.fillStyle='#fff';for(const k of SPK){const a=Math.max(0,Math.sin(t*k.v+k.p));if(a<.05)continue;const x=k.x*W,y=k.y*H,r=k.s*a;cx.globalAlpha=a*(sc==='night'||sc==='nightcloud'?.95:.75);cx.beginPath();cx.moveTo(x,y-r);cx.quadraticCurveTo(x,y,x+r,y);cx.quadraticCurveTo(x,y,x,y+r);cx.quadraticCurveTo(x,y,x-r,y);cx.quadraticCurveTo(x,y,x,y-r);cx.fill()}cx.globalAlpha=1}
-  // sakura petals drifting on fair days
-  if(AN&&['sun','cloud','idle','hot'].includes(sc)){for(const k of PET){k.y+=k.v*dt/H*1.4;k.x+=(.0007+Math.sin(t*k.s+k.w)*.0009)*dt;if(k.y>1.05){k.y=-.05;k.x=Math.random()}if(k.x>1.05)k.x=-.05;
-   const x=k.x*W,y=k.y*H;cx.save();cx.translate(x,y);cx.rotate(t*k.s+k.w);cx.scale(1,.55+.45*Math.sin(t*2*k.s+k.w));cx.fillStyle='rgba(255,183,213,.9)';cx.beginPath();cx.moveTo(0,-k.r);cx.quadraticCurveTo(k.r,-k.r*.2,0,k.r);cx.quadraticCurveTo(-k.r,-k.r*.2,0,-k.r);cx.fill();cx.restore()}}
-  // shooting stars at night
-  if(AN&&(sc==='night'||sc==='nightcloud')&&!RM){if(!shoot&&t>nextShoot){shoot={x:W*(.3+R()*.7),y:H*R()*.3,l:0};nextShoot=t+3+R()*5}
-   if(shoot){shoot.l+=dt*14;const k=shoot.l,x=shoot.x-k*3,y=shoot.y+k*1.4,g2=cx.createLinearGradient(x,y,x+90,y-42);g2.addColorStop(0,'rgba(255,255,255,.95)');g2.addColorStop(1,'rgba(255,255,255,0)');cx.strokeStyle=g2;cx.lineWidth=2.5;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+90,y-42);cx.stroke();if(k>70)shoot=null}}
-  if(sc==='rain'||sc==='storm'){cx.lineCap='round';for(const wd of [.8,1.4]){cx.lineWidth=AN?wd*1.8:SK==='retro'?wd*4:wd;cx.strokeStyle=AN?'rgba(235,245,255,.7)':SK==='minimal'?'rgba(70,90,110,.35)':SK==='cyber'?'rgba(120,230,255,.55)':sc==='storm'?'rgba(200,215,240,.42)':'rgba(190,214,255,.45)';cx.beginPath();
+  if(sc==='rain'||sc==='storm'){cx.lineCap='round';for(const wd of [.8,1.4]){cx.lineWidth=wd;cx.strokeStyle=sc==='storm'?'rgba(200,215,240,.42)':'rgba(190,214,255,.45)';cx.beginPath();
     for(const d of P){if(d.w!==wd)continue;d.y+=d.v*dt;d.x-=d.v*.22*dt;if(d.y>H+20){d.y=-20-R()*60;d.x=R()*W*1.3}cx.moveTo(d.x,d.y);cx.lineTo(d.x+d.l*.22,d.y-d.l)}cx.stroke()}}
   if(sc==='storm'){if(t>nextBolt&&!RM){flash=1;nextBolt=t+4+R()*7;let x=W*(.2+R()*.6),y=0;bolt=[[x,y]];while(y<H*.55){x+=(R()-.5)*50;y+=20+R()*30;bolt.push([x,y])}}
    if(flash>.02){cx.fillStyle=`rgba(220,230,255,${flash*.5})`;cx.fillRect(0,0,W,H);if(bolt&&flash>.35){cx.strokeStyle=`rgba(255,255,255,${flash})`;cx.lineWidth=2;cx.beginPath();bolt.forEach(([a,b],i)=>i?cx.lineTo(a,b):cx.moveTo(a,b));cx.stroke()}flash*=Math.pow(.9,dt);if(flash<.3&&flash>.25&&R()<.5)flash=.8}}
