@@ -37,7 +37,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--lav);outline-
 html{background:#08070a}
 body{background:transparent}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:block;transition:opacity .7s ease}
-#bgfade{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(6,6,10,0) 0,rgba(6,6,10,0) 40%,rgba(6,6,10,.45) 78%,rgba(6,6,10,.7) 100%)}
+#bgfade{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 78% 34% at 50% 24%,rgba(6,6,10,.40) 0%,rgba(6,6,10,.34) 55%,rgba(6,6,10,0) 100%),linear-gradient(to bottom,rgba(6,6,10,0) 0,rgba(6,6,10,0) 40%,rgba(6,6,10,.45) 78%,rgba(6,6,10,.7) 100%)}
 </style>
 
 <style>
@@ -56,8 +56,8 @@ html[lang=th] *{letter-spacing:0!important}
 <div class="wrap">
 <header class="top"><span class="mark"><img class="markLogo" src="icons/logo-b-small.png" alt="" width="26" height="26">TRI <b>NIRVANA</b></span><span class="hdr"><span class="date" id="dt"></span><button type="button" id="langBtn" class="lng">ไทย</button></span></header>
 <style>
-.top .mark,.top .date{color:rgba(255,255,255,.78)}
-.top .lng{background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.top .mark,.top .date{color:#fff;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 12px;line-height:1.2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.top .lng{background:rgba(0,0,0,.55);border-color:rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #sky{padding:6px 0 18px;text-align:center;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.28)}
 .skPlace{display:flex;justify-content:center;align-items:center;gap:6px;font-size:16px;font-weight:500;letter-spacing:.02em;margin:8px 0 0}
 .skPlace .ic{width:16px;height:16px}
@@ -263,10 +263,30 @@ html[lang=th] .moreHint{letter-spacing:0;font-size:13px}
 .moreHint i{width:7px;height:7px;margin-top:-3px}
 @media (max-width:374px){#skZ .zrow{grid-template-columns:10px minmax(50px,1fr) auto auto 42px;gap:6px}#skZ .zn{font-size:14px}#skZ .zh{font-size:12px}#skZ b{font-size:17px}}
 </style>
+<style>
+/* ===== Running weather: verdict, open stage for the road/trail scene, running facts ===== */
+.skVerdict{display:inline-flex;align-items:center;gap:8px;margin:10px auto 0;padding:6px 16px 7px;border-radius:999px;font-size:19px;font-weight:600;letter-spacing:.005em;line-height:1.25;background:rgba(8,7,12,.34);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.skVerdict .ic{width:20px;height:20px}
+html[lang=th] .skVerdict{font-size:19px}
+.skyHero .skCond{margin-top:6px}
+.skBestL{display:inline-flex;align-items:center;gap:6px;margin:8px auto 0;font-size:14.5px;font-weight:500;opacity:.96}
+.skBestL .ic{width:16px;height:16px}
+.skBestL b{font-weight:700}
+.runStage{position:relative;height:clamp(148px,22vh,190px);margin-top:4px;pointer-events:none}
+.runFacts{position:absolute;left:0;right:46%;bottom:8px;display:flex;flex-wrap:wrap;justify-content:flex-start;align-content:flex-end;gap:6px;pointer-events:auto}
+.runFacts span{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:500;background:rgba(8,7,12,.42);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap}
+.runFacts .ic{width:15px;height:15px}
+.runFacts:empty{display:none}
+.skyHero .skPlace .ic{width:17px;height:17px}
+#skHR .ic{width:16px;height:16px}
+@media (max-height:760px){.runStage{height:156px}.skVerdict{margin-top:6px}}
+@media (max-width:374px){.skVerdict{font-size:17.5px;padding:5px 13px 6px}.runFacts span{font-size:12px;padding:3px 8px}}
+</style>
 <section id="sky" hidden aria-live="polite">
 <div class="skyHero" id="heroPane" tabindex="0" role="group" aria-roledescription="carousel">
 <p class="skPlace" id="skPlace"></p>
 <p class="skCond" id="skCond"></p>
+<p class="skVerdict" id="skVerdict"></p>
 <div class="hslide" id="hslide">
 <button type="button" class="skBig" id="skBig"><span id="skMain"></span><span id="skMainSub"></span></button>
 <p class="skZone" id="skZone"><i id="skZoneDot" aria-hidden="true"></i><span id="skZoneN"></span></p>
@@ -274,6 +294,8 @@ html[lang=th] .moreHint{letter-spacing:0;font-size:13px}
 </div>
 <div class="zpg" id="zc" role="tablist"></div>
 <p class="skTip" id="skTip"></p>
+<p class="skBestL" id="skBestL" hidden></p>
+<div class="runStage" id="runStage" aria-hidden="true"><div class="runFacts" id="runFacts"></div></div>
 <p class="srOnly" id="skLive" aria-live="polite"></p>
 </div>
 <div class="glass hourStrip" id="skHW"><p class="skH"><span id="skHH"></span></p><div class="hrs" id="skHr"></div></div>
@@ -847,7 +869,7 @@ Object.assign(TX.en,{sk:{s:'s/km',slower:'slower than normal',same:'Same as norm
  res:(p,h,lp,lh,note)=>`Threshold pace ${p} /km${h?` · threshold HR ${h}`:''}. LT1 about ${lp} /km${lh?`, HR ${lh}`:''}. ${note}`,
  nRamp:'From a ramp test this is an estimate; a 30-minute time trial is more exact.',nTt:'This is the classic field test, the most reliable of the three.',nRace:'Pace from your race. Do a 30-minute time trial to get your threshold HR too.'},club:['Make some friends. Get some kudos.','Join the Tri Nirvana club on Strava.','Join the Club'],wm:'Workout mode',wmSub:'Session calculator, rep targets, heart rate',back:'Today',rm:'Race mode',rmSub:'Race paces and split plans for today',rmHint:"Predicted race paces for today's conditions. Tap a race for an even or negative-split plan.",rmNo:"Load today's weather first, then race paces appear here.",callG:d=>d>0?`Do the full session · ${d} s/km slower`:'Do the full session · normal pace',hr:'HR',bpm:'bpm',byHR:(a)=>`Run by heart rate today: hold ${a} bpm and let the pace go.`,byHRs:'Run by heart rate today, and let the pace go.',sweatH:'Sweat and drink',guideH:"Today's session",more:'More for today',zonePick:'Zone. Swipe left or right, or use the dots.',coach:{t:'Want a plan built on these zones?',s:'Ask Coach Sam on LINE.',line:'Chat on LINE',id:'Copy LINE ID',zs:'Copy my zones',idOk:'LINE ID copied: chotibund',zOk:'Zones copied. Paste them into the chat.',blocked:'Copy blocked here. LINE ID: chotibund',head:'My zones today · Tri Nirvana Zones'},
  cond:{clear:'Clear',clearN:'Clear night',mostly:'Mostly clear',partly:'Partly cloudy',overcast:'Cloudy',fog:'Fog',drizzle:'Drizzle',rain:'Rain',heavy:'Heavy rain',showers:'Showers',storm:'Thunderstorm',snow:'Snow'},
- tip:{rain:'Rain cools you down. Run by feel and watch your footing.',storm:'Lightning about. Go indoors or wait for it to pass.',hot:'Hot and bright. Slow down, find shade, drink early.',haze:'Dusty air. Keep it short and easy.',sun:'Bright sun: cap, sunglasses, sunscreen.',cloud:'Cloud cover helps. Good day to run.',fog:'Low visibility. Wear something bright.',night:'Dark out. Lights on, be seen.',nightcloud:'Dark out. Lights on, be seen.',cool:'Cool, dry air. A day to see your true pace.'}}});
+ verdict:{storm:'Storm, stay in',rain:'Wet roads, run by feel',haze:'Dusty air, keep it easy',fog:'Low visibility, wear something bright',hot:'Hot, run easy',night:'Night run, lights on',cool:'Cool air, good running weather',good:'Good running weather',sunset:'Sunset run, lights for the way back',rest:'Easy run or rest',ease:'Ease off today'},bestL:h=>`Best time to run <b>${h}</b>`,fx:{rain:p=>`Rain ${p}%`,uv:v=>`UV ${v}`,rise:h=>`Sunrise ${h}`,set:h=>`Sunset ${h}`,pm:v=>`PM2.5 ${v}`},tip:{rain:'Rain cools you down. Run by feel and watch your footing.',storm:'Lightning about. Go indoors or wait for it to pass.',hot:'Hot and bright. Slow down, find shade, drink early.',haze:'Dusty air. Keep it short and easy.',sun:'Bright sun: cap, sunglasses, sunscreen.',cloud:'Cloud cover helps. Good day to run.',fog:'Low visibility. Wear something bright.',night:'Dark out. Lights on, be seen.',nightcloud:'Dark out. Lights on, be seen.',cool:'Cool, dry air. A day to see your true pace.'}}});
 Object.assign(TX.th,{sk:{s:'วิ/กม.',slower:'ช้ากว่าปกติ',same:'เท่าปกติ',zonesH:'โซนวันนี้',vsNorm:'เทียบปกติ',hoursH:'ช่วงเวลาที่ดีที่สุดในการวิ่ง',hoursN:'วินาทีที่ช้าลงต่อกม. ที่เพซของโซนที่แสดงด้านบน ตัวเลขสีฟ้าคือโอกาสฝนตก',best:'ดีสุด',now:'ตอนนี้',feels:'รู้สึกเหมือน',tapSwap:'แตะเพื่อสลับระหว่างเพซกับวินาที',stv:{h:'การวิ่งล่าสุด',view:'ดูบน Strava',connect:'เชื่อมต่อกับ Strava',soon:'การเชื่อมต่อ Strava เร็วๆ นี้',as:n=>`เชื่อมต่อ Strava แล้ว${n?' ('+n+')':''}`,off:'ยกเลิกการเชื่อมต่อ',why:'ดูว่าการวิ่งของคุณตรงกับโซนวันนี้แค่ไหน ข้อมูลอยู่ในโทรศัพท์เครื่องนี้เท่านั้น',err:'เชื่อมต่อ Strava ไม่สำเร็จ ลองอีกครั้ง',km:'กม.',pace:'เพซ /กม.',hr:'HR เฉลี่ย',
  ago:h=>h<1?'เมื่อสักครู่':h<24?`${h} ชม.ที่แล้ว`:'เมื่อวาน',
  vIn:z=>`ตรงเป้า: ชีพจรอยู่ใน ${z} ตามแผน`,vHi:(hr,z,pz)=>`หนักกว่าแผน: HR เฉลี่ย ${hr} อยู่ใน ${z} แผนคือ ${pz}`,vLo:(hr,z,pz)=>`เบากว่าแผน: HR เฉลี่ย ${hr} อยู่ใน ${z} แผนคือ ${pz}`,
@@ -866,7 +888,7 @@ Object.assign(TX.th,{sk:{s:'วิ/กม.',slower:'ช้ากว่าปก�
  res:(p,h,lp,lh,note)=>`เพซเทรชโฮลด์ ${p} /กม.${h?` · ชีพจรเทรชโฮลด์ ${h}`:''} LT1 ประมาณ ${lp} /กม.${lh?` ชีพจร ${lh}`:''} ${note}`,
  nRamp:'ค่าจาก ramp test เป็นค่าประมาณ time trial 30 นาทีแม่นกว่า',nTt:'นี่คือการทดสอบภาคสนามแบบคลาสสิก แม่นที่สุดในสามแบบ',nRace:'เพซจากผลการแข่ง ทำ time trial 30 นาทีเพื่อหาชีพจรเทรชโฮลด์ด้วย'},club:['หาเพื่อนใหม่ รับคุโดส์','เข้าร่วมคลับ Tri Nirvana บน Strava','เข้าคลับ'],wm:'โหมดเวิร์กเอาต์',wmSub:'คำนวณเซสชัน เป้าแต่ละรอบ และชีพจร',back:'วันนี้',rm:'โหมดแข่ง',rmSub:'เพซแข่งและแผนสปลิทสำหรับวันนี้',rmHint:'เพซแข่งที่คาดการณ์ตามสภาพอากาศวันนี้ แตะการแข่งเพื่อดูแผนเพซคงที่หรือ negative split',rmNo:'โหลดสภาพอากาศวันนี้ก่อน แล้วเพซแข่งจะแสดงที่นี่',callG:d=>d>0?`ซ้อมเต็มเซสชัน · ช้าลง ${d} วิ/กม.`:'ซ้อมเต็มเซสชัน · เพซปกติ',hr:'HR',bpm:'bpm',byHR:(a)=>`วันนี้ให้วิ่งตามชีพจร: คุม ${a} bpm แล้วปล่อยเพซไปตามนั้น`,byHRs:'วันนี้ให้วิ่งตามชีพจร แล้วปล่อยเพซไปตามนั้น',sweatH:'เหงื่อและการดื่มน้ำ',guideH:'เซสชันวันนี้',more:'ข้อมูลเพิ่มเติมสำหรับวันนี้',zonePick:'โซน ปัดซ้ายหรือขวา หรือแตะจุดด้านล่าง',coach:{t:'อยากได้แผนซ้อมที่สร้างจากโซนเหล่านี้ไหม',s:'ถามโค้ชแซมทาง LINE ได้เลย',line:'แชททาง LINE',id:'คัดลอก LINE ID',zs:'คัดลอกโซนของฉัน',idOk:'คัดลอก LINE ID แล้ว: chotibund',zOk:'คัดลอกโซนแล้ว วางในแชทได้เลย',blocked:'คัดลอกไม่ได้ที่นี่ LINE ID: chotibund',head:'โซนของฉันวันนี้ · Tri Nirvana Zones'},
  cond:{clear:'ท้องฟ้าแจ่มใส',clearN:'คืนฟ้าใส',mostly:'ค่อนข้างแจ่มใส',partly:'มีเมฆบางส่วน',overcast:'เมฆมาก',fog:'หมอก',drizzle:'ฝนปรอย',rain:'ฝนตก',heavy:'ฝนตกหนัก',showers:'ฝนเป็นช่วงๆ',storm:'พายุฝนฟ้าคะนอง',snow:'หิมะ'},
- tip:{rain:'ฝนช่วยให้ตัวเย็นลง วิ่งตามความรู้สึก ระวังพื้นลื่น',storm:'มีฟ้าผ่า เข้าในร่มหรือรอให้พายุผ่านไป',hot:'ร้อนและแดดจัด ช้าลง หาที่ร่ม ดื่มน้ำตั้งแต่เนิ่นๆ',haze:'ฝุ่นเยอะ วิ่งสั้นและเบา',sun:'แดดจ้า ใส่หมวก แว่นกันแดด ทากันแดด',cloud:'เมฆช่วยบังแดด วันนี้วิ่งดี',fog:'ทัศนวิสัยต่ำ ใส่เสื้อสีสว่าง',night:'ข้างนอกมืด เปิดไฟ ให้คนอื่นเห็นคุณ',nightcloud:'ข้างนอกมืด เปิดไฟ ให้คนอื่นเห็นคุณ',cool:'อากาศเย็นและแห้ง วันนี้จะเห็นเพซจริงของคุณ'}}});
+ verdict:{storm:'มีพายุ อยู่ในที่ปลอดภัยก่อน',rain:'ถนนเปียก วิ่งตามความรู้สึก',haze:'อากาศมีฝุ่น วิ่งเบาๆ',fog:'หมอกลง มองทางไม่ชัด ใส่เสื้อสีสว่าง',hot:'ร้อน วิ่งเบา',night:'วิ่งกลางคืน เปิดไฟให้มีคนเห็น',cool:'อากาศเย็น เหมาะกับการวิ่ง',good:'อากาศดีสำหรับการวิ่ง',sunset:'ใกล้ค่ำ เตรียมไฟไว้ขากลับ',rest:'วิ่งเบาหรือพัก',ease:'วันนี้ควรผ่อนลง'},bestL:h=>`เวลาที่เหมาะวิ่งที่สุด <b>${h}</b>`,fx:{rain:p=>`โอกาสฝน ${p}%`,uv:v=>`UV ${v}`,rise:h=>`พระอาทิตย์ขึ้น ${h}`,set:h=>`พระอาทิตย์ตก ${h}`,pm:v=>`PM2.5 ${v}`},tip:{rain:'ฝนช่วยให้ตัวเย็นลง วิ่งตามความรู้สึก ระวังพื้นลื่น',storm:'มีฟ้าผ่า เข้าในร่มหรือรอให้พายุผ่านไป',hot:'ร้อนและแดดจัด ช้าลง หาที่ร่ม ดื่มน้ำตั้งแต่เนิ่นๆ',haze:'ฝุ่นเยอะ วิ่งสั้นและเบา',sun:'แดดจ้า ใส่หมวก แว่นกันแดด ทากันแดด',cloud:'เมฆช่วยบังแดด วันนี้วิ่งดี',fog:'ทัศนวิสัยต่ำ ใส่เสื้อสีสว่าง',night:'ข้างนอกมืด เปิดไฟ ให้คนอื่นเห็นคุณ',nightcloud:'ข้างนอกมืด เปิดไฟ ให้คนอื่นเห็นคุณ',cool:'อากาศเย็นและแห้ง วันนี้จะเห็นเพซจริงของคุณ'}}});
 const t=k=>(TX[LANG]&&TX[LANG][k]!==undefined?TX[LANG][k]:TX.en[k]);
 const locName=l=>!l||l==='your location'||l==='@loc'?t('locHere'):l==='your last location'||l==='@last'?t('locLast'):l==='manual weather'||l==='@manual'?t('locManual'):l;
 // [selector, key, what] for fixed text on the page
@@ -925,6 +947,32 @@ rain:'<path d="M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 15z"/><path d
 storm:'<path d="M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 15z"/><path d="M12.5 15l-2 4h3l-2 4"/>',
 fog:'<path d="M4 9h16M3 13h18M5 17h14"/>',
 psun:'<path d="M9 4.5v1.5M3.6 6.9l1 1M2 12h1.5M15 7.5a4 4 0 1 0-5.8 5.3"/><path d="M10 19h8a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.5 1.8A2.6 2.6 0 0 0 10 19z"/>'};
+
+// ---- Running icon set: one hand-drawn line style (shoe, stride, trail, road, track, bottle, cap, sun, rain, wind, heart rate) ----
+const RI={
+shoe:'<path d="M2.6 15.2c0-1.3.6-2.2 1.6-2.6l2.3-4.3c.3-.6 1-.7 1.5-.3l1.2 1.1c.6.5 1.4.6 2.1.2l1-.6c2.3 2.2 4.6 3.4 7.4 4 1.5.3 2.3 1 2.3 2.2v.6c0 .6-.4 1-1 1H3.6c-.6 0-1-.4-1-1z"/><path d="M4.4 12.8c1.2.3 2.2.1 3-.6"/><path d="M12.6 10.2l-1.3 1.6M14.6 11.3l-1.3 1.6"/><path d="M2.8 17.9c5.5.6 12.6.6 19 0" stroke-width="2.2"/>',
+stride:'<circle cx="14.6" cy="4.3" r="1.9"/><path d="M13.6 7.4c-.6 1.8-1.3 3.4-2.2 5.1"/><path d="M13.2 8.6l3.4 1.3 1.8-2.2"/><path d="M13.4 8.2L9.9 9.6 8.4 12.3"/><path d="M11.4 12.5l3.3 2.1-.6 4.6"/><path d="M11.4 12.5L8 15.1l-3.3-.9"/>',
+trail:'<path d="M3 20c3-1 3.5-3.4 6-4.2s3.2-2.6 5.4-3.3c1.8-.6 3.4.2 4.6-.6"/><path d="M2.5 14.5l4-6 3 4 2.5-3.5 4.5 5.5"/><path d="M14 9.5l3.5-5 4 6"/>',
+road:'<path d="M3 21L9.6 4"/><path d="M21 21L14.4 4"/><path d="M12 6.2v2.2M12 11v2.8M12 16.6v3.4"/>',
+track:'<rect x="2.5" y="6" width="19" height="12" rx="6"/><rect x="6" y="9" width="12" height="6" rx="3"/><path d="M12 6v3"/>',
+bottle:'<path d="M9.5 2.8h5v2.4l1.6 2.2v12.1c0 .9-.6 1.5-1.5 1.5h-5.2c-.9 0-1.5-.6-1.5-1.5V7.4l1.6-2.2z"/><path d="M8 11.5h8"/><path d="M10.4 14.5v3.5" stroke-width="1.2"/>',
+cap:'<path d="M4.2 14.2c0-4.6 3.4-7.7 7.8-7.7s7.6 3 7.8 7.2"/><path d="M4.2 14.2c-1.2.2-2.2.8-2.4 1.6 3.6.8 8 .6 11.2-.6l6.8-1c-.2-.6-1-.9-2-.9"/><path d="M12 6.5v2"/>',
+rsun:'<circle cx="12" cy="12" r="4.1"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5"/>',
+rrain:'<path d="M6.8 14.6h10.4a3.6 3.6 0 0 0 .3-7.2 5.4 5.4 0 0 0-10.4-.6 3.9 3.9 0 0 0-.3 7.8z"/><path d="M8.2 17.4l-1 3M12.4 17.4l-1 3M16.6 17.4l-1 3"/>',
+rwind:'<path d="M2.8 8.4h10.6a2.6 2.6 0 1 0-2.6-2.8"/><path d="M2.8 12.4h15.4a2.6 2.6 0 1 1-2.6 2.8"/><path d="M2.8 16.6h6.6"/>',
+rheart:'<path d="M12 20.2S4.6 15.8 4.6 10.3a3.9 3.9 0 0 1 7.4-1.8 3.9 3.9 0 0 1 7.4 1.8c0 5.5-7.4 9.9-7.4 9.9z"/><path d="M6.6 12.2h2.3l1.3-2.6 2 4.8 1.4-2.2h3.6" stroke-width="1.4"/>',
+rmoon:'<path d="M19.6 14.6A8 8 0 1 1 9.4 4.2a6.4 6.4 0 0 0 10.2 10.4z"/><path d="M15.5 4.2l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5z" stroke-width="1.1"/>',
+rcloud:'<path d="M6.8 17.6h10.4a3.6 3.6 0 0 0 .3-7.2 5.4 5.4 0 0 0-10.4-.6 3.9 3.9 0 0 0-.3 7.8z"/>',
+rpsun:'<path d="M8.6 3.4v1.6M3.4 6.2l1.1 1.1M2.2 11.4h1.6"/><path d="M13.8 8.4a3.6 3.6 0 0 0-6.4 2.2"/><path d="M9.6 19.4h8.2a3.2 3.2 0 0 0 .3-6.4 4.8 4.8 0 0 0-9.2-.4 3.4 3.4 0 0 0 .7 6.8z"/>',
+rstorm:'<path d="M6.8 14.2h10.4a3.6 3.6 0 0 0 .3-7.2 5.4 5.4 0 0 0-10.4-.6 3.9 3.9 0 0 0-.3 7.8z"/><path d="M12.8 14.6l-2.4 3.8h3l-2.2 3.6"/>',
+rfog:'<path d="M3.5 8.5h17M2.5 12.5h19M4.5 16.5h15"/>',
+rpin:'<path d="M12 21s-6-5.4-6-10.8a6 6 0 0 1 12 0C18 15.6 12 21 12 21z"/><circle cx="12" cy="10.2" r="2.1"/>',
+sunrise:'<path d="M3 18.5h18"/><path d="M7.5 18.5a4.5 4.5 0 0 1 9 0"/><path d="M12 4.2v4M9.6 6.2L12 3.8l2.4 2.4"/><path d="M4.6 12.2l1.4 1M19.4 12.2l-1.4 1"/>',
+sunset:'<path d="M3 18.5h18"/><path d="M7.5 18.5a4.5 4.5 0 0 1 9 0"/><path d="M12 8.2v-4M9.6 5.8L12 8.2l2.4-2.4"/><path d="M4.6 12.2l1.4 1M19.4 12.2l-1.4 1"/>',
+uv:'<circle cx="12" cy="12" r="3.6"/><path d="M12 3v1.8M12 19.2V21M3 12h1.8M19.2 12H21M5.6 5.6l1.3 1.3M17.1 17.1l1.3 1.3M5.6 18.4l1.3-1.3M17.1 6.9l1.3-1.3"/>',
+drop:'<path d="M12 3.2s5.8 6.3 5.8 10.8a5.8 5.8 0 0 1-11.6 0C6.2 9.5 12 3.2 12 3.2z"/>'
+};
+Object.assign(P,RI);
 const I=(k,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
 const SESS=[['easy','Easy',45,0],['long','Long run',90,1],['steady','Tempo',60,2],['thr','Threshold',60,3],['int','Intervals',60,4],['mix','Tempo + endurance',90,2]];
 const SHORT={long:'Long',thr:'Thresh',int:'Reps',mix:'Mix'};
@@ -1043,6 +1091,9 @@ async function weather(lat,lon,label){
  try{const H=j.hourly;if(H&&H.time){const nh=String(c.time||'').slice(0,13);w.hr=H.time.map((tm,i)=>({tm,t:H.temperature_2m[i],rh:H.relative_humidity_2m[i],pp:H.precipitation_probability?H.precipitation_probability[i]:null,code:H.weather_code?H.weather_code[i]:null,cc:H.cloud_cover[i],day:H.is_day[i]})).filter(x=>x.tm.slice(0,13)>=nh&&x.t!=null).slice(0,12)}}catch(e){}
  FT=Date.now();
  try{const q=await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=pm2_5&timezone=auto`);if(q.ok)w.pm=(await q.json()).current.pm2_5}catch(e){}
+ try{const q=await fetch(`${base}&daily=sunrise,sunset&hourly=uv_index&forecast_days=2`);if(q.ok){const d=await q.json();
+  if(d.daily&&d.daily.sunrise)w.sun={rise:d.daily.sunrise,set:d.daily.sunset};
+  if(d.hourly&&d.hourly.uv_index&&d.hourly.time){const nh=String(c.time||'').slice(0,13);const i=d.hourly.time.findIndex(tm=>tm.slice(0,13)>=nh);if(i>=0&&d.hourly.uv_index[i]!=null)w.uv=d.hourly.uv_index[i]}}}catch(e){}
  st.textContent='';return w;
 }
 async function geocode(name){
@@ -1159,16 +1210,53 @@ let SKY=null;
 const condKey=(code,day,cc)=>{if(code==null)return !day?(cc<60?'clearN':'overcast'):cc<30?'clear':cc<70?'partly':'overcast';
  if(code>=95)return 'storm';if(code>=80&&code<=82)return 'showers';if(code===65||code===67)return 'heavy';if(code>=61&&code<=67)return 'rain';if(code>=51&&code<=57)return 'drizzle';if((code>=71&&code<=77)||code===85||code===86)return 'snow';if(code===45||code===48)return 'fog';if(code===3)return 'overcast';if(code===2)return 'partly';if(code===1)return 'mostly';return day?'clear':'clearN'};
 const condIcon=(k,day)=>({storm:'storm',showers:'rain',heavy:'rain',rain:'rain',drizzle:'rain',snow:'cloud',fog:'fog',overcast:'cloud',partly:day?'psun':'cloud',mostly:day?'sun':'moon',clear:'sun',clearN:'moon'})[k]||'cloud';
+// minutes from now to a local Open-Meteo time string (same timezone as the forecast)
+function minsTo(ts){if(!ts)return null;const d=new Date(ts.length===16?ts+':00':ts);if(isNaN(d))return null;return (d-Date.now())/60000}
+function sunEdge(w){ // 'sunset' | 'dusk' | 'dawn' | null, only when the forecast gave sunrise/sunset
+ if(!w.sun||!w.sun.set)return null;const today=local(new Date());
+ const set=(w.sun.set||[]).find(x=>String(x).slice(0,10)===today),rise=(w.sun.rise||[]).find(x=>String(x).slice(0,10)===today);
+ const ds=minsTo(set),dr=minsTo(rise);
+ if(ds!=null&&ds<=50&&ds>=-10)return 'sunset';
+ if(ds!=null&&ds<-10&&ds>=-45)return 'dusk';
+ if(dr!=null&&dr>=-15&&dr<=35)return 'dawn';
+ return null}
 function sceneOf(w,heat){const k=condKey(w.code,w.day,w.cc);
  if(k==='storm')return 'storm';if(['showers','heavy','rain','drizzle'].includes(k))return 'rain';if(k==='fog')return 'fog';
- if(w.pm!=null&&w.pm>37.5)return 'haze';if(!w.day)return w.cc>=60?'nightcloud':'night';if(k==='overcast'||w.cc>=70)return 'cloud';return heat>=5?'hot':'sun'}
+ if(w.pm!=null&&w.pm>37.5)return 'haze';
+ const edge=sunEdge(w);
+ if(!w.day){if(edge==='dusk'||edge==='sunset')return 'dusk';return w.cc>=60?'nightcloud':'night'}
+ if(edge==='sunset'||edge==='dawn')return w.cc>=70?'cloud':'sunset';
+ if(k==='overcast'||w.cc>=70)return 'cloud';if(heat>=5)return 'hot';return heat<=0.25?'cool':'sun'}
 const hLab=(tm,i)=>{if(!i)return t('sk').now;const h=+tm.slice(11,13);return LANG==='th'?String(h).padStart(2,'0')+':00':h===0?'12am':h<12?h+'am':h===12?'12pm':(h-12)+'pm'};
 const dCol=d=>d<=5?'#c8f7d8':d<=15?'#ffe6a6':'#ffbcb0';
+// Night hours in the forecast get a moon: trust the hour's own is_day, and when sunrise/sunset are known use them too.
+function hourDay(h,w){
+ if(h.day===0)return 0;
+ if(w&&!w.day&&w.hr&&w.hr[0]===h)return 0;
+ if(w&&w.sun&&w.sun.rise&&w.sun.set){const tm=h.tm.slice(0,13);
+  const rises=w.sun.rise.map(x=>String(x).slice(0,16)),sets=w.sun.set.map(x=>String(x).slice(0,16));
+  const day=h.tm.slice(0,10);const r=rises.find(x=>x.slice(0,10)===day),st=sets.find(x=>x.slice(0,10)===day);
+  if(r&&st){const hh=h.tm.slice(0,16);const rs=r.slice(0,16),ss=st.slice(0,16);if(hh<rs||hh>=ss)return 0;return 1}}
+ if(h.day==null||h.day===1){const hr=+h.tm.slice(11,13);if(w&&!w.day&&(hr>=18||hr<6))return 0}
+ return h.day==null?1:h.day}
+const runIcon=k=>({sun:'rsun',moon:'rmoon',cloud:'rcloud',psun:'rpsun',rain:'rrain',storm:'rstorm',fog:'rfog'})[k]||'rcloud';
+const hm=ts=>String(ts).slice(11,16);
+function runFacts(w){
+ const L=t('sk'),F=L.fx,out=[];
+ const h0=(w.hr||[])[0];
+ if(h0&&h0.pp!=null)out.push(['rrain',F.rain(Math.round(h0.pp))]);
+ if(w.uv!=null&&isFinite(w.uv))out.push(['uv',F.uv(Math.round(w.uv))]);
+ if(w.sun&&w.sun.rise){const today=local(new Date());
+  const rise=(w.sun.rise||[]).find(x=>String(x).slice(0,10)===today),set=(w.sun.set||[]).find(x=>String(x).slice(0,10)===today);
+  if(rise)out.push(['sunrise',F.rise(hm(rise))]);
+  if(set)out.push(['sunset',F.set(hm(set))])}
+ if(w.pm!=null)out.push(['rwind',F.pm(Math.round(w.pm))]);
+ $('runFacts').innerHTML=out.map(([ic,tx])=>`<span>${I(ic)}${esc(tx)}</span>`).join('')}
 function drawSky(){if(!SKY)return;const [w,o]=SKY,L=t('sk');
  const scn=sceneOf(w,o.heat);BG.set(scn);
  $('sky').hidden=false;$('hiT').hidden=true;$('hello').hidden=true;document.body.classList.add('data');
  $('wmGoT').textContent=L.wm;$('rmGoT').textContent=L.rm;$('clubT').textContent=L.club[0];$('clubS').textContent=L.club[1];$('clubB').textContent=L.club[2];$('raceHint').textContent=L.rmHint;$('wmBack').textContent=L.back;view(1);
- {const pl=locName(w.where);$('skPlace').innerHTML=I('pin')+esc(pl.charAt(0).toUpperCase()+pl.slice(1))}
+ {const pl=locName(w.where);$('skPlace').innerHTML=I(S.p&&+S.p.terr===5?'trail':'shoe')+esc(pl.charAt(0).toUpperCase()+pl.slice(1))}
  const qs=PZ[o.zi],hz=(S.heroZ!=null&&S.heroZ<PZ.length&&S.heroZs===S.p.zs)?S.heroZ:o.zi,q=PZ[hz],mid=o.thr*(q[1]==null?q[2]:(q[1]+q[2])/2),d=Math.round(mid*(o.m-1)),ds=d>0?'+'+d:'±0';
  HZ=hz;$('zc').innerHTML=PZ.map((z,i)=>`<button type="button" role="tab" data-z="${i}" aria-selected="${i===hz}" aria-label="${esc(z[0])}" title="${esc(z[0])}" class="${i===o.zi?'ses':''}" style="--c:${ZC[i]}"><i></i></button>`).join('');
  $('zc').setAttribute('aria-label',L.zonePick);$('heroPane').setAttribute('aria-label',L.zonePick);
@@ -1178,17 +1266,24 @@ function drawSky(){if(!SKY)return;const [w,o]=SKY,L=t('sk');
  const hrAdj=z=>{const easyish=z[4]!=null&&z[4]<=.90;return (o.status==='amber'?-3:0)+(o.dur>60&&o.heat>=2.5&&easyish?3:0)};
  const hrS=zHR(q,o.lthr,hrAdj(q)),byHR=o.td>=24||o.heat>=5;
  $('skZoneN').textContent=q[0];$('skZoneDot').style.background=ZC[hz];$('heroPane').style.setProperty('--zc',ZC[hz]);
- $('skHR').innerHTML=`${I('heart')}${L.hr} ${hrS} ${L.bpm}`;$('skHR').classList.toggle('lead',byHR);
+ $('skHR').innerHTML=`${I('rheart')}${L.hr} ${hrS} ${L.bpm}`;$('skHR').classList.toggle('lead',byHR);
  RUNCTX={o,q:qs};drawRun();stravaSync();
  {const sr=sweatRate(w.t,w.rh,!!w.day&&w.cc<60,hz),tested=!!S.p.swk,lo=(sr*.6).toFixed(1),hi=(sr*.8).toFixed(1),Lw=L.sw;
-  $('skSwH').textContent=L.sweatH;$('skSw').innerHTML=`${I('drop')}<span>${esc(Lw.rate(sr.toFixed(1),lo,hi)+(sr>=1&&o.dur>=60?Lw.salt:'')+(tested?Lw.tested:''))}</span>`}
+  $('skSwH').textContent=L.sweatH;$('skSw').innerHTML=`${I('bottle')}<span>${esc(Lw.rate(sr.toFixed(1),lo,hi)+(sr>=1&&o.dur>=60?Lw.salt:'')+(tested?Lw.tested:''))}</span>`}
  const ck=condKey(w.code,w.day,w.cc);
  $('skCond').textContent=`${L.cond[ck]} · ${Math.round(w.t)}°${w.feels!=null?` · ${L.feels} ${Math.round(w.feels)}°`:''}`;
  $('skGH').textContent=L.guideH;$('skCall').style.setProperty('--sc',SC[o.status]);$('skCall').innerHTML=`<i></i>${esc(o.status==='green'?L.callG(d):t('call')[o.status])}`;
  const tipTx=(o.heat<=.25&&['sun','cloud','night','nightcloud'].includes(scn))?L.tip.cool:(L.tip[scn]||'');
  $('skTip').textContent=scn==='storm'?tipTx:byHR?L.byHRs:tipTx;
  $('skGTip').textContent=tipTx;$('skGTip').hidden=!tipTx||tipTx===$('skTip').textContent;
- $('moreT').textContent=L.more;drawCoach();
+  // running verdict: plain words from the same conditions and status the app already uses
+  {const V=L.verdict;let vk;
+   if(o.status==='red')vk='rest';else if(scn==='storm')vk='storm';else if(scn==='rain')vk='rain';else if(scn==='haze')vk='haze';else if(scn==='fog')vk='fog';
+   else if(o.status==='amber')vk='ease';else if(scn==='hot'||o.heat>=5)vk='hot';else if(scn==='sunset'||scn==='dusk')vk='sunset';else if(scn==='night'||scn==='nightcloud')vk='night';
+   else if(o.heat<=.25)vk='cool';else vk='good';
+   const vi={rest:'stride',storm:'rstorm',rain:'rrain',haze:'rwind',fog:'rfog',ease:'stride',hot:'cap',sunset:'sunset',night:'rmoon',cool:'rsun',good:'stride'}[vk];
+   $('skVerdict').innerHTML=`${I(vi)}<span>${esc(V[vk])}</span>`;$('skVerdict').dataset.v=vk}
+  $('moreT').textContent=L.more;drawCoach();
  if(PREVHZ!=null&&PREVHZ!==hz&&PREVLEN===PZ.length)slideHero(hz>PREVHZ?1:-1);PREVHZ=hz;PREVLEN=PZ.length;
  // every zone, today's pace and how many seconds it moved
  $('skZH').textContent=L.zonesH;$('skZV').textContent=L.vsNorm;
@@ -1199,7 +1294,11 @@ function drawSky(){if(!SKY)return;const [w,o]=SKY,L=t('sk');
   const cs=hr.map(h=>{const td=dew(h.t,h.rh),sn=h.day&&h.cc<30?1.5:h.day&&h.cc<70?.5:0;return Math.max(0,Math.round(mid*(heatPct(h.t,td)*o.coef+sn+other)/100))});
   let bi=-1;const ok=hr.map((h,i)=>h.pp==null||h.pp<50);cs.forEach((c,i)=>{if(ok[i]&&(bi<0||c<cs[bi]))bi=i});if(bi>=0&&Math.max(...cs)===cs[bi])bi=-1;
   $('skHH').textContent=bi>=0?`${L.hoursH} · ${hLab(hr[bi].tm,bi)}`:L.hoursH;$('skHN').hidden=false;$('skHN').textContent=L.hoursN;
-  $('skHr').innerHTML=hr.map((h,i)=>{const k=condKey(h.code,h.day,h.cc);return `<div class="${i===bi?'best':''}">${bi>=0?`<span class="bl">${i===bi?L.best:''}</span>`:''}<small>${hLab(h.tm,i)}</small>${I(condIcon(k,h.day))}<u>${h.pp!=null&&h.pp>=30?h.pp+'%':''}</u><span>${Math.round(h.t)}°</span><b style="color:${dCol(cs[i])}">${cs[i]?'+'+cs[i]+'s':'±0'}</b></div>`}).join('')}
+  $('skHr').innerHTML=hr.map((h,i)=>{const k=condKey(h.code,hourDay(h,w),h.cc);return `<div class="${i===bi?'best':''}">${bi>=0?`<span class="bl">${i===bi?L.best:''}</span>`:''}<small>${hLab(h.tm,i)}</small>${I(runIcon(condIcon(k,hourDay(h,w))))}<u>${h.pp!=null&&h.pp>=30?h.pp+'%':''}</u><span>${Math.round(h.t)}°</span><b style="color:${dCol(cs[i])}">${cs[i]?'+'+cs[i]+'s':'±0'}</b></div>`}).join('')}
+  // best time to run, in words, under the hero
+  {const bl=$('skBestL');const hd=$('skHH').textContent||'';const parts=hd.split(' · ');
+   if(!$('skHW').hidden&&parts.length>1){bl.hidden=false;bl.innerHTML=`${I('stride')}<span>${L.bestL(esc(parts[1]))}</span>`}else bl.hidden=true}
+  runFacts(w);
   revealBest();
 }
 // ---- Coaching card: LINE to Coach Sam (LINE ID chotibund). Nothing is sent anywhere; copying happens only when tapped. ----
@@ -1381,11 +1480,169 @@ $('wmBack').addEventListener('click',()=>{history.replaceState(null,'',location.
 addEventListener('hashchange',()=>view());view();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.p&&(S.place||S.loc)&&FT&&Date.now()-FT>30*60e3){NOSCROLL=true;go()}});
 
+
+// ---------- Running landscape: road (or trail, when the usual route is trail) running to the horizon, layered hills,
+// a Bangkok park-and-city silhouette, and one small runner whose stride follows the selected zone. ----------
+const LAND=(()=>{
+ const GP={idle:['#08070a','#151020','#221830'],sun:['#0d4a9e','#2a7bd4','#72b6ec'],cool:['#0b3d78','#2f74b8','#8fc3e6'],hot:['#7a280c','#b8501c','#d9742f'],cloud:['#3c4756','#5f6e80','#8796a8'],rain:['#16202c','#283849','#3d5064'],storm:['#07090f','#141b28','#232c3c'],fog:['#3f444c','#5d636b','#7c8289'],haze:['#3d3222','#6b583b','#937b55'],night:['#03040c','#0a1433','#1b2a58'],nightcloud:['#07090f','#131a28','#232b3b'],sunset:['#2b2150','#8a4468','#e58a55'],dusk:['#141238','#3a2a5e','#8a4f6e']};
+ const mix=(a,b,f)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*f).toString(16).padStart(2,'0')).join('')};
+ const rgba=(h,a)=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return 'rgba('+v.join(',')+','+a+')'};
+ const sr=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+ let cache=null,key='';
+ function paint(W,H,sc,trail,hy,stageB){
+  const night=sc==='night'||sc==='nightcloud'||sc==='dusk';
+  const c=document.createElement('canvas'),D=Math.min(2,devicePixelRatio||1);c.width=Math.round(W*D);c.height=Math.round(H*D);
+  const g=c.getContext('2d');g.setTransform(D,0,0,D,0,0);
+  const pal=GP[sc]||GP.sun, base=pal[2];
+  const daylight=sc==='sun'||sc==='cool';
+  const dark=night?.84:sc==='storm'?.78:sc==='rain'?.72:daylight?.46:.62;
+  const tone=f=>mix(base,'#05060b',Math.min(.95,dark+f));
+  const wide=W>H;
+  // hills: two layers, soft
+  const hill=(y,amp,col,seed)=>{const step=Math.max(6,W/70);g.fillStyle=col;g.beginPath();g.moveTo(0,H);g.lineTo(0,y);
+   for(let x=0;x<=W+step;x+=step){const u=x/W;const yy=y-amp*(0.5+0.5*Math.sin(u*Math.PI*2*(1.1+seed)+seed*3))-amp*.25*Math.sin(u*11+seed*7);g.lineTo(x,yy)}
+   g.lineTo(W,H);g.closePath();g.fill()};
+  hill(hy-2,H*.022,tone(-.22),0.3);
+  hill(hy+3,H*.026,tone(-.1),1.7);
+  // ground
+  const gg=g.createLinearGradient(0,hy,0,H);gg.addColorStop(0,tone(.0));gg.addColorStop(.5,tone(.12));gg.addColorStop(1,tone(.22));g.fillStyle=gg;g.fillRect(0,hy,W,H-hy);
+  // skyline on the horizon: trees (park) and a few towers, kept away from the vanishing point
+  const vpx=W*0.5, sil=tone(.05);g.fillStyle=sil;
+  const tree=(x,w,h)=>{g.beginPath();g.moveTo(x-w/2,hy+1);g.quadraticCurveTo(x-w*.55,hy-h*.55,x-w*.2,hy-h*.72);g.quadraticCurveTo(x,hy-h*1.1,x+w*.22,hy-h*.7);g.quadraticCurveTo(x+w*.56,hy-h*.5,x+w/2,hy+1);g.closePath();g.fill()};
+  const tower=(x,w,h)=>{g.fillRect(x-w/2,hy-h,w,h+1);g.fillRect(x-w*.1,hy-h-h*.22,w*.2,h*.22)};
+  const n=Math.round(W/24);
+  for(let i=0;i<n;i++){const x=(i+.5)/n*W+(sr(i)-.5)*14;if(Math.abs(x-vpx)<W*.075)continue;const tall=sr(i+50)>(trail?.9:.74);
+   if(tall&&!trail)tower(x,W*(.016+sr(i+9)*.018),H*(.018+sr(i+3)*.026));else tree(x,W*(.03+sr(i+5)*.028),H*(.011+sr(i+7)*.014))}
+  // road geometry: perspective from the vanishing point to below the bottom edge
+  const yb=H*1.04, span=yb-hy, wTop=Math.max(1.5,W*.004), wBot=Math.min(W,560)*(trail?.30:.46);
+  const half=y=>{const f=(y-hy)/span;return wTop+(wBot-wTop)*Math.pow(Math.max(0,f),1.35)};
+  const cx0=y=>{const f=(y-hy)/span;return vpx+(trail?Math.sin(f*Math.PI*1.15)*W*.11*f:0)};
+  const ribbon=(scale=1,off=0)=>{g.beginPath();const N=48;for(let i=0;i<=N;i++){const y=hy+span*i/N;const x=cx0(y)-half(y)*scale+off;i?g.lineTo(x,y):g.moveTo(x,y)}for(let i=N;i>=0;i--){const y=hy+span*i/N;g.lineTo(cx0(y)+half(y)*scale+off,y)}g.closePath()};
+  if(trail){
+   ribbon(1.3);g.fillStyle=rgba(tone(.18),.7);g.fill();
+   ribbon(1);const tg=g.createLinearGradient(0,hy,0,H);tg.addColorStop(0,mix(tone(.02),'#7a5c3c',night?.14:.42));tg.addColorStop(1,mix(tone(.1),'#7a5c3c',night?.18:.5));g.fillStyle=tg;g.fill();
+   // scattered stones
+   for(let i=0;i<18;i++){const f=Math.pow(sr(i+40),.8),y=hy+span*f;const x=cx0(y)+(sr(i+11)-.5)*1.6*half(y);g.fillStyle=rgba(night?'#000000':'#3a2a1c',.18+f*.15);g.beginPath();g.ellipse(x,y,1+f*4,.5+f*1.6,0,0,7);g.fill()}
+  }else{
+   ribbon(1.1);g.fillStyle=tone(.08);g.fill();
+   ribbon(1);const rg=g.createLinearGradient(0,hy,0,H);const rc=night?'#14161e':sc==='rain'||sc==='storm'?'#1a2029':daylight?'#454a55':'#26282f';
+   rg.addColorStop(0,mix(base,rc,.6));rg.addColorStop(.45,mix(rc,'#000000',.05));rg.addColorStop(1,mix(rc,'#000000',.2));g.fillStyle=rg;g.fill();
+   // edges
+   g.strokeStyle=night?'rgba(255,255,255,.14)':'rgba(255,255,255,.30)';g.lineWidth=1.2;
+   for(const s of [-.9,.9]){g.beginPath();for(let i=0;i<=48;i++){const y=hy+span*i/48;const x=cx0(y)+half(y)*s;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+   // dashed centre line, running lane feel
+   g.fillStyle=night?'rgba(255,236,190,.32)':'rgba(255,255,255,.5)';
+   for(let k=0;k<10;k++){const f0=Math.pow((k+.2)/10,1.8),f1=Math.pow((k+.62)/10,1.8);const y0=hy+span*f0,y1=hy+span*f1;const w0=Math.max(.5,half(y0)*.03),w1=Math.max(.7,half(y1)*.03);
+    g.beginPath();g.moveTo(cx0(y0)-w0,y0);g.lineTo(cx0(y0)+w0,y0);g.lineTo(cx0(y1)+w1,y1);g.lineTo(cx0(y1)-w1,y1);g.closePath();g.fill()}
+  }
+  // wet road: sky reflection and streaks
+  if(sc==='rain'||sc==='storm'){
+   g.save();ribbon(trail?1:1);g.clip();
+   const wg=g.createLinearGradient(0,hy,0,H);wg.addColorStop(0,rgba(base,.45));wg.addColorStop(1,'rgba(160,190,230,.08)');g.fillStyle=wg;g.fillRect(0,hy,W,H-hy);
+   for(let i=0;i<34;i++){const f=Math.pow(sr(i+80),.7);const y=hy+span*f;const x=cx0(y)+(sr(i+20)-.5)*1.8*half(y);const len=W*(.015+f*.07),hh=Math.max(.5,f*1.8);
+    g.fillStyle='rgba(205,222,255,'+(0.05+f*.13)+')';g.beginPath();g.ellipse(x,y,len/2,hh,0,0,7);g.fill()}
+   g.restore();
+  }
+  // sunset: warm rim on the road edges
+  if(sc==='sunset'){g.save();g.strokeStyle='rgba(255,190,120,.28)';g.lineWidth=1.5;for(const s of [-1,1]){g.beginPath();for(let i=0;i<=48;i++){const y=hy+span*i/48;const x=cx0(y)+half(y)*s;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}g.restore()}
+  // night: street lights along both sides
+  if(night){
+   const lamps=[];
+   for(let k=1;k<=6;k++){const f=Math.pow(k/6.6,1.55);const y=hy+span*f;const side=k%2?1:-1;const x=cx0(y)+side*half(y)*(trail?1.55:1.26);lamps.push({x,y,h:H*(.014+f*.07),f})}
+   for(const L of lamps){const x=L.x,top=L.y-L.h;
+    const gl=g.createRadialGradient(x,top,0,x,top,L.h*1.7);gl.addColorStop(0,'rgba(255,214,140,.6)');gl.addColorStop(1,'rgba(255,214,140,0)');g.fillStyle=gl;g.fillRect(x-L.h*1.7,top-L.h*1.7,L.h*3.4,L.h*3.4);
+    g.strokeStyle='rgba(12,13,20,.95)';g.lineWidth=Math.max(1,L.h*.055);g.beginPath();g.moveTo(x,L.y);g.lineTo(x,top);g.lineTo(x+(x<vpx?1:-1)*L.h*.22,top);g.stroke();
+    g.fillStyle='#ffe2a6';g.beginPath();g.arc(x+(x<vpx?1:-1)*L.h*.22,top,Math.max(1,L.h*.08),0,7);g.fill();
+    g.save();g.translate(x,L.y);g.scale(1,.32);const pg=g.createRadialGradient(0,0,0,0,0,L.h*1.2);pg.addColorStop(0,'rgba(255,206,130,.24)');pg.addColorStop(1,'rgba(255,206,130,0)');g.fillStyle=pg;g.beginPath();g.arc(0,0,L.h*1.2,0,7);g.fill();g.restore();
+   }
+   if(sc!=='dusk'&&!trail){ // wet-look reflections of lamps on the road at night, faint
+   }
+  }
+  // trail: trees framing the foreground edges
+  if(trail){g.fillStyle=tone(.24);for(const [fx,fs] of [[.0,1],[.09,.62],[1,.95],[.9,.6]]){const x=W*fx,h=H*.13*fs,bY=H+4;
+    g.fillRect(x-W*.005*fs,bY-h*.4,W*.01*fs,h*.4);
+    for(const [ty,tw] of [[1.25,.045],[1.0,.06],[.72,.075]]){g.beginPath();g.moveTo(x,bY-h*ty);g.lineTo(x-W*tw*fs,bY-h*(ty-.42));g.lineTo(x+W*tw*fs,bY-h*(ty-.42));g.closePath();g.fill()}}}
+  return {c,hy,vpx,yb,span,half,cx0,stageB};
+ }
+ return {get(W,H,sc,trail,hy,stageB){const k=[W,H,sc,trail,Math.round(hy),Math.round(stageB),devicePixelRatio].join('|');if(k!==key){key=k;cache=paint(W,H,sc,trail,hy,stageB)}return cache},mix,rgba,GP};
+})();
+const RMX=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Where the scene sits: horizon just under the big pace; the runner stands in the open band above the first card.
+let LANDPOS={hy:null,stageB:null};
+function landPos(H){
+ const sky=$('sky');
+ if(!sky||sky.hidden||document.body.classList.contains('wm'))return {hy:H*.62,stageB:H*.95,show:false};
+ const m=$('skMain'),st=$('runStage');
+ if(!m||!st)return {hy:H*.62,stageB:H*.95,show:false};
+ const mr=m.getBoundingClientRect(),sr=st.getBoundingClientRect();
+ if(!sr.height)return {hy:H*.62,stageB:H*.95,show:false};
+ const hr=$('skHR').getBoundingClientRect();return {hy:hr.bottom+scrollY+H*.05,stageB:sr.bottom+scrollY,stageT:sr.top+scrollY,show:true};
+}
+function drawRunner(cx,L,t,W,H,sc,trail,pos){
+ const night=sc==='night'||sc==='nightcloud'||sc==='dusk';
+ const zi=(typeof HZ==='number'&&HZ!=null)?HZ:1, zn=(typeof PZ!=='undefined'&&PZ)?PZ.length:7, f=zn>1?zi/(zn-1):.3;
+ const cadence=1.3+0.6*f; // strides per second: quicker in higher zones
+ const ph=RMX?1.0:t*cadence*Math.PI*2;
+ const bandTop=pos.stageT!=null?pos.stageT:L.hy, bandB=pos.stageB;
+ const feet=bandB-(bandB-bandTop)*.30;
+ const hgt=Math.max(36,Math.min((bandB-bandTop)*.9,H*.11,76));
+ const y=Math.min(feet,L.yb-2);
+ const x=L.cx0(y)+L.half(y)*(trail?.28:.52);
+ const s=hgt/100; cx.save();
+ cx.fillStyle='rgba(0,0,0,.26)';cx.beginPath();cx.ellipse(x,y+1.5,24*s,4*s,0,0,7);cx.fill();
+ cx.translate(x,y);cx.scale(s,s);
+ if(night){cx.save();const bg=cx.createLinearGradient(14,-86,140,-70);bg.addColorStop(0,'rgba(255,244,210,.36)');bg.addColorStop(1,'rgba(255,244,210,0)');cx.fillStyle=bg;cx.beginPath();cx.moveTo(14,-88);cx.lineTo(150,-104);cx.lineTo(150,-40);cx.lineTo(14,-80);cx.closePath();cx.fill();cx.restore()}
+ // Light kit with a Tri Nirvana red top, plus a pale rim so the figure reads on a dark road.
+ const kit={skin:'#f1dcc8',top:'#E8352A',shorts:'#f4efe8',shoe:'#ffffff',hair:'#1b1620'};
+ cx.lineCap='round';cx.lineJoin='round';
+ const sw=Math.sin(ph), sw2=-sw;
+ const bob=-Math.abs(Math.cos(ph))*2.6;
+ cx.translate(0,bob);
+ // side view facing right. Angles in radians from straight down, positive = forward (right).
+ const limb=(x0,y0,a1,l1,a2,l2,w,c)=>{const x1=x0+Math.sin(a1)*l1,y1=y0+Math.cos(a1)*l1;const x2=x1+Math.sin(a2)*l2,y2=y1+Math.cos(a2)*l2;cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.lineTo(x2,y2);cx.stroke();return [x2,y2]};
+ const legPose=(p)=>{
+  const thigh=0.15+0.75*p;
+  const knee=p>0?thigh-0.55:thigh-1.35+0.4*p;
+  return [thigh,knee]};
+ const drawLeg=(p,w,rim)=>{
+  const [a,b]=legPose(p);
+  if(rim){limb(-1,-52,a,25,b,24,w+3.2,'rgba(255,255,255,.92)')}
+  else{const [fx,fy]=limb(-1,-52,a,25,b,24,w,kit.skin);cx.strokeStyle=kit.shoe;cx.lineWidth=w*.62;cx.beginPath();cx.moveTo(fx-1,fy);cx.lineTo(fx+8,fy+(p<-.3?-3:1));cx.stroke()}};
+ const drawArm=(p,w,rim)=>{
+  const up=-2.25+0.75*p;
+  if(rim)limb(7,-75,up,14,up+1.45,13,w+3,'rgba(255,255,255,.92)');
+  else limb(7,-75,up,14,up+1.45,13,w,kit.skin)};
+ // pale rim pass
+ cx.shadowColor='rgba(255,255,255,.75)';cx.shadowBlur=7;
+ drawLeg(sw2,6.5,true);
+ cx.strokeStyle='rgba(255,255,255,.92)';cx.lineWidth=14.5;cx.beginPath();cx.moveTo(-1,-51);cx.lineTo(8,-79);cx.stroke();
+ drawLeg(sw,7.5,true);
+ drawArm(sw,5,true);
+ drawArm(sw2,5.5,true);
+ cx.fillStyle='rgba(255,255,255,.92)';cx.beginPath();cx.arc(13,-89,8.8,0,7);cx.fill();
+ cx.shadowBlur=0;
+ // colour pass
+ drawLeg(sw2,6.5,false);
+ // shorts
+ cx.strokeStyle=kit.shorts;cx.lineWidth=12;cx.beginPath();cx.moveTo(-1.5,-50);cx.lineTo(-.4,-57);cx.stroke();
+ // red top
+ cx.strokeStyle=kit.top;cx.lineWidth=11;cx.beginPath();cx.moveTo(-.6,-55);cx.lineTo(8,-79);cx.stroke();
+ drawLeg(sw,7.5,false);
+ drawArm(sw,5,false);
+ drawArm(sw2,5.5,false);
+ cx.fillStyle=kit.skin;cx.beginPath();cx.arc(13,-89,7,0,7);cx.fill();
+ // hair / cap in dark, brim red
+ cx.fillStyle=kit.hair;cx.beginPath();cx.arc(12.2,-91.2,6.2,Math.PI*1.02,Math.PI*1.95);cx.fill();
+ cx.strokeStyle=kit.top;cx.lineWidth=2.6;cx.beginPath();cx.moveTo(17,-93);cx.lineTo(25,-91.5);cx.stroke();
+ if(night){cx.fillStyle='#fff6dc';cx.beginPath();cx.arc(19.5,-89.5,2,0,7);cx.fill()}
+ cx.restore();
+}
+
 const BG=(()=>{
  const cv=$('bg'),cx=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const GP={idle:['#08070a','#151020','#221830'],sun:['#0d4a9e','#2a7bd4','#72b6ec'],hot:['#9a3412','#e0702a','#f7b366'],cloud:['#3c4756','#5f6e80','#8796a8'],rain:['#16202c','#283849','#3d5064'],storm:['#07090f','#141b28','#232c3c'],fog:['#3f444c','#5d636b','#7c8289'],haze:['#3d3222','#6b583b','#937b55'],night:['#03040c','#0a1433','#1b2a58'],nightcloud:['#07090f','#131a28','#232b3b']};
- const CAP={idle:.05,sun:.5,hot:0,cloud:.45,rain:.26,storm:.2,fog:.32,haze:.22,night:0,nightcloud:.13};
- const CNP={idle:3,sun:3,hot:0,cloud:8,rain:7,storm:8,fog:9,haze:7,night:0,nightcloud:6};
+ const GP={idle:['#08070a','#151020','#221830'],sun:['#0d4a9e','#2a7bd4','#72b6ec'],hot:['#7a280c','#b8501c','#d9742f'],cloud:['#3c4756','#5f6e80','#8796a8'],rain:['#16202c','#283849','#3d5064'],storm:['#07090f','#141b28','#232c3c'],fog:['#3f444c','#5d636b','#7c8289'],haze:['#3d3222','#6b583b','#937b55'],night:['#03040c','#0a1433','#1b2a58'],nightcloud:['#07090f','#131a28','#232b3b'],cool:['#0b3d78','#2f74b8','#8fc3e6'],sunset:['#2b2150','#8a4468','#e58a55'],dusk:['#141238','#3a2a5e','#8a4f6e']};
+ const CAP={idle:.05,sun:.5,hot:0,cloud:.45,rain:.26,storm:.2,fog:.32,haze:.22,night:0,nightcloud:.13,cool:.35,sunset:.3,dusk:.12};
+ const CNP={idle:3,sun:3,hot:0,cloud:8,rain:7,storm:8,fog:9,haze:7,night:0,nightcloud:6,cool:2,sunset:3,dusk:3};
  let W=0,H=0,sc='idle',sky,P=[],ST=[],CL=[],flash=0,bolt=null,nextBolt=3,raf=0,lt=0;
  const sprP=(()=>{const c=document.createElement('canvas');c.width=320;c.height=200;const g=c.getContext('2d');
   for(const [x,y,r] of [[160,120,70],[100,130,52],[222,130,56],[132,92,50],[190,90,46],[60,145,34],[262,145,36]]){const rg=g.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,'rgba(255,255,255,.95)');rg.addColorStop(.55,'rgba(255,255,255,.55)');rg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rg;g.beginPath();g.arc(x,y,r,0,7);g.fill()}return c})();
@@ -1400,7 +1657,7 @@ const BG=(()=>{
   for(let i=0;i<CN[sc];i++)CL.push({x:R()*W*1.5-W*.3,y:low?R()*H*.9:R()*H*.42-50,s:(.8+R()*1.3)*Math.max(1,W/390),v:.06+R()*.22,a:CA[sc]*(.6+R()*.5)})}
  function size(){const D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);cx.setTransform(D,0,0,D,0,0);build();if(RM)draw(0,0)}
  function draw(ts,dt){const t=ts/1000;cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.fillStyle=sky;cx.fillRect(0,0,W,H);
-  if(sc==='sun'||sc==='hot'){const x=W*.8,y=H*.09,hot=sc==='hot',Rr=Math.min(W,H)*(hot?.95:.6)*(1+Math.sin(t*.8)*.035);
+  if(sc==='sun'||sc==='hot'||sc==='cool'){const x=W*.8,y=H*.09,hot=sc==='hot',Rr=Math.min(W,H)*(hot?.95:.6)*(1+Math.sin(t*.8)*.035);
    const rg=cx.createRadialGradient(x,y,0,x,y,Rr);rg.addColorStop(0,hot?'rgba(255,244,214,1)':'rgba(255,255,240,.95)');rg.addColorStop(.07,hot?'rgba(255,214,140,.8)':'rgba(255,250,215,.6)');rg.addColorStop(.3,hot?'rgba(255,170,90,.28)':'rgba(255,235,170,.16)');rg.addColorStop(1,'rgba(255,220,150,0)');cx.fillStyle=rg;cx.fillRect(0,0,W,H);
    cx.save();cx.translate(x,y);cx.rotate(t*.025);cx.globalCompositeOperation='lighter';for(let i=0;i<12;i++){cx.rotate(Math.PI/6);cx.fillStyle=`rgba(255,240,205,${(hot?.05:.035)+.02*Math.sin(t*.6+i*1.7)})`;cx.beginPath();cx.moveTo(0,0);cx.lineTo(Rr*1.6,-Rr*.07);cx.lineTo(Rr*1.6,Rr*.07);cx.fill()}cx.restore();
    if(hot){cx.globalCompositeOperation='lighter';for(let i=0;i<4;i++){const yy=H-((t*26+i*H/4)%(H*1.2))+H*.1,g=cx.createLinearGradient(0,yy-70,0,yy+70);g.addColorStop(0,'rgba(255,160,70,0)');g.addColorStop(.5,'rgba(255,160,70,.07)');g.addColorStop(1,'rgba(255,160,70,0)');cx.fillStyle=g;cx.fillRect(0,yy-70,W,140)}cx.globalCompositeOperation='source-over'}}
@@ -1408,6 +1665,10 @@ const BG=(()=>{
    const mg=cx.createRadialGradient(x-mr*.3,y-mr*.3,mr*.1,x,y,mr);mg.addColorStop(0,'#fbfcff');mg.addColorStop(1,'#c9d2e8');cx.fillStyle=mg;cx.beginPath();cx.arc(x,y,mr,0,7);cx.fill();cx.fillStyle='rgba(120,130,160,.18)';for(const [a,b,r] of [[-.3,.2,.22],[.25,-.15,.15],[.1,.4,.12]]){cx.beginPath();cx.arc(x+a*mr,y+b*mr,r*mr,0,7);cx.fill()}
    for(const s of ST){cx.globalAlpha=.35+.65*Math.abs(Math.sin(t*s.s+s.p));cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()}cx.globalAlpha=1}
   for(const c of CL){c.x+=c.v*dt;const w=spr.width*c.s;if(c.x>W+20)c.x=-w-20;cx.globalAlpha=c.a;cx.drawImage(spr,c.x,c.y,w,spr.height*c.s)}cx.globalAlpha=1;
+  if(sc!=='idle'){const pos=landPos(H);if(pos.show){const trail=!!(S.p&&+S.p.terr===5);const L=LAND.get(W,H,sc,trail,pos.hy,pos.stageB);cx.drawImage(L.c,0,0,W,H);
+   if(sc==='hot'){ // heat haze: faint shimmering bands just above the horizon
+    cx.save();cx.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const yy=pos.hy-6-i*9+Math.sin(t*1.3+i)*1.5;const hg=cx.createLinearGradient(0,yy-5,0,yy+5);hg.addColorStop(0,'rgba(255,220,170,0)');hg.addColorStop(.5,'rgba(255,220,170,.10)');hg.addColorStop(1,'rgba(255,220,170,0)');cx.fillStyle=hg;cx.fillRect(0,yy-5,W,10)}cx.restore()}
+   drawRunner(cx,L,t,W,H,sc,trail,pos)}}
   if(sc==='rain'||sc==='storm'){cx.lineCap='round';for(const wd of [.8,1.4]){cx.lineWidth=wd;cx.strokeStyle=sc==='storm'?'rgba(200,215,240,.42)':'rgba(190,214,255,.45)';cx.beginPath();
     for(const d of P){if(d.w!==wd)continue;d.y+=d.v*dt;d.x-=d.v*.22*dt;if(d.y>H+20){d.y=-20-R()*60;d.x=R()*W*1.3}cx.moveTo(d.x,d.y);cx.lineTo(d.x+d.l*.22,d.y-d.l)}cx.stroke()}}
   if(sc==='storm'){if(t>nextBolt&&!RM){flash=1;nextBolt=t+4+R()*7;let x=W*(.2+R()*.6),y=0;bolt=[[x,y]];while(y<H*.55){x+=(R()-.5)*50;y+=20+R()*30;bolt.push([x,y])}}
