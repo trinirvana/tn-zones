@@ -599,6 +599,32 @@ details[open].box summary::after{content:"–"}
 <ul class="hist" id="hist"></ul>
 </details>
 
+<style>
+/* ===== Coaching card: shown once today's zones are on screen, on Today, Workout mode and Race mode ===== */
+#coachCard{display:none;background:rgba(10,9,14,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:18px;margin:0 0 14px;color:#fff}
+body.data #coachCard{display:block}
+#coachCard .coachT{display:block;font-size:18px;font-weight:600;line-height:1.35}
+#coachCard .coachS{display:block;font-size:14px;opacity:.88;margin-top:3px;line-height:1.45}
+.coachActs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.coachLine{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1 1 150px;min-height:48px;padding:0 16px;border-radius:999px;background:#06C755;color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.coachLine svg{width:20px;height:20px;flex:none}
+.coachSec{flex:1 1 130px;min-height:48px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;font-size:15px}
+.coachId{margin:10px 0 0;font-size:13.5px;opacity:.85}
+.coachId b{font-weight:600;letter-spacing:.02em}
+.coachMsg{margin:6px 0 0;min-height:1.3em;font-size:13.5px;opacity:.9}
+.coachMsg:empty{display:none}
+</style>
+<section class="coach" id="coachCard" aria-labelledby="coachT">
+<b class="coachT" id="coachT"></b><span class="coachS" id="coachS"></span>
+<div class="coachActs">
+<a class="coachLine" id="coachLine" href="https://line.me/ti/p/~chotibund" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 4 3.6 7.3 8.4 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6s5.8-3.4 7.9-5.8C21.4 14.6 22 12.9 22 11c0-4.4-4.5-8-10-8z"/></svg><span id="coachLineT"></span></a>
+<button type="button" class="coachSec" id="coachId"></button>
+<button type="button" class="coachSec" id="coachZ"></button>
+</div>
+<p class="coachId">LINE ID: <b>chotibund</b></p>
+<p class="coachMsg" id="coachMsg" role="status"></p>
+</section>
+
 <details class="box" id="settings" hidden>
 <summary>Settings</summary>
 <div class="row">
@@ -756,7 +782,7 @@ Object.assign(TX.en,{sk:{s:'s/km',slower:'slower than normal',same:'Same as norm
   race:'Use a recent, flat 5K or 10K that you ran flat out.'},
  f:{rSpd:'Last full stage (km/h)',rHr:'Highest HR',tDist:'Distance in 30 min (km)',tHr:'Avg HR, last 20 min',dist:'Race',time:'Finish time (mm:ss or h:mm:ss)',rcHr:'Avg HR (10K, optional)'},
  res:(p,h,lp,lh,note)=>`Threshold pace ${p} /km${h?` · threshold HR ${h}`:''}. LT1 about ${lp} /km${lh?`, HR ${lh}`:''}. ${note}`,
- nRamp:'From a ramp test this is an estimate; a 30-minute time trial is more exact.',nTt:'This is the classic field test, the most reliable of the three.',nRace:'Pace from your race. Do a 30-minute time trial to get your threshold HR too.'},club:['Make some friends. Get some kudos.','Join the Tri Nirvana club on Strava.','Join the Club'],wm:'Workout mode',wmSub:'Session calculator, rep targets, heart rate',back:'Today',rm:'Race mode',rmSub:'Race paces and split plans for today',rmHint:"Predicted race paces for today's conditions. Tap a race for an even or negative-split plan.",rmNo:"Load today's weather first, then race paces appear here.",callG:d=>d>0?`Do the full session · ${d} s/km slower`:'Do the full session · normal pace',hr:'HR',bpm:'bpm',byHR:(a)=>`Run by heart rate today: hold ${a} bpm and let the pace go.`,byHRs:'Run by heart rate today, and let the pace go.',sweatH:'Sweat and drink',guideH:"Today's session",more:'More for today',zonePick:'Zone. Swipe left or right, or use the dots.',
+ nRamp:'From a ramp test this is an estimate; a 30-minute time trial is more exact.',nTt:'This is the classic field test, the most reliable of the three.',nRace:'Pace from your race. Do a 30-minute time trial to get your threshold HR too.'},club:['Make some friends. Get some kudos.','Join the Tri Nirvana club on Strava.','Join the Club'],wm:'Workout mode',wmSub:'Session calculator, rep targets, heart rate',back:'Today',rm:'Race mode',rmSub:'Race paces and split plans for today',rmHint:"Predicted race paces for today's conditions. Tap a race for an even or negative-split plan.",rmNo:"Load today's weather first, then race paces appear here.",callG:d=>d>0?`Do the full session · ${d} s/km slower`:'Do the full session · normal pace',hr:'HR',bpm:'bpm',byHR:(a)=>`Run by heart rate today: hold ${a} bpm and let the pace go.`,byHRs:'Run by heart rate today, and let the pace go.',sweatH:'Sweat and drink',guideH:"Today's session",more:'More for today',zonePick:'Zone. Swipe left or right, or use the dots.',coach:{t:'Want a plan built on these zones?',s:'Ask Coach Sam on LINE.',line:'Chat on LINE',id:'Copy LINE ID',zs:'Copy my zones',idOk:'LINE ID copied: chotibund',zOk:'Zones copied. Paste them into the chat.',blocked:'Copy blocked here. LINE ID: chotibund',head:'My zones today · Tri Nirvana Zones'},
  cond:{clear:'Clear',clearN:'Clear night',mostly:'Mostly clear',partly:'Partly cloudy',overcast:'Cloudy',fog:'Fog',drizzle:'Drizzle',rain:'Rain',heavy:'Heavy rain',showers:'Showers',storm:'Thunderstorm',snow:'Snow'},
  tip:{rain:'Rain cools you down. Run by feel and watch your footing.',storm:'Lightning about. Go indoors or wait for it to pass.',hot:'Hot and bright. Slow down, find shade, drink early.',haze:'Dusty air. Keep it short and easy.',sun:'Bright sun: cap, sunglasses, sunscreen.',cloud:'Cloud cover helps. Good day to run.',fog:'Low visibility. Wear something bright.',night:'Dark out. Lights on, be seen.',nightcloud:'Dark out. Lights on, be seen.',cool:'Cool, dry air. A day to see your true pace.'}}});
 Object.assign(TX.th,{sk:{s:'วิ/กม.',slower:'ช้ากว่าปกติ',same:'เท่าปกติ',zonesH:'โซนวันนี้',vsNorm:'เทียบปกติ',hoursH:'ช่วงเวลาที่ดีที่สุดในการวิ่ง',hoursN:'วินาทีที่ช้าลงต่อกม. ที่เพซของเซสชันคุณ ตัวเลขสีฟ้าคือโอกาสฝนตก',best:'ดีสุด',now:'ตอนนี้',feels:'รู้สึกเหมือน',tapSwap:'แตะเพื่อสลับระหว่างเพซกับวินาที',stv:{h:'การวิ่งล่าสุด',view:'ดูบน Strava',connect:'เชื่อมต่อกับ Strava',soon:'การเชื่อมต่อ Strava เร็วๆ นี้',as:n=>`เชื่อมต่อ Strava แล้ว${n?' ('+n+')':''}`,off:'ยกเลิกการเชื่อมต่อ',why:'ดูว่าการวิ่งของคุณตรงกับโซนวันนี้แค่ไหน ข้อมูลอยู่ในโทรศัพท์เครื่องนี้เท่านั้น',err:'เชื่อมต่อ Strava ไม่สำเร็จ ลองอีกครั้ง',km:'กม.',pace:'เพซ /กม.',hr:'HR เฉลี่ย',
@@ -775,7 +801,7 @@ Object.assign(TX.th,{sk:{s:'วิ/กม.',slower:'ช้ากว่าปก�
   race:'ใช้ผล 5K หรือ 10K ล่าสุดบนเส้นทางราบที่วิ่งเต็มที่'},
  f:{rSpd:'สเตจสุดท้ายที่ครบ (กม./ชม.)',rHr:'ชีพจรสูงสุด',tDist:'ระยะใน 30 นาที (กม.)',tHr:'ชีพจรเฉลี่ย 20 นาทีสุดท้าย',dist:'ระยะแข่ง',time:'เวลาจบ (mm:ss หรือ h:mm:ss)',rcHr:'ชีพจรเฉลี่ย (10K ไม่บังคับ)'},
  res:(p,h,lp,lh,note)=>`เพซเทรชโฮลด์ ${p} /กม.${h?` · ชีพจรเทรชโฮลด์ ${h}`:''} LT1 ประมาณ ${lp} /กม.${lh?` ชีพจร ${lh}`:''} ${note}`,
- nRamp:'ค่าจาก ramp test เป็นค่าประมาณ time trial 30 นาทีแม่นกว่า',nTt:'นี่คือการทดสอบภาคสนามแบบคลาสสิก แม่นที่สุดในสามแบบ',nRace:'เพซจากผลการแข่ง ทำ time trial 30 นาทีเพื่อหาชีพจรเทรชโฮลด์ด้วย'},club:['หาเพื่อนใหม่ รับคุโดส์','เข้าร่วมคลับ Tri Nirvana บน Strava','เข้าคลับ'],wm:'โหมดเวิร์กเอาต์',wmSub:'คำนวณเซสชัน เป้าแต่ละรอบ และชีพจร',back:'วันนี้',rm:'โหมดแข่ง',rmSub:'เพซแข่งและแผนสปลิทสำหรับวันนี้',rmHint:'เพซแข่งที่คาดการณ์ตามสภาพอากาศวันนี้ แตะการแข่งเพื่อดูแผนเพซคงที่หรือ negative split',rmNo:'โหลดสภาพอากาศวันนี้ก่อน แล้วเพซแข่งจะแสดงที่นี่',callG:d=>d>0?`ซ้อมเต็มเซสชัน · ช้าลง ${d} วิ/กม.`:'ซ้อมเต็มเซสชัน · เพซปกติ',hr:'HR',bpm:'bpm',byHR:(a)=>`วันนี้ให้วิ่งตามชีพจร: คุม ${a} bpm แล้วปล่อยเพซไปตามนั้น`,byHRs:'วันนี้ให้วิ่งตามชีพจร แล้วปล่อยเพซไปตามนั้น',sweatH:'เหงื่อและการดื่มน้ำ',guideH:'เซสชันวันนี้',more:'ข้อมูลเพิ่มเติมสำหรับวันนี้',zonePick:'โซน ปัดซ้ายหรือขวา หรือแตะจุดด้านล่าง',
+ nRamp:'ค่าจาก ramp test เป็นค่าประมาณ time trial 30 นาทีแม่นกว่า',nTt:'นี่คือการทดสอบภาคสนามแบบคลาสสิก แม่นที่สุดในสามแบบ',nRace:'เพซจากผลการแข่ง ทำ time trial 30 นาทีเพื่อหาชีพจรเทรชโฮลด์ด้วย'},club:['หาเพื่อนใหม่ รับคุโดส์','เข้าร่วมคลับ Tri Nirvana บน Strava','เข้าคลับ'],wm:'โหมดเวิร์กเอาต์',wmSub:'คำนวณเซสชัน เป้าแต่ละรอบ และชีพจร',back:'วันนี้',rm:'โหมดแข่ง',rmSub:'เพซแข่งและแผนสปลิทสำหรับวันนี้',rmHint:'เพซแข่งที่คาดการณ์ตามสภาพอากาศวันนี้ แตะการแข่งเพื่อดูแผนเพซคงที่หรือ negative split',rmNo:'โหลดสภาพอากาศวันนี้ก่อน แล้วเพซแข่งจะแสดงที่นี่',callG:d=>d>0?`ซ้อมเต็มเซสชัน · ช้าลง ${d} วิ/กม.`:'ซ้อมเต็มเซสชัน · เพซปกติ',hr:'HR',bpm:'bpm',byHR:(a)=>`วันนี้ให้วิ่งตามชีพจร: คุม ${a} bpm แล้วปล่อยเพซไปตามนั้น`,byHRs:'วันนี้ให้วิ่งตามชีพจร แล้วปล่อยเพซไปตามนั้น',sweatH:'เหงื่อและการดื่มน้ำ',guideH:'เซสชันวันนี้',more:'ข้อมูลเพิ่มเติมสำหรับวันนี้',zonePick:'โซน ปัดซ้ายหรือขวา หรือแตะจุดด้านล่าง',coach:{t:'อยากได้แผนซ้อมที่สร้างจากโซนเหล่านี้ไหม',s:'ถามโค้ชแซมทาง LINE ได้เลย',line:'แชททาง LINE',id:'คัดลอก LINE ID',zs:'คัดลอกโซนของฉัน',idOk:'คัดลอก LINE ID แล้ว: chotibund',zOk:'คัดลอกโซนแล้ว วางในแชทได้เลย',blocked:'คัดลอกไม่ได้ที่นี่ LINE ID: chotibund',head:'โซนของฉันวันนี้ · Tri Nirvana Zones'},
  cond:{clear:'ท้องฟ้าแจ่มใส',clearN:'คืนฟ้าใส',mostly:'ค่อนข้างแจ่มใส',partly:'มีเมฆบางส่วน',overcast:'เมฆมาก',fog:'หมอก',drizzle:'ฝนปรอย',rain:'ฝนตก',heavy:'ฝนตกหนัก',showers:'ฝนเป็นช่วงๆ',storm:'พายุฝนฟ้าคะนอง',snow:'หิมะ'},
  tip:{rain:'ฝนช่วยให้ตัวเย็นลง วิ่งตามความรู้สึก ระวังพื้นลื่น',storm:'มีฟ้าผ่า เข้าในร่มหรือรอให้พายุผ่านไป',hot:'ร้อนและแดดจัด ช้าลง หาที่ร่ม ดื่มน้ำตั้งแต่เนิ่นๆ',haze:'ฝุ่นเยอะ วิ่งสั้นและเบา',sun:'แดดจ้า ใส่หมวก แว่นกันแดด ทากันแดด',cloud:'เมฆช่วยบังแดด วันนี้วิ่งดี',fog:'ทัศนวิสัยต่ำ ใส่เสื้อสีสว่าง',night:'ข้างนอกมืด เปิดไฟ ให้คนอื่นเห็นคุณ',nightcloud:'ข้างนอกมืด เปิดไฟ ให้คนอื่นเห็นคุณ',cool:'อากาศเย็นและแห้ง วันนี้จะเห็นเพซจริงของคุณ'}}});
 const t=k=>(TX[LANG]&&TX[LANG][k]!==undefined?TX[LANG][k]:TX.en[k]);
@@ -1099,7 +1125,7 @@ function drawSky(){if(!SKY)return;const [w,o]=SKY,L=t('sk');
  const tipTx=(o.heat<=.25&&['sun','cloud','night','nightcloud'].includes(scn))?L.tip.cool:(L.tip[scn]||'');
  $('skTip').textContent=scn==='storm'?tipTx:byHR?L.byHRs:tipTx;
  $('skGTip').textContent=tipTx;$('skGTip').hidden=!tipTx||tipTx===$('skTip').textContent;
- $('moreT').textContent=L.more;
+ $('moreT').textContent=L.more;drawCoach();
  if(PREVHZ!=null&&PREVHZ!==hz&&PREVLEN===PZ.length)slideHero(hz>PREVHZ?1:-1);PREVHZ=hz;PREVLEN=PZ.length;
  // every zone, today's pace and how many seconds it moved
  $('skZH').textContent=L.zonesH;$('skZV').textContent=L.vsNorm;
@@ -1112,6 +1138,15 @@ function drawSky(){if(!SKY)return;const [w,o]=SKY,L=t('sk');
   $('skHH').textContent=L.hoursH;$('skHN').textContent=L.hoursN;
   $('skHr').innerHTML=hr.map((h,i)=>{const k=condKey(h.code,h.day,h.cc);return `<div class="${i===bi?'best':''}">${bi>=0?`<span class="bl">${i===bi?L.best:''}</span>`:''}<small>${hLab(h.tm,i)}</small>${I(condIcon(k,h.day))}<u>${h.pp!=null&&h.pp>=30?h.pp+'%':''}</u><span>${Math.round(h.t)}°</span><b style="color:${dCol(cs[i])}">${cs[i]?'+'+cs[i]+'s':'±0'}</b></div>`}).join('')}
 }
+// ---- Coaching card: LINE to Coach Sam (LINE ID chotibund). Nothing is sent anywhere; copying happens only when tapped. ----
+function drawCoach(){const C=t('sk').coach;if(!C)return;$('coachT').textContent=C.t;$('coachS').textContent=C.s;$('coachLineT').textContent=C.line;$('coachId').textContent=C.id;$('coachZ').textContent=C.zs;$('coachLine').setAttribute('aria-label',C.line+' · LINE ID chotibund')}
+async function coachCopy(tx,ok){try{await navigator.clipboard.writeText(tx);$('coachMsg').textContent=ok}catch(e){$('coachMsg').textContent=t('sk').coach.blocked}}
+$('coachId').addEventListener('click',()=>coachCopy('chotibund',t('sk').coach.idOk));
+$('coachZ').addEventListener('click',()=>{if(!SKY)return;const [w,o]=SKY,L=t('sk'),C=L.coach;
+ const hrAdj=z=>{const easyish=z[4]!=null&&z[4]<=.90;return (o.status==='amber'?-3:0)+(o.dur>60&&o.heat>=2.5&&easyish?3:0)};
+ const rows=PZ.map(z=>{const md=o.thr*(z[1]==null?z[2]:(z[1]+z[2])/2),dz=Math.round(md*(o.m-1));return `${z[0]}: ${zPace(z,o.thr,o.m)}/${t('km')} · ${L.hr} ${zHR(z,o.lthr,hrAdj(z))}${dz>0?` · +${dz} ${L.s}`:''}`});
+ coachCopy([C.head,...rows].join('\n'),C.zOk)});
+
 let SWIPED=0,PREVHZ=null,PREVLEN=0;
 const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
 function slideHero(dir){if(RMQ.matches)return;const el=$('hslide');el.style.transition='none';el.style.transform=`translateX(${dir*28}px)`;el.style.opacity='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transition='';el.style.transform='';el.style.opacity=''}))}
