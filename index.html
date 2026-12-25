@@ -223,6 +223,45 @@ body.rm.nodata #raceSec .race{display:none}
 .top .mark b{color:#ff6a5e}
 .stvPow{display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(8,7,12,.85);color:#fff!important}
 </style>
+<style>
+/* ===== Best time to run on the first screen, above "More for today" ===== */
+.hourStrip{margin-top:10px;padding:8px 12px 6px;text-align:left}
+.hourStrip .skH{margin:0 0 2px}
+.hourStrip .hrs{margin:0 -6px;padding:2px 2px;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+.hourStrip .hrs div{flex:0 0 54px;gap:2px;padding:4px 0 5px;border-radius:14px}
+.hourStrip .hrs .ic{width:20px;height:20px}
+.hourStrip .hrs .bl{min-height:11px;font-size:9.5px}
+.hourStrip .hrs u{min-height:12px}
+.hourStrip + .moreHint{margin-top:6px}
+.hoursNote{margin:14px 4px 0;text-align:center;color:#fff;opacity:.85;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.hoursNote + .glass{margin-top:8px}
+.skyHero .skTip{text-wrap:balance}
+.skyHero .skPlace{margin-top:8px}
+.skZone{margin-top:6px}
+.zpg{margin-top:2px}
+.top{padding-top:20px}
+@media (max-height:700px){.hourStrip{margin-top:6px}.hourStrip .hrs .bl{display:none}.hourStrip .hrs div.best .bl{display:block}}
+</style>
+<style>
+/* ===== Today's zones as weather-app daily rows ===== */
+.zonesCard{margin-top:10px;padding:8px 14px 6px}
+#skZ li{display:block;padding:0;border-top:1px solid rgba(255,255,255,.1)}
+#skZ li:first-child{border-top:0}
+#skZ li.cur,#skZ li.on{background:none;margin:0;padding:0}
+#skZ .zrow{display:grid;grid-template-columns:10px minmax(58px,1fr) auto auto 46px;gap:8px;align-items:center;width:calc(100% + 16px);margin:0 -8px;min-height:46px;padding:4px 8px;border:0;border-radius:12px;background:transparent;color:inherit;text-align:left;font:inherit}
+#skZ .zrow i{width:10px;height:10px;border-radius:50%}
+#skZ .zn{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#skZ .zh{font-size:12.5px;opacity:.75;white-space:nowrap;font-variant-numeric:tabular-nums}
+#skZ b{font-size:19px}
+#skZ em{font-size:14px}
+#skZ li.cur .zrow{background:linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,.04))}
+#skZ li.cur .zn{font-weight:600}
+#skZ .zrow:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.moreHint{flex-direction:row;gap:6px;margin-top:10px;min-height:44px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+html[lang=th] .moreHint{letter-spacing:0;font-size:13px}
+.moreHint i{width:7px;height:7px;margin-top:-3px}
+@media (max-width:374px){#skZ .zrow{grid-template-columns:10px minmax(50px,1fr) auto auto 42px;gap:6px}#skZ .zn{font-size:14px}#skZ .zh{font-size:12px}#skZ b{font-size:17px}}
+</style>
 <section id="sky" hidden aria-live="polite">
 <div class="skyHero" id="heroPane" tabindex="0" role="group" aria-roledescription="carousel">
 <p class="skPlace" id="skPlace"></p>
@@ -236,6 +275,8 @@ body.rm.nodata #raceSec .race{display:none}
 <p class="skTip" id="skTip"></p>
 <p class="srOnly" id="skLive" aria-live="polite"></p>
 </div>
+<div class="glass hourStrip" id="skHW"><p class="skH"><span id="skHH"></span></p><div class="hrs" id="skHr"></div></div>
+<div class="glass zonesCard" id="skZL"><p class="skH"><span id="skZH"></span><span id="skZV"></span></p><ul id="skZ"></ul></div>
 <button type="button" class="moreHint" id="moreHint"><span id="moreT"></span><i aria-hidden="true"></i></button>
 <style>
 #skRun .runTop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:2px 0 8px}
@@ -254,9 +295,9 @@ body.rm.nodata #raceSec .race{display:none}
 #stvBox{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 #stvBox p{margin:8px 0 0}
 </style>
+<p class="skNote hoursNote" id="skHN" hidden></p>
 <div class="glass" id="skSwC"><p class="skH"><span id="skSwH"></span></p><p class="skSw" id="skSw"></p></div>
 <div class="glass" id="skGuide"><p class="skH"><span id="skGH"></span></p><p class="skCall" id="skCall"></p><p class="skGTip" id="skGTip" hidden></p></div>
-<div class="glass" id="skHW"><p class="skH"><span id="skHH"></span></p><div class="hrs" id="skHr"></div><p class="skNote" id="skHN"></p></div>
 <div class="glass" id="skRun" hidden><p class="skH"><span id="runH">Your last run</span><span class="stvPow">Powered by Strava</span></p><div class="runTop"><b id="runName"></b><small id="runWhen"></small></div><div class="rp" id="rp"></div><div class="rpd" id="rpd"></div><a class="stvLink" id="runLink" target="_blank" rel="noopener">View on Strava</a></div>
 <div class="glass modesCard" id="modesCard"><nav class="modes" aria-label="Modes"><button type="button" class="wmGo" id="wmGo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span><b id="wmGoT">Workout mode</b></span></button><button type="button" class="wmGo rmGo" id="rmGo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span><b id="rmGoT">Race mode</b></span></button></nav></div>
 <style>
@@ -265,7 +306,6 @@ body.rm.nodata #raceSec .race{display:none}
 .club small{display:block;font-size:13.5px;opacity:.85;margin-top:2px}
 .clubBtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#FC4C02;color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
 </style>
-<div class="glass"><p class="skH"><span id="skZH"></span><span id="skZV"></span></p><ul id="skZ"></ul></div>
 <div class="glass club"><div><b id="clubT">Make some friends. Get some kudos.</b><small id="clubS">Join the Tri Nirvana club on Strava.</small></div><a class="clubBtn" id="clubB" href="https://www.strava.com/clubs/101653" target="_blank" rel="noopener">Join the Club</a></div>
 </section>
 <h1 class="hi serif" id="hiT">Today's <i>zones</i></h1>
@@ -788,7 +828,7 @@ const TX={
   logNoHr:'ใส่ HR เฉลี่ย',logFirst:'กดดูโซนวันนี้ก่อน',logSaved:c=>`บันทึกแล้ว ค่าตอบสนองความร้อนตอนนี้คือ ${c}`,
   bkCopied:'คัดลอกข้อมูลสำรองแล้ว เก็บไว้ในที่ปลอดภัย เช่น LINE Keep',bkManual:'คัดลอกข้อความนี้เก็บไว้ในที่ปลอดภัย',bkPaste:'วางข้อมูลสำรอง แล้วกด กู้คืนข้อมูล อีกครั้ง',bkDone:'กู้คืนแล้ว',bkBad:'ข้อมูลสำรองไม่ถูกต้อง',
   locale:'th-TH'}};
-Object.assign(TX.en,{sk:{s:'s/km',slower:'slower than normal',same:'Same as normal',zonesH:"Today's zones",vsNorm:'vs normal',hoursH:'Best time to run',hoursN:'Extra seconds per km at your session pace. Blue % is chance of rain.',best:'BEST',now:'Now',feels:'feels',tapSwap:'Tap to switch between pace and seconds',stv:{h:'Your last run',view:'View on Strava',connect:'Connect with Strava',soon:'Strava connection coming soon.',as:n=>`Connected to Strava${n?' as '+n:''}.`,off:'Disconnect',why:"See how your runs matched today's zones. Your runs stay on this phone.",err:"Couldn't connect to Strava. Try again.",km:'km',pace:'pace /km',hr:'avg HR',
+Object.assign(TX.en,{sk:{s:'s/km',slower:'slower than normal',same:'Same as normal',zonesH:"Today's zones",vsNorm:'vs normal',hoursH:'Best time to run',hoursN:'Extra seconds per km at the pace of the zone shown above. Blue % is chance of rain.',best:'BEST',now:'Now',feels:'feels',tapSwap:'Tap to switch between pace and seconds',stv:{h:'Your last run',view:'View on Strava',connect:'Connect with Strava',soon:'Strava connection coming soon.',as:n=>`Connected to Strava${n?' as '+n:''}.`,off:'Disconnect',why:"See how your runs matched today's zones. Your runs stay on this phone.",err:"Couldn't connect to Strava. Try again.",km:'km',pace:'pace /km',hr:'avg HR',
  ago:h=>h<1?'just now':h<24?`${h} h ago`:'yesterday',
  vIn:z=>`Spot on: heart rate stayed in ${z}, as planned.`,vHi:(hr,z,pz)=>`Harder than planned: avg HR ${hr} is ${z}, the plan was ${pz}.`,vLo:(hr,z,pz)=>`Easier than planned: avg HR ${hr} sat in ${z}, the plan was ${pz}.`,
  pIn:"Pace fits today's range.",pFast:s=>`Pace was ${s} s/km faster than today's range.`,pSlow:s=>`Pace was ${s} s/km slower than today's range.`,heat:' In this heat, ease the pace to keep HR down.',noHr:'No heart rate on this run.'},sw:{rate:(r,lo,hi)=>`Sweat ${r} L/h · drink ${lo}–${hi} L/h`,salt:' · salts',tested:' ✓',sum:'Sweat test',hint:'Weigh yourself before and after a run, in the same clothes or none. Enter what you drank. The app learns your real sweat rate and uses it every day.',pre:'Weight before (kg)',post:'Weight after (kg)',drink:'Drank during (ml)',min:'Run time (min)',go:'Work out my sweat rate',
@@ -807,7 +847,7 @@ Object.assign(TX.en,{sk:{s:'s/km',slower:'slower than normal',same:'Same as norm
  nRamp:'From a ramp test this is an estimate; a 30-minute time trial is more exact.',nTt:'This is the classic field test, the most reliable of the three.',nRace:'Pace from your race. Do a 30-minute time trial to get your threshold HR too.'},club:['Make some friends. Get some kudos.','Join the Tri Nirvana club on Strava.','Join the Club'],wm:'Workout mode',wmSub:'Session calculator, rep targets, heart rate',back:'Today',rm:'Race mode',rmSub:'Race paces and split plans for today',rmHint:"Predicted race paces for today's conditions. Tap a race for an even or negative-split plan.",rmNo:"Load today's weather first, then race paces appear here.",callG:d=>d>0?`Do the full session · ${d} s/km slower`:'Do the full session · normal pace',hr:'HR',bpm:'bpm',byHR:(a)=>`Run by heart rate today: hold ${a} bpm and let the pace go.`,byHRs:'Run by heart rate today, and let the pace go.',sweatH:'Sweat and drink',guideH:"Today's session",more:'More for today',zonePick:'Zone. Swipe left or right, or use the dots.',coach:{t:'Want a plan built on these zones?',s:'Ask Coach Sam on LINE.',line:'Chat on LINE',id:'Copy LINE ID',zs:'Copy my zones',idOk:'LINE ID copied: chotibund',zOk:'Zones copied. Paste them into the chat.',blocked:'Copy blocked here. LINE ID: chotibund',head:'My zones today · Tri Nirvana Zones'},
  cond:{clear:'Clear',clearN:'Clear night',mostly:'Mostly clear',partly:'Partly cloudy',overcast:'Cloudy',fog:'Fog',drizzle:'Drizzle',rain:'Rain',heavy:'Heavy rain',showers:'Showers',storm:'Thunderstorm',snow:'Snow'},
  tip:{rain:'Rain cools you down. Run by feel and watch your footing.',storm:'Lightning about. Go indoors or wait for it to pass.',hot:'Hot and bright. Slow down, find shade, drink early.',haze:'Dusty air. Keep it short and easy.',sun:'Bright sun: cap, sunglasses, sunscreen.',cloud:'Cloud cover helps. Good day to run.',fog:'Low visibility. Wear something bright.',night:'Dark out. Lights on, be seen.',nightcloud:'Dark out. Lights on, be seen.',cool:'Cool, dry air. A day to see your true pace.'}}});
-Object.assign(TX.th,{sk:{s:'วิ/กม.',slower:'ช้ากว่าปกติ',same:'เท่าปกติ',zonesH:'โซนวันนี้',vsNorm:'เทียบปกติ',hoursH:'ช่วงเวลาที่ดีที่สุดในการวิ่ง',hoursN:'วินาทีที่ช้าลงต่อกม. ที่เพซของเซสชันคุณ ตัวเลขสีฟ้าคือโอกาสฝนตก',best:'ดีสุด',now:'ตอนนี้',feels:'รู้สึกเหมือน',tapSwap:'แตะเพื่อสลับระหว่างเพซกับวินาที',stv:{h:'การวิ่งล่าสุด',view:'ดูบน Strava',connect:'เชื่อมต่อกับ Strava',soon:'การเชื่อมต่อ Strava เร็วๆ นี้',as:n=>`เชื่อมต่อ Strava แล้ว${n?' ('+n+')':''}`,off:'ยกเลิกการเชื่อมต่อ',why:'ดูว่าการวิ่งของคุณตรงกับโซนวันนี้แค่ไหน ข้อมูลอยู่ในโทรศัพท์เครื่องนี้เท่านั้น',err:'เชื่อมต่อ Strava ไม่สำเร็จ ลองอีกครั้ง',km:'กม.',pace:'เพซ /กม.',hr:'HR เฉลี่ย',
+Object.assign(TX.th,{sk:{s:'วิ/กม.',slower:'ช้ากว่าปกติ',same:'เท่าปกติ',zonesH:'โซนวันนี้',vsNorm:'เทียบปกติ',hoursH:'ช่วงเวลาที่ดีที่สุดในการวิ่ง',hoursN:'วินาทีที่ช้าลงต่อกม. ที่เพซของโซนที่แสดงด้านบน ตัวเลขสีฟ้าคือโอกาสฝนตก',best:'ดีสุด',now:'ตอนนี้',feels:'รู้สึกเหมือน',tapSwap:'แตะเพื่อสลับระหว่างเพซกับวินาที',stv:{h:'การวิ่งล่าสุด',view:'ดูบน Strava',connect:'เชื่อมต่อกับ Strava',soon:'การเชื่อมต่อ Strava เร็วๆ นี้',as:n=>`เชื่อมต่อ Strava แล้ว${n?' ('+n+')':''}`,off:'ยกเลิกการเชื่อมต่อ',why:'ดูว่าการวิ่งของคุณตรงกับโซนวันนี้แค่ไหน ข้อมูลอยู่ในโทรศัพท์เครื่องนี้เท่านั้น',err:'เชื่อมต่อ Strava ไม่สำเร็จ ลองอีกครั้ง',km:'กม.',pace:'เพซ /กม.',hr:'HR เฉลี่ย',
  ago:h=>h<1?'เมื่อสักครู่':h<24?`${h} ชม.ที่แล้ว`:'เมื่อวาน',
  vIn:z=>`ตรงเป้า: ชีพจรอยู่ใน ${z} ตามแผน`,vHi:(hr,z,pz)=>`หนักกว่าแผน: HR เฉลี่ย ${hr} อยู่ใน ${z} แผนคือ ${pz}`,vLo:(hr,z,pz)=>`เบากว่าแผน: HR เฉลี่ย ${hr} อยู่ใน ${z} แผนคือ ${pz}`,
  pIn:'เพซอยู่ในช่วงของวันนี้',pFast:s=>`เพซเร็วกว่าช่วงของวันนี้ ${s} วิ/กม.`,pSlow:s=>`เพซช้ากว่าช่วงของวันนี้ ${s} วิ/กม.`,heat:' อากาศร้อนแบบนี้ ลดเพซลงเพื่อคุมชีพจร',noHr:'การวิ่งนี้ไม่มีข้อมูลชีพจร'},sw:{rate:(r,lo,hi)=>`เหงื่อ ${r} ล./ชม. · ดื่ม ${lo}–${hi} ล./ชม.`,salt:' · เกลือแร่',tested:' ✓',sum:'ทดสอบเหงื่อ',hint:'ชั่งน้ำหนักก่อนและหลังวิ่ง ใส่ชุดเดิมหรือไม่ใส่ ใส่ปริมาณที่ดื่มระหว่างวิ่ง แอปจะเรียนรู้อัตราเหงื่อจริงของคุณและใช้ทุกวัน',pre:'น้ำหนักก่อน (กก.)',post:'น้ำหนักหลัง (กก.)',drink:'ดื่มระหว่างวิ่ง (มล.)',min:'เวลาวิ่ง (นาที)',go:'คำนวณอัตราเหงื่อของฉัน',
@@ -1151,14 +1191,15 @@ function drawSky(){if(!SKY)return;const [w,o]=SKY,L=t('sk');
  if(PREVHZ!=null&&PREVHZ!==hz&&PREVLEN===PZ.length)slideHero(hz>PREVHZ?1:-1);PREVHZ=hz;PREVLEN=PZ.length;
  // every zone, today's pace and how many seconds it moved
  $('skZH').textContent=L.zonesH;$('skZV').textContent=L.vsNorm;
- $('skZ').innerHTML=PZ.map((z,i)=>{const md=o.thr*(z[1]==null?z[2]:(z[1]+z[2])/2),dz=Math.round(md*(o.m-1));return `<li class="${ZV&&ZV.hlz.includes(i)?'on':''}"><i style="background:${ZC[i]}"></i><span>${esc(z[0])}<small>${L.hr} ${zHR(z,o.lthr,hrAdj(z))}</small></span><b>${zPace(z,o.thr,o.m)}</b><em style="color:${dCol(dz)}">${dz>0?'+'+dz+' s':'±0'}</em></li>`}).join('');
+ $('skZ').innerHTML=PZ.map((z,i)=>{const md=o.thr*(z[1]==null?z[2]:(z[1]+z[2])/2),dz=Math.round(md*(o.m-1));return `<li class="${i===hz?'cur':''}"><button type="button" class="zrow" data-z="${i}" aria-pressed="${i===hz}"><i style="background:${ZC[i]}"></i><span class="zn">${esc(z[0])}</span><span class="zh">${L.hr} ${zHR(z,o.lthr,hrAdj(z))}</span><b>${zPace(z,o.thr,o.m)}</b><em style="color:${dCol(dz)}">${dz>0?'+'+dz+' s':'±0'}</em></button></li>`}).join('');
  // hour by hour: what the weather costs at your session pace, best slot marked
- const hr=w.hr||[];$('skHW').hidden=hr.length<3;
+ const hr=w.hr||[];$('skHW').hidden=hr.length<3;$('skHN').hidden=hr.length<3;
  if(hr.length>=3){const other=o.pct-o.heat-o.sun;
   const cs=hr.map(h=>{const td=dew(h.t,h.rh),sn=h.day&&h.cc<30?1.5:h.day&&h.cc<70?.5:0;return Math.max(0,Math.round(mid*(heatPct(h.t,td)*o.coef+sn+other)/100))});
   let bi=-1;const ok=hr.map((h,i)=>h.pp==null||h.pp<50);cs.forEach((c,i)=>{if(ok[i]&&(bi<0||c<cs[bi]))bi=i});if(bi>=0&&Math.max(...cs)===cs[bi])bi=-1;
-  $('skHH').textContent=L.hoursH;$('skHN').textContent=L.hoursN;
+  $('skHH').textContent=bi>=0?`${L.hoursH} · ${hLab(hr[bi].tm,bi)}`:L.hoursH;$('skHN').hidden=false;$('skHN').textContent=L.hoursN;
   $('skHr').innerHTML=hr.map((h,i)=>{const k=condKey(h.code,h.day,h.cc);return `<div class="${i===bi?'best':''}">${bi>=0?`<span class="bl">${i===bi?L.best:''}</span>`:''}<small>${hLab(h.tm,i)}</small>${I(condIcon(k,h.day))}<u>${h.pp!=null&&h.pp>=30?h.pp+'%':''}</u><span>${Math.round(h.t)}°</span><b style="color:${dCol(cs[i])}">${cs[i]?'+'+cs[i]+'s':'±0'}</b></div>`}).join('')}
+  revealBest();
 }
 // ---- Coaching card: LINE to Coach Sam (LINE ID chotibund). Nothing is sent anywhere; copying happens only when tapped. ----
 function drawCoach(){const C=t('sk').coach;if(!C)return;$('coachT').textContent=C.t;$('coachS').textContent=C.s;$('coachLineT').textContent=C.line;$('coachId').textContent=C.id;$('coachZ').textContent=C.zs;$('coachLine').setAttribute('aria-label',C.line+' · LINE ID chotibund')}
@@ -1169,12 +1210,30 @@ $('coachZ').addEventListener('click',()=>{if(!SKY)return;const [w,o]=SKY,L=t('sk
  const rows=PZ.map(z=>{const md=o.thr*(z[1]==null?z[2]:(z[1]+z[2])/2),dz=Math.round(md*(o.m-1));return `${z[0]}: ${zPace(z,o.thr,o.m)}/${t('km')} · ${L.hr} ${zHR(z,o.lthr,hrAdj(z))}${dz>0?` · +${dz} ${L.s}`:''}`});
  coachCopy([C.head,...rows].join('\n'),C.zOk)});
 
+function revealBest(){const st=$('skHr'),tiles=[...st.children];
+ tiles.forEach(t=>{t.style.flexBasis=''});st.scrollLeft=0;
+ const b=st.querySelector('.best');if(!b)return;
+ // Prefer keeping "Now" in view: if the hours up to the best one fit with slightly narrower tiles, narrow them instead of scrolling.
+ const bi=tiles.indexOf(b),cs=getComputedStyle(st),inner=st.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),gap=parseFloat(cs.columnGap)||0;
+ const fit=(inner-bi*gap)/(bi+1);
+ if(b.getBoundingClientRect().right>st.getBoundingClientRect().right-parseFloat(cs.paddingRight)+0.5&&fit>=46){tiles.forEach(t=>{t.style.flexBasis=Math.floor(fit)+'px'});return}
+ const sr=st.getBoundingClientRect(),br=b.getBoundingClientRect(),pr=parseFloat(cs.paddingRight),pl=parseFloat(cs.paddingLeft);
+ if(br.right>sr.right-pr)st.scrollLeft+=br.right-(sr.right-pr);
+ if(st.scrollLeft<=0)return;
+ // Scrolled: start on a whole hour, so the left edge never shows half an hour.
+ const starts=tiles.map(t=>t.offsetLeft-tiles[0].offsetLeft),max=st.scrollWidth-st.clientWidth;
+ const k=starts.findIndex(x=>x>=st.scrollLeft-0.5);
+ if(k>0&&starts[k]<=max){const shift=starts[k]-st.scrollLeft;if(b.getBoundingClientRect().right+shift<=st.getBoundingClientRect().right-pr+0.5)st.scrollLeft=starts[k]}
+}
+addEventListener('resize',()=>{if(SKY&&!$('skHW').hidden)revealBest()});
 let SWIPED=0,PREVHZ=null,PREVLEN=0;
 const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
 function slideHero(dir){if(RMQ.matches)return;const el=$('hslide');el.style.transition='none';el.style.transform=`translateX(${dir*28}px)`;el.style.opacity='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transition='';el.style.transform='';el.style.opacity=''}))}
 $('skBig').addEventListener('click',()=>{if(Date.now()-SWIPED<400)return;S.big=S.big==='delta'?'pace':'delta';save();drawSky()});
 function setHZ(i){if(!SKY)return;i=Math.max(0,Math.min(PZ.length-1,i));S.heroZ=i;S.heroZs=S.p.zs;save();drawSky()}
 $('zc').addEventListener('click',e=>{const b=e.target.closest('button[data-z]');if(b)setHZ(+b.dataset.z)});
+$('skZ').addEventListener('click',e=>{const b=e.target.closest('button[data-z]');if(b){setHZ(+b.dataset.z);announceZone()}});
+$('skZL').querySelector('.skH').id='skZLH';
 {const el=$('heroPane');let x0=null,y0=0,pid=null,lock=null,edge=false;
  const EDGE=24;
  el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(e.target.closest('#zc'))return;x0=e.clientX;y0=e.clientY;pid=e.pointerId;lock=null;edge=e.clientX<EDGE||e.clientX>innerWidth-EDGE});
