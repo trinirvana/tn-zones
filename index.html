@@ -219,9 +219,9 @@ body.rm.nodata #raceSec .race{display:none}
 @media (prefers-reduced-motion:reduce){.hslide,.skZone i,.zpg button i,#skMain,#skMainSub,#skHR,.skTip{transition:none!important}.moreHint i{animation:none}}
 @media (max-height:700px){.skyHero .skPlace{margin-top:6px}#skMain{font-size:clamp(72px,22vw,104px)}.moreHint{margin-top:6px}}
 /* contrast: brand red and Strava orange on bright skies */
-.top .mark{padding:4px 10px;border-radius:999px;background:rgba(8,7,12,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
+.top .mark{padding:4px 10px;border-radius:999px;background:rgba(8,7,12,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
 .top .mark b{color:#ff6a5e}
-.stvPow{display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(8,7,12,.55);color:#FC4C02}
+.stvPow{display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(8,7,12,.85);color:#fff!important}
 </style>
 <section id="sky" hidden aria-live="polite">
 <div class="skyHero" id="heroPane" tabindex="0" role="group" aria-roledescription="carousel">
@@ -657,6 +657,28 @@ body.data #coachCard{display:block}
 </style>
 
 
+<!-- ====================================================================
+     VISITOR COUNT: Cloudflare Web Analytics (free, cookie-free, private to Sam's Cloudflare dashboard).
+     OFF until the site token is pasted below.
+     Where to get it: dash.cloudflare.com > Web Analytics > Add a site > hostname zones.trinirvana.com > Done
+     > Manage site > copy the JS snippet. The token is the value after "token": "...".
+     Paste ONLY that token between the quotes below. Nothing is loaded or sent while it is empty.
+     The beacon counts page visits only. It never receives zones, heart rate, Strava or other personal data.
+     ==================================================================== -->
+<script>
+(function(){
+  var TN_CF_TOKEN = ''; // <-- paste the Cloudflare Web Analytics site token here
+  window.TN_CF_ON = false;
+  if (!TN_CF_TOKEN || !/^[a-f0-9]{32}$/i.test(TN_CF_TOKEN)) return; // empty or not a token: stay off
+  if (!/(^|\.)trinirvana\.com$/.test(location.hostname)) return; // only count visits on the live site, not previews or local copies
+  var s = document.createElement('script');
+  s.type = 'module';
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', JSON.stringify({ token: TN_CF_TOKEN }));
+  document.body.appendChild(s);
+  window.TN_CF_ON = true;
+})();
+</script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1444,6 +1466,8 @@ if(S.p){const auto=()=>{NOSCROLL=true;go()};
  else if(S.place||S.loc){$('sky').hidden=false;$('hiT').hidden=true;$('hello').hidden=true;$('skMain').innerHTML='<span class="skWait">—</span>'}
  if(S.place||S.loc)auto();
  else if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')auto()}).catch(()=>{})}}
+// Privacy note: mention the visitor count only once it is switched on.
+if(window.TN_CF_ON){const P={en:' This site uses Cloudflare Web Analytics to count visits. It uses no cookies and never receives your zones, heart rate, Strava or other personal data.',th:' เว็บนี้ใช้ Cloudflare Web Analytics เพื่อนับจำนวนผู้เข้าชม โดยไม่ใช้คุกกี้ และไม่ได้รับโซน ชีพจร ข้อมูล Strava หรือข้อมูลส่วนตัวอื่นของคุณ'};TX.en.setHint+=P.en;TX.th.setHint+=P.th;const h=$('setHint');if(h)h.textContent=t('setHint')}
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 }
 
