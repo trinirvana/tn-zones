@@ -37,7 +37,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--lav);outline-
 html{background:#08070a}
 body{background:transparent}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:block;transition:opacity .7s ease}
-#bgfade{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(6,6,10,0) 0,rgba(6,6,10,0) 40%,rgba(6,6,10,.45) 78%,rgba(6,6,10,.7) 100%)}
+#bgfade{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 78% 34% at 50% 24%,rgba(6,6,10,.40) 0%,rgba(6,6,10,.34) 55%,rgba(6,6,10,0) 100%),linear-gradient(to bottom,rgba(6,6,10,0) 0,rgba(6,6,10,0) 40%,rgba(6,6,10,.45) 78%,rgba(6,6,10,.7) 100%)}
 </style>
 
 <style>
@@ -56,8 +56,8 @@ html[lang=th] *{letter-spacing:0!important}
 <div class="wrap">
 <header class="top"><span class="mark"><img class="markLogo" src="icons/logo-b-small.png" alt="" width="26" height="26">TRI <b>NIRVANA</b></span><span class="hdr"><span class="date" id="dt"></span><button type="button" id="langBtn" class="lng">ไทย</button></span></header>
 <style>
-.top .mark,.top .date{color:rgba(255,255,255,.78)}
-.top .lng{background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.top .mark,.top .date{color:#fff;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 12px;line-height:1.2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.top .lng{background:rgba(0,0,0,.55);border-color:rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #sky{padding:6px 0 18px;text-align:center;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.28)}
 .skPlace{display:flex;justify-content:center;align-items:center;gap:6px;font-size:16px;font-weight:500;letter-spacing:.02em;margin:8px 0 0}
 .skPlace .ic{width:16px;height:16px}
@@ -1484,7 +1484,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 // ---------- Running landscape: road (or trail, when the usual route is trail) running to the horizon, layered hills,
 // a Bangkok park-and-city silhouette, and one small runner whose stride follows the selected zone. ----------
 const LAND=(()=>{
- const GP={idle:['#08070a','#151020','#221830'],sun:['#0d4a9e','#2a7bd4','#72b6ec'],cool:['#0b3d78','#2f74b8','#8fc3e6'],hot:['#9a3412','#e0702a','#f7b366'],cloud:['#3c4756','#5f6e80','#8796a8'],rain:['#16202c','#283849','#3d5064'],storm:['#07090f','#141b28','#232c3c'],fog:['#3f444c','#5d636b','#7c8289'],haze:['#3d3222','#6b583b','#937b55'],night:['#03040c','#0a1433','#1b2a58'],nightcloud:['#07090f','#131a28','#232b3b'],sunset:['#2b2150','#8a4468','#e58a55'],dusk:['#141238','#3a2a5e','#8a4f6e']};
+ const GP={idle:['#08070a','#151020','#221830'],sun:['#0d4a9e','#2a7bd4','#72b6ec'],cool:['#0b3d78','#2f74b8','#8fc3e6'],hot:['#7a280c','#b8501c','#d9742f'],cloud:['#3c4756','#5f6e80','#8796a8'],rain:['#16202c','#283849','#3d5064'],storm:['#07090f','#141b28','#232c3c'],fog:['#3f444c','#5d636b','#7c8289'],haze:['#3d3222','#6b583b','#937b55'],night:['#03040c','#0a1433','#1b2a58'],nightcloud:['#07090f','#131a28','#232b3b'],sunset:['#2b2150','#8a4468','#e58a55'],dusk:['#141238','#3a2a5e','#8a4f6e']};
  const mix=(a,b,f)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*f).toString(16).padStart(2,'0')).join('')};
  const rgba=(h,a)=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return 'rgba('+v.join(',')+','+a+')'};
  const sr=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
@@ -1640,7 +1640,7 @@ function drawRunner(cx,L,t,W,H,sc,trail,pos){
 
 const BG=(()=>{
  const cv=$('bg'),cx=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const GP={idle:['#08070a','#151020','#221830'],sun:['#0d4a9e','#2a7bd4','#72b6ec'],hot:['#9a3412','#e0702a','#f7b366'],cloud:['#3c4756','#5f6e80','#8796a8'],rain:['#16202c','#283849','#3d5064'],storm:['#07090f','#141b28','#232c3c'],fog:['#3f444c','#5d636b','#7c8289'],haze:['#3d3222','#6b583b','#937b55'],night:['#03040c','#0a1433','#1b2a58'],nightcloud:['#07090f','#131a28','#232b3b'],cool:['#0b3d78','#2f74b8','#8fc3e6'],sunset:['#2b2150','#8a4468','#e58a55'],dusk:['#141238','#3a2a5e','#8a4f6e']};
+ const GP={idle:['#08070a','#151020','#221830'],sun:['#0d4a9e','#2a7bd4','#72b6ec'],hot:['#7a280c','#b8501c','#d9742f'],cloud:['#3c4756','#5f6e80','#8796a8'],rain:['#16202c','#283849','#3d5064'],storm:['#07090f','#141b28','#232c3c'],fog:['#3f444c','#5d636b','#7c8289'],haze:['#3d3222','#6b583b','#937b55'],night:['#03040c','#0a1433','#1b2a58'],nightcloud:['#07090f','#131a28','#232b3b'],cool:['#0b3d78','#2f74b8','#8fc3e6'],sunset:['#2b2150','#8a4468','#e58a55'],dusk:['#141238','#3a2a5e','#8a4f6e']};
  const CAP={idle:.05,sun:.5,hot:0,cloud:.45,rain:.26,storm:.2,fog:.32,haze:.22,night:0,nightcloud:.13,cool:.35,sunset:.3,dusk:.12};
  const CNP={idle:3,sun:3,hot:0,cloud:8,rain:7,storm:8,fog:9,haze:7,night:0,nightcloud:6,cool:2,sunset:3,dusk:3};
  let W=0,H=0,sc='idle',sky,P=[],ST=[],CL=[],flash=0,bolt=null,nextBolt=3,raf=0,lt=0;
