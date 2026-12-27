@@ -1522,13 +1522,13 @@ void main(){
  vec3 col=y<.33?mix(c0,c1,smoothstep(0.,.33,y)):y<.66?mix(c1,c2,smoothstep(.33,.66,y)):mix(c2,c3,smoothstep(.66,1.,y));
  vec2 sp=vec2((uv.x-sun.x)*as,y-sun.y);float d=length(sp);
  float glow=exp(-d*9.)*.75+exp(-d*3.2)*.38;
- float ray=n(vec2(atan(sp.y,sp.x)*5.,t*.05))*n(vec2(atan(sp.y,sp.x)*11.+4.,-t*.04));
+ vec2 dr=sp/max(d,1e-4);float ray=n(dr*5.+t*.05)*n(dr*11.+vec2(4.,-t*.04));
  col+=sunC*sun.z*(glow+ray*exp(-d*2.6)*.16*min(sun.w,1.))*(1.-col*.55);
  // look up into a cloud plane: large overhead, smaller and flatter near the horizon
  float per=1./(uv.y*.95+.42);
  vec2 pl=vec2((uv.x-.5)*as*per*2.1,per*2.3+scr*.12);pl.x+=tr*.6;
  vec2 spl=vec2((sun.x-.5)*as*2.1/((1.-sun.y)*.95+.42)+tr*.6,2.3/((1.-sun.y)*.95+.42)+scr*.12);
- float far=smoothstep(2.35,.9,per);
+ float far=1.-smoothstep(.9,2.35,per);
  if(q.z>.01){float ci=f6(vec2(pl.x*.55+pl.y*.35,pl.y*2.6)+f3(pl*.8)*1.3+20.);ci=smoothstep(.48,.86,ci);col=mix(col,mix(lit,sunC,.35),ci*q.z*.42*(.35+.65*far));}
  float a=D(pl);
  if(a>.004){
@@ -1552,14 +1552,14 @@ void main(){
   const p=gl.createProgram();gl.attachShader(p,mk(gl.VERTEX_SHADER,VS));gl.attachShader(p,mk(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error('link');gl.useProgram(p);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
   U={};for(const u of ['res','t','tr','flash','bx','scr','c0','c1','c2','c3','sun','sunC','lit','dk','q'])U[u]=gl.getUniformLocation(p,u)}catch(e){gl=null}}
- gv.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;gv.style.display='none'});
+ gv.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;gv.style.display='none';if(RM)still()});
  gv.addEventListener('webglcontextrestored',()=>{gv.style.display='';glInit();size()});
  function drawGL(t){if(!gl)return;const v=cur;gl.uniform2f(U.res,gv.width,gv.height);gl.uniform1f(U.t,t%1000);gl.uniform1f(U.tr,travel);gl.uniform1f(U.flash,flash);gl.uniform1f(U.bx,bx);gl.uniform1f(U.scr,Math.min(3,scrollY/Math.max(1,H)));
   ['c0','c1','c2','c3'].forEach((u,i)=>gl.uniform3f(U[u],v[i*3],v[i*3+1],v[i*3+2]));gl.uniform4f(U.sun,v[12],v[13],v[14],v[15]);gl.uniform3f(U.sunC,v[16],v[17],v[18]);gl.uniform3f(U.lit,v[19],v[20],v[21]);gl.uniform3f(U.dk,v[22],v[23],v[24]);gl.uniform4f(U.q,v[25],v[26],v[27],v[28]);
   gl.drawArrays(gl.TRIANGLES,0,3)}
  // moon: shaded sphere with maria and craters, painted once
  let moonC=null;
- function moon(){if(moonC)return moonC;const N=220,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),im=g.createImageData(N,N),r=N/2-2;
+ function moon(){if(moonC)return moonC;const N=128,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),im=g.createImageData(N,N),r=N/2-2;
   const hs=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)},ns=(x,y)=>{const i=Math.floor(x),j=Math.floor(y);let a=x-i,b=y-j;a=a*a*(3-2*a);b=b*b*(3-2*b);return (hs(i,j)*(1-a)+hs(i+1,j)*a)*(1-b)+(hs(i,j+1)*(1-a)+hs(i+1,j+1)*a)*b},fb=(x,y)=>{let s=0,a=.5;for(let i=0;i<5;i++){s+=a*ns(x,y);x*=2.1;y*=2.1;a*=.5}return s};
   const cr=[...Array(26)].map((_,i)=>[hs(i,1)*1.7-.85,hs(i,2)*1.7-.85,.025+hs(i,3)**3*.12]);
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const u=(x-N/2)/r,v=(y-N/2)/r,q=u*u+v*v;if(q>1.03)continue;const z=Math.sqrt(Math.max(0,1-q));
@@ -1586,19 +1586,19 @@ void main(){
    if(flash>.02){if(bolt&&flash>.3){cx.lineJoin='round';for(const [p,w] of bolt)for(const [m,al] of [[9,.08],[4,.18],[1,.95]]){cx.strokeStyle=`rgba(${m>1?'150,175,255':'245,248,255'},${al*flash})`;cx.lineWidth=w*m;cx.beginPath();p.forEach(([a,b],i)=>i?cx.lineTo(a,b):cx.moveTo(a,b));cx.stroke()}}
     flash*=Math.pow(.93,dt)}else flash=0}}
  const ease=x=>x*x*(3-2*x);
- let slow=0,cnt=0;
+ let slow=0,cnt=0,tgt='idle',ft=0;
  function loop(ts){raf=requestAnimationFrame(loop);if(lt&&ts-lt<15)return;const ms=lt?ts-lt:16.67,dt=Math.min(4,ms/16.67);lt=ts;const t=ts/1000;
   travel+=dt*.00042*SC[sc].v;if(k<1){k=Math.min(1,k+dt/70);const e=ease(k);cur=goal.map((g,i)=>from[i]+(g-from[i])*e)}
   gt+=ms;if(gt>=31||flash>.02){gt=0;drawGL(t)}draw(t,dt);
   // slow phone: lower the soft layer's resolution, which is hard to notice on clouds
-  if(gl&&cnt<240){cnt++;if(ms>30&&ms<400)slow++;if(cnt===120||cnt===239){if(slow>50&&GS>.3){GS=GS>.5?.45:.3;const w=Math.round(W*GS),h=Math.round(H*GS);gv.width=w;gv.height=h;gl.viewport(0,0,w,h);drawGL(t)}slow=0}}}
+  if(gl&&cnt<240){cnt++;if(ms>40&&ms<400)slow++;if(cnt===120||cnt===239){if(slow>50&&GS>.3){GS=GS>.5?.45:.3;const q=Math.min(GS,Math.sqrt(420000/(W*H))),w=Math.round(W*q),h=Math.round(H*q);gv.width=w;gv.height=h;gl.viewport(0,0,w,h);drawGL(t)}slow=0}}}
  function run(){cancelAnimationFrame(raf);lt=0;if(RM){still();return}if(document.visibilityState==='visible')raf=requestAnimationFrame(loop)}
  let rz=0;addEventListener('resize',()=>{if(innerWidth===W&&Math.abs(innerHeight-H)<130)return;clearTimeout(rz);rz=setTimeout(size,80)});
  document.addEventListener('visibilitychange',run);
  glInit();size();run();
- return{set(s){if(s===sc||!SC[s])return;goal=flat(SC[s]);
+ return{set(s){if(s===tgt||!SC[s])return;tgt=s;clearTimeout(ft);goal=flat(SC[s]);
   if(first||RM){first=false;sc=s;cur=from=goal;k=1;build();still();return}
-  from=cur.slice();k=0;cv.style.opacity=0;setTimeout(()=>{sc=s;build();draw(performance.now()/1000,0);cv.style.opacity=1},350)},get scene(){return sc},rebuild(){size()}};
+  from=cur.slice();k=0;cv.style.opacity=0;ft=setTimeout(()=>{sc=s;build();draw(performance.now()/1000,0);cv.style.opacity=1},350)},get scene(){return sc},rebuild(){size()}};
 })();
 
 $('copy').addEventListener('click',async()=>{
