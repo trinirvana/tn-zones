@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#08070a;--card:#121014;--ink:#f4efe8;--mut:#8f8893;--line:rgba(244,239,232,.09);--red:#e8352a;--lav:#c9b8f2;--st:#3ccf7e}
+:root{color-scheme:dark;--bg:#08070a;--card:#121014;--ink:#f4efe8;--mut:#c3bfc9;--line:rgba(244,239,232,.09);--red:#e8352a;--lav:#c9b8f2;--st:#3ccf7e}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight","Noto Sans Thai",system-ui,sans-serif;font-weight:400;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .serif{font-family:"Instrument Serif","Noto Serif Thai",Georgia,serif;font-weight:400}
@@ -38,7 +38,7 @@ html{background:#08070a}
 body{background:transparent}
 #bg,#bgl{position:fixed;top:0;left:0;width:100%;height:100%;height:100lvh;z-index:-2;display:block}
 #bg{transition:opacity .7s ease}
-#bgfade{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 66% 40% at 46% 32%,rgba(5,8,18,.30) 0%,rgba(5,8,18,.2) 50%,rgba(5,8,18,0) 100%),linear-gradient(to bottom,rgba(5,8,18,.12) 0,rgba(5,8,18,0) 18%,rgba(5,8,18,0) 45%,rgba(5,8,18,.42) 100%)}
+#bgfade{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 58% 50% at 45% 39%,rgba(5,8,18,.42) 0%,rgba(5,8,18,.34) 55%,rgba(5,8,18,0) 100%),linear-gradient(to bottom,rgba(5,8,18,0) 0,rgba(5,8,18,0) 18%,rgba(5,8,18,0) 45%,rgba(5,8,18,.42) 100%)}
 </style>
 
 <style>
@@ -268,6 +268,9 @@ html[lang=th] .moreHint{letter-spacing:0;font-size:13px}
 /* ===== Running weather: verdict, running facts ===== */
 .skVerdict{display:inline-flex;align-items:center;gap:8px;margin:10px auto 0;padding:6px 16px 7px;border-radius:999px;font-size:19px;font-weight:600;letter-spacing:.005em;line-height:1.25;background:rgba(8,7,12,.34);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-shadow:0 1px 10px rgba(0,0,0,.35)}
 .skVerdict{text-wrap:balance}
+.skyHero .skCond,.skyHero .skPlace{text-shadow:0 0 3px rgba(5,8,18,.6),0 1px 12px rgba(5,8,18,.75)}
+.top .date{white-space:nowrap}
+@media (max-width:374px){.top .mark{letter-spacing:.08em;padding:6px 9px}.top .date{padding:6px 9px}}
 .skVerdict .ic{width:20px;height:20px;flex:none}
 html[lang=th] .skVerdict{font-size:19px}
 .skyHero .skCond{margin-top:6px}
@@ -1489,17 +1492,17 @@ const BG=(()=>{
  const cv=$('bg'),cx=cv.getContext('2d'),gv=$('bgl'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,R=Math.random;
  // sky: 4 colours top to bottom. sun: x, y (from top), strength, disc size. cov: cloud cover. alt: high thin cloud. mist: veil towards the bottom.
  const SC={
-  idle:{c:['#07070b','#0e0d16','#171322','#20182c'],sun:[.8,.1,0,0],sc:'#ffffff',lit:'#3a3448',dk:'#0d0c14',cov:.32,op:.5,alt:0,mist:.1,v:.5},
-  sun:{c:['#0a3f86','#1c65b4','#4b90cd','#8cbbdd'],sun:[.885,.115,1,1],sc:'#fff3d2',lit:'#ffffff',dk:'#6f93b8',cov:.4,op:.92,alt:.45,mist:.3,v:1},
-  cool:{c:['#0b3565','#20598f','#5388b4','#a3c3d6'],sun:[.885,.115,.8,.9],sc:'#fff8e6',lit:'#f7fbff',dk:'#6d8dab',cov:.36,op:.85,alt:.75,mist:.45,v:.8},
-  hot:{c:['#5f1f12','#a03f1a','#c9692a','#d98a40'],sun:[.885,.115,1.05,1.15],sc:'#ffdc98',lit:'#f7b873',dk:'#7d3219',cov:.42,op:.8,alt:.6,mist:.35,v:.5},
+  idle:{c:['#0a0e2a','#171b45','#33295a','#5c4168'],sun:[.8,.1,0,0],sc:'#ffffff',lit:'#6b5a86',dk:'#15163a',cov:.4,op:.75,alt:0,mist:.1,v:.5},
+  sun:{c:['#0a3f86','#1c65b4','#4b90cd','#8cbbdd'],sun:[.93,.115,.95,1],sc:'#fff3d2',lit:'#dbe8f5',dk:'#6f93b8',cov:.4,op:.92,alt:.45,mist:.3,v:1},
+  cool:{c:['#0b3565','#20598f','#5388b4','#a3c3d6'],sun:[.93,.115,.65,.9],sc:'#fff8e6',lit:'#d6e3ed',dk:'#6d8dab',cov:.36,op:.85,alt:.75,mist:.45,v:.8},
+  hot:{c:['#5f1f12','#a03f1a','#c9692a','#d98a40'],sun:[.93,.115,1,1.15],sc:'#ffdc98',lit:'#f7b873',dk:'#7d3219',cov:.42,op:.8,alt:.6,mist:.35,v:.5},
   sunset:{c:['#241b4d','#6b3a72','#bd5859','#e8975a'],sun:[.5,1.02,1.0,0],sc:'#ff9a5e',lit:'#ffa87c',dk:'#4d2d5e',cov:.5,op:.92,alt:.8,mist:.3,v:.6},
   dusk:{c:['#0b0e2b','#232250','#573a6b','#a35d68'],sun:[.6,1.02,.55,0],sc:'#ff9a78',lit:'#8d5a80',dk:'#1a1838',cov:.42,op:.8,alt:.6,mist:.35,v:.6},
   cloud:{c:['#2f4359','#4a6078','#6b8199','#8799aa'],sun:[.72,.02,.3,0],sc:'#f3f6fa',lit:'#cfd9e3',dk:'#33445a',cov:.68,op:.95,alt:.2,mist:.25,v:1.1},
   rain:{c:['#16222f','#27384a','#3a5066','#4f677c'],sun:[.7,.0,.2,0],sc:'#c4d6e6',lit:'#8ba0b4',dk:'#16222f',cov:.74,op:.95,alt:0,mist:.5,v:1.7},
   storm:{c:['#0a0f1a','#182234','#28344a','#3a4760'],sun:[.4,.0,.22,0],sc:'#a9bee4',lit:'#71819e',dk:'#090d17',cov:.74,op:.97,alt:0,mist:.4,v:2.4},
   fog:{c:['#4b545e','#65707a','#7f8a93','#949da4'],sun:[.72,.1,.3,0],sc:'#fbf8f0',lit:'#c4ccd2',dk:'#5b656f',cov:.62,op:.55,alt:0,mist:1.5,v:.7},
-  haze:{c:['#4d4234','#7d6749','#a4835a','#b8925f'],sun:[.885,.115,.7,.95],sc:'#ffd9a0',lit:'#d9b98a',dk:'#6a5338',cov:.4,op:.4,alt:.2,mist:1.3,v:.5},
+  haze:{c:['#4d4234','#7d6749','#a4835a','#b8925f'],sun:[.93,.115,.75,.95],sc:'#ffd9a0',lit:'#d9b98a',dk:'#6a5338',cov:.4,op:.4,alt:.2,mist:1.3,v:.5},
   night:{c:['#02030a','#070d26','#101c42','#22315e'],sun:[.88,.135,.3,0],sc:'#c9d8ff',lit:'#3a4a78',dk:'#070b1c',cov:.24,op:.55,alt:.2,mist:.25,v:.5},
   nightcloud:{c:['#06080f','#0e1422','#1a2334','#2a3548'],sun:[.88,.135,.5,0],sc:'#c9d8ff',lit:'#5b6a88',dk:'#090d17',cov:.62,op:.92,alt:0,mist:.3,v:.8}};
  const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
@@ -1540,7 +1543,7 @@ void main(){
   if(flash>.01){float fd=length(vec2((uv.x-bx)*as,y-.16));cc+=vec3(.62,.7,1.)*flash*exp(-fd*3.6)*(.35+a*.9);}
   col=mix(col,cc,a*q.y*(.55+.45*far));
  }
- if(sun.w>.01){float r=.025*sun.w;float disc=1.-smoothstep(r*.7,r,d);col=min(col,vec3(1.));col=mix(col,vec3(1.,.99,.95),disc*min(1.,sun.z)*(1.-a*.7*q.y));}
+ if(sun.w>.01){float r=.025*sun.w;float disc=1.-smoothstep(r*.3,r*1.35,d);col=min(col,vec3(1.));col=mix(col,vec3(1.,.99,.95),disc*smoothstep(0.,.5,sun.z)*(1.-a*.7*q.y));}
  if(q.w>.01){float m=f3(vec2(uv.x*as*2.2+tr*1.3,y*5.-t*.012)+f3(vec2(uv.x*2.-tr,y*3.))*1.4);
   float veil=clamp(q.w*(smoothstep(.12,1.,y)*.42+(m-.42)*.5*smoothstep(.02,.5,y)),0.,.78);col=mix(col,mix(c3,c2,.25),veil);}
  col+=vec3(.6,.68,1.)*flash*.07;
