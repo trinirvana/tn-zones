@@ -192,6 +192,25 @@ body.rm #today,body.rm #card,body.rm #after{display:none!important}
 #raceSec .race summary{display:none}
 body.rm.nodata #raceSec .race{display:none}
 </style>
+<style>
+/* ===== Check & Run / Full switch. body.chk = open, look, run: weather, verdict, seconds slower, HR, best hour ===== */
+#modeSw{display:none;grid-template-columns:1fr 1fr;gap:4px;margin:6px 0 4px;padding:4px;border-radius:999px;background:rgba(8,7,12,.5);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+body.data:not(.wm) #modeSw{display:grid}
+#modeSw button{min-height:44px;padding:6px 10px;border:0;border-radius:999px;color:#fff;font-size:15px;font-weight:500}
+#modeSw button[aria-pressed=true]{background:#fff;color:#0b0a0c;font-weight:600}
+body.chk:not(.wm) :is(#skHW,#skZL,#moreHint,#skHN,#skSwC,#skGuide,#skRun,#modesCard,.club,#coachCard,#settings,#runFacts){display:none!important}
+body.chk:not(.wm) .skyHero{min-height:calc(100svh - 215px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:24px}
+body.chk:not(.wm) .skCond{font-size:19px}
+body.chk:not(.wm) .skVerdict{font-size:23px;padding:9px 20px 10px;margin-top:16px}
+body.chk:not(.wm) .hslide{margin-top:18px}
+body.chk:not(.wm) #skMain{font-size:clamp(120px,38vw,170px);line-height:.95}
+body.chk:not(.wm) #skMain small{display:block;font-size:20px;line-height:1.3;margin:2px 0 0;opacity:.95}
+body.chk:not(.wm) #skMain.same{font-size:clamp(56px,17vw,76px);line-height:1.05}
+body.chk:not(.wm) #skMainSub{font-size:21px;font-weight:600;margin-top:12px}
+body.chk:not(.wm) .skBig{cursor:default}
+body.chk:not(.wm) .skBestL{font-size:17px;margin-top:16px}
+</style>
+<div id="modeSw" role="group"><button type="button" data-m="check"></button><button type="button" data-m="full"></button></div>
 <div id="wmBar"><h1 class="serif" id="wmT">Workout mode</h1><button type="button" id="wmBack">Today</button></div>
 <style>
 /* ===== First screen: weather-app glance + swipe between zones ===== */
@@ -855,7 +874,7 @@ const TX={
   logNoHr:'ใส่ HR เฉลี่ย',logFirst:'กดดูโซนวันนี้ก่อน',logSaved:c=>`บันทึกแล้ว ค่าตอบสนองความร้อนตอนนี้คือ ${c}`,
   bkCopied:'คัดลอกข้อมูลสำรองแล้ว เก็บไว้ในที่ปลอดภัย เช่น LINE Keep',bkManual:'คัดลอกข้อความนี้เก็บไว้ในที่ปลอดภัย',bkPaste:'วางข้อมูลสำรอง แล้วกด กู้คืนข้อมูล อีกครั้ง',bkDone:'กู้คืนแล้ว',bkBad:'ข้อมูลสำรองไม่ถูกต้อง',
   locale:'th-TH'}};
-Object.assign(TX.en,{sk:{s:'s/km',slower:'slower than normal',same:'Same as normal',zonesH:"Today's zones",vsNorm:'vs normal',hoursH:'Best time to run',hoursN:'Extra seconds per km at the pace of the zone shown above. Blue % is chance of rain.',best:'BEST',now:'Now',feels:'feels',tapSwap:'Tap to switch between pace and seconds',stv:{h:'Your last run',view:'View on Strava',connect:'Connect with Strava',soon:'Strava connection coming soon.',as:n=>`Connected to Strava${n?' as '+n:''}.`,off:'Disconnect',why:"See how your runs matched today's zones. Your runs stay on this phone.",err:"Couldn't connect to Strava. Try again.",km:'km',pace:'pace /km',hr:'avg HR',
+Object.assign(TX.en,{sk:{ms:{check:'Check & Run',full:'Full',aria:'Screen mode',unit:'seconds per km slower',same:'Normal pace',run:p=>`Run ${p} /km`},s:'s/km',slower:'slower than normal',same:'Same as normal',zonesH:"Today's zones",vsNorm:'vs normal',hoursH:'Best time to run',hoursN:'Extra seconds per km at the pace of the zone shown above. Blue % is chance of rain.',best:'BEST',now:'Now',feels:'feels',tapSwap:'Tap to switch between pace and seconds',stv:{h:'Your last run',view:'View on Strava',connect:'Connect with Strava',soon:'Strava connection coming soon.',as:n=>`Connected to Strava${n?' as '+n:''}.`,off:'Disconnect',why:"See how your runs matched today's zones. Your runs stay on this phone.",err:"Couldn't connect to Strava. Try again.",km:'km',pace:'pace /km',hr:'avg HR',
  ago:h=>h<1?'just now':h<24?`${h} h ago`:'yesterday',
  vIn:z=>`Spot on: heart rate stayed in ${z}, as planned.`,vHi:(hr,z,pz)=>`Harder than planned: avg HR ${hr} is ${z}, the plan was ${pz}.`,vLo:(hr,z,pz)=>`Easier than planned: avg HR ${hr} sat in ${z}, the plan was ${pz}.`,
  pIn:"Pace fits today's range.",pFast:s=>`Pace was ${s} s/km faster than today's range.`,pSlow:s=>`Pace was ${s} s/km slower than today's range.`,heat:' In this heat, ease the pace to keep HR down.',noHr:'No heart rate on this run.'},sw:{rate:(r,lo,hi)=>`Sweat ${r} L/h · drink ${lo}–${hi} L/h`,salt:' · salts',tested:' ✓',sum:'Sweat test',hint:'Weigh yourself before and after a run, in the same clothes or none. Enter what you drank. The app learns your real sweat rate and uses it every day.',pre:'Weight before (kg)',post:'Weight after (kg)',drink:'Drank during (ml)',min:'Run time (min)',go:'Work out my sweat rate',
@@ -874,7 +893,7 @@ Object.assign(TX.en,{sk:{s:'s/km',slower:'slower than normal',same:'Same as norm
  nRamp:'From a ramp test this is an estimate; a 30-minute time trial is more exact.',nTt:'This is the classic field test, the most reliable of the three.',nRace:'Pace from your race. Do a 30-minute time trial to get your threshold HR too.'},club:['Make some friends. Get some kudos.','Join the Tri Nirvana club on Strava.','Join the Club'],wm:'Workout mode',wmSub:'Session calculator, rep targets, heart rate',back:'Today',rm:'Race mode',rmSub:'Race paces and split plans for today',rmHint:"Predicted race paces for today's conditions. Tap a race for an even or negative-split plan.",rmNo:"Load today's weather first, then race paces appear here.",callG:d=>d>0?`Do the full session · ${d} s/km slower`:'Do the full session · normal pace',hr:'HR',bpm:'bpm',byHR:(a)=>`Run by heart rate today: hold ${a} bpm and let the pace go.`,byHRs:'Run by heart rate today, and let the pace go.',sweatH:'Sweat and drink',guideH:"Today's session",more:'More for today',zonePick:'Zone. Swipe left or right, or use the dots.',coach:{t:'Want a plan built on these zones?',s:'Ask Coach Sam on LINE.',line:'Chat on LINE',id:'Copy LINE ID',zs:'Copy my zones',idOk:'LINE ID copied: chotibund',zOk:'Zones copied. Paste them into the chat.',blocked:'Copy blocked here. LINE ID: chotibund',head:'My zones today · Tri Nirvana Zones'},
  cond:{clear:'Clear',clearN:'Clear night',mostly:'Mostly clear',partly:'Partly cloudy',overcast:'Cloudy',fog:'Fog',drizzle:'Drizzle',rain:'Rain',heavy:'Heavy rain',showers:'Showers',storm:'Thunderstorm',snow:'Snow'},
  verdict:{storm:'Storm, stay in',rain:'Wet roads, run by feel',haze:'Dusty air, keep it easy',fog:'Low visibility, wear something bright',hot:'Hot, run easy',night:'Night run, lights on',cool:'Cool air, good running weather',good:'Good running weather',sunset:'Sunset run, lights for the way back',rest:'Easy run or rest',ease:'Ease off today'},bestL:h=>`Best time to run <b>${h}</b>`,fx:{rain:p=>`Rain ${p}%`,uv:v=>`UV ${v}`,rise:h=>`Sunrise ${h}`,set:h=>`Sunset ${h}`,pm:v=>`PM2.5 ${v}`},tip:{rain:'Rain cools you down. Run by feel and watch your footing.',storm:'Lightning about. Go indoors or wait for it to pass.',hot:'Hot and bright. Slow down, find shade, drink early.',haze:'Dusty air. Keep it short and easy.',sun:'Bright sun: cap, sunglasses, sunscreen.',cloud:'Cloud cover helps. Good day to run.',fog:'Low visibility. Wear something bright.',night:'Dark out. Lights on, be seen.',nightcloud:'Dark out. Lights on, be seen.',cool:'Cool, dry air. A day to see your true pace.'}}});
-Object.assign(TX.th,{sk:{s:'วิ/กม.',slower:'ช้ากว่าปกติ',same:'เท่าปกติ',zonesH:'โซนวันนี้',vsNorm:'เทียบปกติ',hoursH:'ช่วงเวลาที่ดีที่สุดในการวิ่ง',hoursN:'วินาทีที่ช้าลงต่อกม. ที่เพซของโซนที่แสดงด้านบน ตัวเลขสีฟ้าคือโอกาสฝนตก',best:'ดีสุด',now:'ตอนนี้',feels:'รู้สึกเหมือน',tapSwap:'แตะเพื่อสลับระหว่างเพซกับวินาที',stv:{h:'การวิ่งล่าสุด',view:'ดูบน Strava',connect:'เชื่อมต่อกับ Strava',soon:'การเชื่อมต่อ Strava เร็วๆ นี้',as:n=>`เชื่อมต่อ Strava แล้ว${n?' ('+n+')':''}`,off:'ยกเลิกการเชื่อมต่อ',why:'ดูว่าการวิ่งของคุณตรงกับโซนวันนี้แค่ไหน ข้อมูลอยู่ในโทรศัพท์เครื่องนี้เท่านั้น',err:'เชื่อมต่อ Strava ไม่สำเร็จ ลองอีกครั้ง',km:'กม.',pace:'เพซ /กม.',hr:'HR เฉลี่ย',
+Object.assign(TX.th,{sk:{ms:{check:'เช็กแล้ววิ่ง',full:'แบบเต็ม',aria:'โหมดหน้าจอ',unit:'วินาทีต่อกม. ช้าลง',same:'เพซปกติ',run:p=>`วิ่ง ${p} /กม.`},s:'วิ/กม.',slower:'ช้ากว่าปกติ',same:'เท่าปกติ',zonesH:'โซนวันนี้',vsNorm:'เทียบปกติ',hoursH:'ช่วงเวลาที่ดีที่สุดในการวิ่ง',hoursN:'วินาทีที่ช้าลงต่อกม. ที่เพซของโซนที่แสดงด้านบน ตัวเลขสีฟ้าคือโอกาสฝนตก',best:'ดีสุด',now:'ตอนนี้',feels:'รู้สึกเหมือน',tapSwap:'แตะเพื่อสลับระหว่างเพซกับวินาที',stv:{h:'การวิ่งล่าสุด',view:'ดูบน Strava',connect:'เชื่อมต่อกับ Strava',soon:'การเชื่อมต่อ Strava เร็วๆ นี้',as:n=>`เชื่อมต่อ Strava แล้ว${n?' ('+n+')':''}`,off:'ยกเลิกการเชื่อมต่อ',why:'ดูว่าการวิ่งของคุณตรงกับโซนวันนี้แค่ไหน ข้อมูลอยู่ในโทรศัพท์เครื่องนี้เท่านั้น',err:'เชื่อมต่อ Strava ไม่สำเร็จ ลองอีกครั้ง',km:'กม.',pace:'เพซ /กม.',hr:'HR เฉลี่ย',
  ago:h=>h<1?'เมื่อสักครู่':h<24?`${h} ชม.ที่แล้ว`:'เมื่อวาน',
  vIn:z=>`ตรงเป้า: ชีพจรอยู่ใน ${z} ตามแผน`,vHi:(hr,z,pz)=>`หนักกว่าแผน: HR เฉลี่ย ${hr} อยู่ใน ${z} แผนคือ ${pz}`,vLo:(hr,z,pz)=>`เบากว่าแผน: HR เฉลี่ย ${hr} อยู่ใน ${z} แผนคือ ${pz}`,
  pIn:'เพซอยู่ในช่วงของวันนี้',pFast:s=>`เพซเร็วกว่าช่วงของวันนี้ ${s} วิ/กม.`,pSlow:s=>`เพซช้ากว่าช่วงของวันนี้ ${s} วิ/กม.`,heat:' อากาศร้อนแบบนี้ ลดเพซลงเพื่อคุมชีพจร',noHr:'การวิ่งนี้ไม่มีข้อมูลชีพจร'},sw:{rate:(r,lo,hi)=>`เหงื่อ ${r} ล./ชม. · ดื่ม ${lo}–${hi} ล./ชม.`,salt:' · เกลือแร่',tested:' ✓',sum:'ทดสอบเหงื่อ',hint:'ชั่งน้ำหนักก่อนและหลังวิ่ง ใส่ชุดเดิมหรือไม่ใส่ ใส่ปริมาณที่ดื่มระหว่างวิ่ง แอปจะเรียนรู้อัตราเหงื่อจริงของคุณและใช้ทุกวัน',pre:'น้ำหนักก่อน (กก.)',post:'น้ำหนักหลัง (กก.)',drink:'ดื่มระหว่างวิ่ง (มล.)',min:'เวลาวิ่ง (นาที)',go:'คำนวณอัตราเหงื่อของฉัน',
@@ -1076,7 +1095,7 @@ function show(){applyZS();applyLang();
 $('saveSetup').addEventListener('click',()=>{
  const thr=$('thr').value,lthr=+$('lthr').value;
  if(!toSec(thr)||!lthr){$('setupErr').textContent=t('setupErr');return}
- S.p={name:$('nm').value.trim()||t('athlete'),thr,lthr,terr:0,hr:'strap',coef:1};save();show();
+ S.p={name:$('nm').value.trim()||t('athlete'),thr,lthr,terr:0,hr:'strap',coef:1};save();show();if(S.mode!=='full')go();
 });
 $('saveSet').addEventListener('click',()=>{if(!toSec($('sThr').value))return;
  Object.assign(S.p,{name:$('sNm').value.trim()||S.p.name,thr:$('sThr').value,lthr:+$('sLthr').value||S.p.lthr,terr:+$('sTerr').value,hr:$('sHr').value,coef:+$('sCoef').value||1,zs:$('sZs').value,kg:+$('sKg').value||S.p.kg||null,lt1p:$('sLt1p').value.trim()||null,lt1h:+$('sLt1h').value||null});applyZS();
@@ -1264,9 +1283,11 @@ function drawSky(){if(!SKY)return;const [w,o]=SKY,L=t('sk');
  const qs=PZ[o.zi],hz=(S.heroZ!=null&&S.heroZ<PZ.length&&S.heroZs===S.p.zs)?S.heroZ:o.zi,q=PZ[hz],mid=o.thr*(q[1]==null?q[2]:(q[1]+q[2])/2),d=Math.round(mid*(o.m-1)),ds=d>0?'+'+d:'±0';
  HZ=hz;$('zc').innerHTML=PZ.map((z,i)=>`<button type="button" role="tab" data-z="${i}" aria-selected="${i===hz}" aria-label="${esc(z[0])}" title="${esc(z[0])}" class="${i===o.zi?'ses':''}" style="--c:${ZC[i]}"><i></i></button>`).join('');
  $('zc').setAttribute('aria-label',L.zonePick);$('heroPane').setAttribute('aria-label',L.zonePick);
- if(S.big==='delta'){$('skMain').innerHTML=`${ds}<small>${L.s}</small>`;$('skMainSub').textContent=`${d>0?L.slower:L.same} · ${zPace(q,o.thr,o.m)}/${t('km')}`}
+ const CK=S.mode!=='full';$('skMain').classList.toggle('same',CK&&d<=0);
+ if(CK){const M=L.ms;$('skMain').innerHTML=d>0?`+${d}<small>${M.unit}</small>`:M.same;$('skMainSub').textContent=M.run(zPace(q,o.thr,o.m))}
+ else if(S.big==='delta'){$('skMain').innerHTML=`${ds}<small>${L.s}</small>`;$('skMainSub').textContent=`${d>0?L.slower:L.same} · ${zPace(q,o.thr,o.m)}/${t('km')}`}
  else{$('skMain').innerHTML=`${fmt(mid*o.m)}<small>/${t('km')}</small>`;$('skMainSub').textContent=d>0?`${ds} ${L.s} ${L.slower}`:L.same}
- $('skBig').setAttribute('aria-label',$('skMain').textContent+', '+$('skMainSub').textContent+'. '+L.tapSwap);$('skBig').title=L.tapSwap;
+ $('skBig').setAttribute('aria-label',$('skMain').textContent+', '+$('skMainSub').textContent+'. '+(CK?'':L.tapSwap));$('skBig').title=CK?'':L.tapSwap;
  const hrAdj=z=>{const easyish=z[4]!=null&&z[4]<=.90;return (o.status==='amber'?-3:0)+(o.dur>60&&o.heat>=2.5&&easyish?3:0)};
  const hrS=zHR(q,o.lthr,hrAdj(q)),byHR=o.td>=24||o.heat>=5;
  $('skZoneN').textContent=q[0];$('skZoneDot').style.background=ZC[hz];$('heroPane').style.setProperty('--zc',ZC[hz]);
@@ -1304,6 +1325,8 @@ function drawSky(){if(!SKY)return;const [w,o]=SKY,L=t('sk');
    if(!$('skHW').hidden&&parts.length>1){bl.hidden=false;bl.innerHTML=`${I('stride')}<span>${L.bestL(esc(parts[1]))}</span>`}else bl.hidden=true}
   runFacts(w);
   revealBest();
+  // The whole Check & Run screen as one small object. This is the data a Garmin glance or data field would show.
+  window.TN_CHECK={zone:q[0],slower:Math.max(0,d),pace:zPace(q,o.thr,o.m),hr:hrS,light:o.status,verdict:$('skVerdict').textContent.trim(),temp:Math.round(w.t),feels:w.feels!=null?Math.round(w.feels):null,best:$('skBestL').hidden?null:$('skBestL').textContent.trim()};
 }
 // ---- Coaching card: LINE to Coach Sam (LINE ID chotibund). Nothing is sent anywhere; copying happens only when tapped. ----
 function drawCoach(){const C=t('sk').coach;if(!C)return;$('coachT').textContent=C.t;$('coachS').textContent=C.s;$('coachLineT').textContent=C.line;$('coachId').textContent=C.id;$('coachZ').textContent=C.zs;$('coachLine').setAttribute('aria-label',C.line+' · LINE ID chotibund')}
@@ -1333,7 +1356,7 @@ addEventListener('resize',()=>{if(SKY&&!$('skHW').hidden)revealBest()});
 let SWIPED=0,PREVHZ=null,PREVLEN=0;
 const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
 function slideHero(dir){if(RMQ.matches)return;const el=$('hslide');el.style.transition='none';el.style.transform=`translateX(${dir*28}px)`;el.style.opacity='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transition='';el.style.transform='';el.style.opacity=''}))}
-$('skBig').addEventListener('click',()=>{if(Date.now()-SWIPED<400)return;S.big=S.big==='delta'?'pace':'delta';save();drawSky()});
+$('skBig').addEventListener('click',()=>{if(Date.now()-SWIPED<400||S.mode!=='full')return;S.big=S.big==='delta'?'pace':'delta';save();drawSky()});
 function setHZ(i){if(!SKY)return;i=Math.max(0,Math.min(PZ.length-1,i));S.heroZ=i;S.heroZs=S.p.zs;save();drawSky()}
 $('zc').addEventListener('click',e=>{const b=e.target.closest('button[data-z]');if(b)setHZ(+b.dataset.z)});
 $('skZ').addEventListener('click',e=>{const b=e.target.closest('button[data-z]');if(b){setHZ(+b.dataset.z);announceZone()}});
@@ -1474,6 +1497,11 @@ $('thUse').addEventListener('click',()=>{if(!THR||!S.p)return;S.p.thr=THR.thr;if
 drawThr();
 drawSwT();
 {const _al2=applyLang;applyLang=function(){_al2();drawStv();drawRun();drawSwT();drawThr()}}
+function drawMode(){const M=t('sk').ms,ck=S.mode!=='full';document.body.classList.toggle('chk',ck);$('modeSw').setAttribute('aria-label',M.aria);
+ $('modeSw').querySelectorAll('button').forEach(b=>{const on=(b.dataset.m==='check')===ck;b.setAttribute('aria-pressed',on);b.textContent=M[b.dataset.m]})}
+$('modeSw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;save();drawMode();drawSky();window.scrollTo(0,0)});
+{const _al3=applyLang;applyLang=function(){_al3();drawMode()}}
+drawMode();
 function view(keep){const h=location.hash,rm=h==='#race',wm=rm||h==='#workout',L=t('sk'),B=document.body;
  B.classList.toggle('wm',wm);B.classList.toggle('rm',rm);B.classList.toggle('nodata',!last);
  $('wmT').textContent=rm?L.rm:L.wm;if(rm&&!last)$('raceHint').textContent=L.rmNo;else $('raceHint').textContent=L.rmHint;

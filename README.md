@@ -21,6 +21,11 @@ Daily training zones adjusted for heat, humidity, sun, wind, air quality and how
 - Thai and English: picks the phone's language automatically; the ไทย / EN button in the header switches. Running terms (Zone 2, Tempo, Threshold, pace, HR) stay in English in both.
 - All data stays on the athlete's phone. Settings has **Copy backup** and **Restore backup** for changing phones.
 
+## Check & Run and Full
+
+- The app opens in **Check & Run**: weather, a plain verdict, seconds per km slower today, today's pace, heart rate and the best hour to run.
+- The switch at the top changes to **Full** (everything below). The app remembers the choice.
+
 ## Front screen (weather-app style)
 
 - Opens like a weather app: an animated sky behind the numbers changes with the weather (sun, hot sun, cloud, rain, thunderstorm, fog, dusty air, night).
