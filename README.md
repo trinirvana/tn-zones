@@ -23,7 +23,7 @@ Daily training zones adjusted for heat, humidity, sun, wind, air quality and how
 
 ## Check & Run and Full
 
-- The app opens in **Check & Run**: weather, a plain verdict, seconds per km slower today, today's pace, heart rate and the best hour to run.
+- The app opens in **Check & Run**: weather, a plain verdict, seconds per km slower today, today's pace, heart rate and the best hour to run (only suggested between 4 am and 10 pm).
 - The switch at the top changes to **Full** (everything below). The app remembers the choice.
 
 ## Front screen (weather-app style)

@@ -1317,7 +1317,8 @@ function drawSky(){if(!SKY)return;const [w,o]=SKY,L=t('sk');
  const hr=w.hr||[];$('skHW').hidden=hr.length<3;$('skHN').hidden=hr.length<3;
  if(hr.length>=3){const other=o.pct-o.heat-o.sun;
   const cs=hr.map(h=>{const td=dew(h.t,h.rh),sn=h.day&&h.cc<30?1.5:h.day&&h.cc<70?.5:0;return Math.max(0,Math.round(mid*(heatPct(h.t,td)*o.coef+sn+other)/100))});
-  let bi=-1;const ok=hr.map((h,i)=>h.pp==null||h.pp<50);cs.forEach((c,i)=>{if(ok[i]&&(bi<0||c<cs[bi]))bi=i});if(bi>=0&&Math.max(...cs)===cs[bi])bi=-1;
+  let bi=-1;const ok=hr.map(h=>{const H=+h.tm.slice(11,13);return H>=4&&H<=22&&(h.pp==null||h.pp<50)}); // best hour only between 4 am and 10 pm
+  cs.forEach((c,i)=>{if(ok[i]&&(bi<0||c<cs[bi]))bi=i});if(bi>=0&&Math.max(...cs)===cs[bi])bi=-1;
   $('skHH').textContent=bi>=0?`${L.hoursH} · ${hLab(hr[bi].tm,bi)}`:L.hoursH;$('skHN').hidden=false;$('skHN').textContent=L.hoursN;
   $('skHr').innerHTML=hr.map((h,i)=>{const k=condKey(h.code,hourDay(h,w),h.cc);return `<div class="${i===bi?'best':''}">${bi>=0?`<span class="bl">${i===bi?L.best:''}</span>`:''}<small>${hLab(h.tm,i)}</small>${I(runIcon(condIcon(k,hourDay(h,w))))}<u>${h.pp!=null&&h.pp>=30?h.pp+'%':''}</u><span>${Math.round(h.t)}°</span><b style="color:${dCol(cs[i])}">${cs[i]?'+'+cs[i]+'s':'±0'}</b></div>`}).join('')}
   // best time to run, in words, under the hero
